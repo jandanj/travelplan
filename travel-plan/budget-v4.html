@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V4 终版 · 广州—长春—吉林—哈尔滨 8 日核价</title>
+<style>
+  :root{
+    --ink:#0f2233;--ink-2:#30475e;--muted:#6b7f93;--line:#dbe4ec;--bg:#f5f8fb;--card:#fff;
+    --ice:#0e7490;--ice-soft:#e6f4f8;--deep:#0b3a53;
+    --warn:#a4570d;--warn-bg:#fdf3e7;--ok:#14663f;--ok-bg:#e8f5ee;--bad:#a4262c;--bad-bg:#fdecec;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;line-height:1.75}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+  header.hero{background:linear-gradient(135deg,#0b3a53 0%,#0e5b78 55%,#11718f 100%);color:#fff;padding:44px 0 36px;margin-bottom:28px}
+  header.hero .wrap{padding-bottom:0}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin:0 0 10px}
+  h1{font-size:29px;line-height:1.35;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+  .hero-sub{font-size:14px;opacity:.9;margin:0}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:12.5px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:20px}
+  h2{font-size:19px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+  h2 .num{font-size:12px;font-weight:700;color:var(--ice);background:var(--ice-soft);border-radius:6px;padding:2px 7px;letter-spacing:.04em;flex:none}
+  .lead{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+  h3{font-size:15px;margin:24px 0 8px;color:var(--deep);font-weight:700}
+  h4{font-size:13.5px;margin:18px 0 6px;color:var(--ink-2);font-weight:650}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px;padding-left:20px}
+  li{margin-bottom:6px}
+  strong{font-weight:650}
+  small{font-size:12px;color:var(--muted)}
+  .concl{background:linear-gradient(180deg,#fbfdfe,#f2f8fb);border:1px solid #cfe3ec;border-radius:12px;padding:20px 22px}
+  .concl p{margin:0 0 8px}.concl p:last-child{margin-bottom:0}
+  .big{font-size:26px;font-weight:700;color:var(--deep);letter-spacing:-.02em}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 6px}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#eef4f8;color:var(--ink-2);font-weight:650;font-size:12.5px;border-bottom:1px solid #cfdde6}
+  tbody tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{background:#f7fafc;font-weight:700}
+  tr.total td.num{color:var(--deep)}
+  tr.sub td{background:#fbfdff;color:var(--ink-2);font-size:13px}
+  tr.sub td:first-child{padding-left:24px}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 20px}
+  .tier{border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;background:#fbfdff}
+  .tier.rec{border-color:var(--ice);background:linear-gradient(180deg,#f2fbfd,#fff);box-shadow:0 1px 0 var(--ice-soft)}
+  .tier .name{font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:.02em}
+  .tier .rec-tag{font-size:11px;color:#fff;background:var(--ice);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+  .tier .amt{font-size:23px;font-weight:700;color:var(--deep);margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .tier .sub{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .tier ul{padding-left:16px;margin:0;font-size:12.5px;color:var(--ink-2)}
+  .tier li{margin-bottom:4px}
+  .note{border-left:3px solid var(--ice);background:var(--ice-soft);padding:12px 16px;border-radius:0 8px 8px 0;font-size:13px;margin:14px 0}
+  .note.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+  .note.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+  .note.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+  .note p{margin:0}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;background:#eef4f8;color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+  .tag.est{background:#fdf3e7;color:var(--warn);border-color:#f0d7b8}
+  .tag.fix{background:var(--ok-bg);color:var(--ok);border-color:#c4e3d2}
+  .tag.no{background:var(--bad-bg);color:var(--bad);border-color:#f0c9c9}
+  .fr{color:var(--bad);font-weight:700}
+  .po{color:var(--ok);font-weight:700}
+  .q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfdff;margin-bottom:12px}
+  .q .n{font-weight:700;color:var(--ice);font-size:12px;letter-spacing:.06em}
+  .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 4px}
+  .kv div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfdff}
+  .kv .k{font-size:12px;color:var(--muted)}
+  .kv .v{font-size:18px;font-weight:700;color:var(--deep);font-variant-numeric:tabular-nums}
+  .chk{border:1px solid #cfdde6;border-radius:12px;background:#fbfdff;padding:16px 18px;margin:12px 0}
+  .chk .row{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+  .chk .row:last-child{border-bottom:none}
+  .chk .box{flex:none;width:15px;height:15px;border:1.5px solid #9fb6c6;border-radius:3px;margin-top:5px}
+  .formula{background:#0b3a53;color:#d8eef7;border-radius:10px;padding:14px 18px;font-size:13.5px;margin:12px 0;line-height:1.9}
+  .formula b{color:#fff}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 20px 0;border-top:1px solid var(--line);margin-top:8px}
+  @media (max-width:760px){
+    body{font-size:14px}h1{font-size:21px}section{padding:20px 16px;border-radius:12px}
+    .tiers{grid-template-columns:1fr}.kv{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:0 12px 56px}table{font-size:12.5px}th,td{padding:7px 6px}
+  }
+  @media print{
+    body{background:#fff;font-size:11.5pt}
+    header.hero{background:#0b3a53!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{break-inside:avoid;border-color:#ccc}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Travel Budget Sheet / V4 终版 · 路线 A</p>
+    <h1>V4 终版 · 广州—长春—吉林—哈尔滨 8 日</h1>
+    <p class="hero-sub">机票锁 3,900/人 · 护具按 200/人 封顶 · 路线与天数不变 · 2027-02-08 → 2027-02-15 · 2 成人 1 间大床房</p>
+    <div class="hero-meta">
+      <span class="chip">替代 V1 / V2 / V3</span>
+      <span class="chip">价格基准日：2026-12-18</span>
+      <span class="chip">单人价 · 含税实付</span>
+      <span class="chip">含往返大交通（开口程）</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- 1 结论 -->
+<section>
+  <h2><span class="num">01</span>三档总价</h2>
+  <div class="concl">
+    <p><span class="big">人均 7,703 / 10,684 / 18,615 元</span>，两人合计 <strong>15,406 / 21,368 / 37,230 元</strong>（省钱 / 舒适 / 升级）。</p>
+    <p>舒适档从 V3 的 10,530 涨到 <strong>10,684（+154）</strong>，全部来自护具：护具包 200/人 封顶，替代了 V3 单列的头盔 60，净增 140，加 10% 机动金为 154。<strong>机票没变，路线没变，天数没变。</strong></p>
+    <p>钱主要花在三样：<strong>大交通 3,900（36.5%）</strong>、<strong>门票+滑雪 1,948（18.2%）</strong>、<strong>住宿 1,445（13.5%）</strong>，合计 68%。其余餐饮 9.7%、杂项 9.1%、区间 7.3%、装备 5.6%。</p>
+    <p>与你给的锚点：<strong>舒适 10,684 对 10,600（+84，+0.8%）、升级 18,615 对 18,300（+315，+1.7%）</strong>，都在 2 个点内。<strong>省钱 7,703 对 6,750（+953）</strong>，压不下去的原因没变，见第 07 节。</p>
+  </div>
+
+  <div class="tiers" style="margin-top:18px">
+    <div class="tier">
+      <div class="name">省钱档</div>
+      <div class="amt">7,703</div>
+      <div class="sub">人均 · 2 人 15,406</div>
+      <ul><li>中转机票（两程）</li><li>经济连锁 260/230/320</li><li>私教取下限 400/节</li><li>护具 200 封顶</li></ul>
+    </div>
+    <div class="tier rec">
+      <div class="name">舒适档<span class="rec-tag">终版</span></div>
+      <div class="amt">10,684</div>
+      <div class="sub">人均 · 2 人 21,368</div>
+      <ul><li>直飞开口程 3,900 已锁</li><li>400/330/480 每间</li><li>私教 550/节 ×2</li><li>护具 200 封顶</li></ul>
+    </div>
+    <div class="tier">
+      <div class="name">升级档</div>
+      <div class="amt">18,615</div>
+      <div class="sub">人均 · 2 人 37,230</div>
+      <ul><li>优选时段直飞</li><li>850/650/1,000 每间</li><li>1 对 1 私教 2 节</li><li>护具 200 封顶</li></ul>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <p><strong>机票 3,900/人 是「锁定价」，不是「已成交价」。</strong>锁之前必须过第 03 节的 6 条核验，尤其是退改费 ≤ 500/人——退了改一次的成本高过锁票省下的钱，这个锁就没有意义。核验未通过前不要下单。</p>
+  </div>
+</section>
+
+<!-- 2 口径 -->
+<section>
+  <h2><span class="num">02</span>口径说明</h2>
+  <p class="lead">V4 只改了两处口径：机票锁定条件、护具计价。其余全部沿用 V3。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:18%">口径项</th><th>本版采用</th></tr></thead>
+    <tbody>
+      <tr><td>计价单位</td><td><strong>单人价</strong>，人民币含税实付；两人总价 = 单人价 × 2，房费已按 2 人摊</td></tr>
+      <tr><td>大交通</td><td>广州→长春 + 哈尔滨→广州，<strong>开口程，锁定价 3,900 元/人</strong>（含税）。退改条件见第 03 节</td></tr>
+      <tr><td>住宿</td><td>7 晚：长春 4 + 吉林 1 + 哈尔滨 2，退房 2 次；先给每间每晚，再 ÷2 得人均，含早</td></tr>
+      <tr><td>门票</td><td>只计门票本身；区间车、缆车、接驳一律进「区间交通」，不重复计</td></tr>
+      <tr><td>冰雪大世界</td><td><strong>按人头 328 元/人，与停留时长无关</strong>。15:30–18:45 与 2h20 同价</td></tr>
+      <tr><td>滑雪</td><td>雪票按「含板/鞋/杖」计；<strong>护具单独计 200 元/人封顶</strong>；雪镜不计，自备或现场另租</td></tr>
+      <tr><td>护具（V4 新增）</td><td><strong>200 元/人，覆盖 2 天（2/9、2/11 各 1 天），含头盔 + 护膝 + 护臀，200 封顶</strong>；不含雪镜</td></tr>
+      <tr><td>机动金</td><td>前六项合计的 <strong>10%</strong>，单列第 7 项</td></tr>
+      <tr><td>不含</td><td>长白山（含万达雪场）、亚布力、太阳岛雪博会、雪乡、购物酒水、2/16 及以后住宿、任何「景区含接送」打包产品、<strong>雪镜</strong></td></tr>
+      <tr><td>价格性质</td><td>全部为 2027 春节峰值<strong>估算</strong>，非报价；带 <span class="tag est">估算</span> 的是区间取值</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 3 机票锁定 -->
+<section>
+  <h2><span class="num">03</span>机票锁定条件（可核验）</h2>
+  <p class="lead">黄先生的条件是「退改费不能高过 500/人的差价，否则锁了没意义」。下面是把它写成可逐条打勾的核验表，两程分开核。</p>
+
+  <div class="formula">
+    判定式：<b>max（单次退票费，单次改期费）≤ 阈值</b><br>
+    阈值 = <b>锁定价与届时可售均价的差额</b>，本版按 3,900 vs 4,400 估 → <b>500 元/人</b><br>
+    若 1 月中实际差价只有 300，阈值同步降为 300；<b>若退改费 &gt; 阈值，锁票为负收益，不锁</b>
+  </div>
+
+  <div class="chk">
+    <div class="row"><span class="box"></span><div><strong>C1　去程 2/8 广州→长春，单次改期费 ≤ 500 元/人</strong><br><small>核验：航司官网/APP 订单页「退改签规则」中「航班起飞前 7 天（含）以上变更」一栏</small></div></div>
+    <div class="row"><span class="box"></span><div><strong>C2　去程 2/8 单次退票费 ≤ 500 元/人</strong><br><small>核验：同上页面「退票手续费」一栏，注意是否按票价比例计（比例制要自己换算成金额）</small></div></div>
+    <div class="row"><span class="box"></span><div><strong>C3　返程 2/15 哈尔滨→广州，单次改期费 ≤ 500 元/人</strong><br><small>核验：同 C1。返程票种常与去程不同，必须单独看，不能套用去程结论</small></div></div>
+    <div class="row"><span class="box"></span><div><strong>C4　返程 2/15 单次退票费 ≤ 500 元/人</strong><br><small>核验：同 C2</small></div></div>
+    <div class="row"><span class="box"></span><div><strong>C5　两程合计判定：max（退票，改期）≤ 500</strong><br><small>计算：把 C1–C4 四个数排出来，取最大值与阈值比。超过 500 就先别下单</small></div></div>
+    <div class="row"><span class="box"></span><div><strong>C6　免费托运行李额 ≥ 20kg/人</strong><br><small>核验：票价条款「行李」栏。冬季去东北，羽绒服 + 雪具替代品 + 手信，20kg 是底线；廉航特价票常为 0 额度，加买行李 200–300 元/人，会直接吃掉锁票省下的钱</small></div></div>
+  </div>
+
+  <h3>三条执行规则</h3>
+  <ol>
+    <li><strong>只认页面，不认口头。</strong>客服电话里说的「可以退」不算，以订单页「退改签规则」文字为准，下单前逐条截图留存。</li>
+    <li><strong>不满足就换票，不硬锁。</strong>若 3,900 的票退改费 800，就去看 4,300–4,400 的可免费改期票——多花 400 但退改成本从 800 降到 0，反而是更优解。</li>
+    <li><strong>两程分开决策。</strong>去程是春节正峰、改期几乎无处可改，退改费高可以接受；返程 2/15 是高峰末日，改期空间反而大，返程的退改条款要更严。</li>
+  </ol>
+
+  <div class="note bad">
+    <p><strong>本方案不构成对任何航司退改政策的承诺。</strong>3,900/人 与 500 元阈值均为 2026-12-18 基准日的估算值，<strong>最终以实际票价条款为准</strong>；各航司、各舱位、各购票渠道（官网 / OTA / 代理）条款不同，同一航班在不同渠道的退改费可以差一倍。签合同前请以购票页面当日显示的条款为唯一依据。</p>
+  </div>
+</section>
+
+<!-- 4 护具 -->
+<section>
+  <h2><span class="num">04</span>护具口径（回答林女士）</h2>
+  <p class="lead">她问的四件事：是不是整套、含不含雪镜、一天还是两天、一人还是两人。逐条写死。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:22%">问题</th><th style="width:40%">口径（写死）</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><strong>是不是整套</strong></td><td>含<strong>头盔 + 护膝 + 护臀</strong>三件</td><td>这就是新手真正会用到的三件。护腕不含，也不建议单买——新手摔的是屁股不是手腕</td></tr>
+      <tr><td><strong>雪镜含不含</strong></td><td><strong>不含</strong>，不计入 200</td><td>自备，或现场另租约 30–40 元/天（2 天 60–80 元/人），这笔钱在 200 之外</td></tr>
+      <tr><td><strong>一天还是两天</strong></td><td><strong>2 天</strong>（2/9、2/11 各 1 天）</td><td>不是单日价。租两天按 200 封顶，不按 100×2 叠加</td></tr>
+      <tr><td><strong>一人还是两人</strong></td><td><strong>200 是每人</strong>，两人共 400</td><td>三档预算里都按 200/人计，不因档位打折——护具是安全项，不分档</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>200 元的构成（示意，便于现场对价）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:30%">件</th><th class="num" style="width:20%">2 天合计</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>头盔</td><td class="num">60</td><td>约 30/天。雪场多强制佩戴，部分雪票已含，若含则这 60 可退</td></tr>
+      <tr><td>护膝</td><td class="num">70</td><td>约 35/天</td></tr>
+      <tr><td>护臀</td><td class="num">70</td><td>约 35/天。新手第一天最值的一件</td></tr>
+      <tr class="total"><td>合计（封顶）</td><td class="num">200</td><td>两人 400；现场报价低于 200 按实结算，高出不补</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note">
+    <p><strong>和 V3 的区别：</strong>V3 把头盔单列 60、护具漏计。V4 把头盔并进 200 的护具包里，<strong>不重复计</strong>，所以滑雪项从 1,290 变成 1,430（+140），不是 +200。</p>
+  </div>
+  <div class="note warn">
+    <p><strong>雪镜别省。</strong>东北 2 月雪面反光强，不戴雪镜半天就流泪睁不开眼，雪盲不是夸张。要么在国内先买（100–200 元，可复用），要么到雪场租 30–40 元/天。春节现场租具紧张，<strong>小码更容易没货，建议自备</strong>。</p>
+  </div>
+</section>
+
+<!-- 5 核价依据 -->
+<section>
+  <h2><span class="num">05</span>核价依据</h2>
+  <p class="lead">路线、夜次、班次全部沿用 V3，只有滑雪项因护具口径变化而调整。</p>
+
+  <h3>5.1 住宿 7 晚（每间每晚 ÷2）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:22%">夜次</th><th style="width:22%">区位</th><th class="num" style="width:14%">每间每晚</th><th class="num" style="width:12%">人均</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>2/8–2/11 长春 ×4</td><td>人民广场 / 重庆路，地铁 500 米内</td><td class="num">400 <span class="tag est">估</span></td><td class="num">800</td><td>省钱 260 → 520；升级 850 → 1,700</td></tr>
+      <tr><td>2/12 吉林 ×1</td><td>松花江畔 / 临江门</td><td class="num">330 <span class="tag est">估</span></td><td class="num">165</td><td>省钱 230 → 115；升级 650 → 325</td></tr>
+      <tr><td>2/13–2/14 哈尔滨 ×2</td><td>中央大街步行 10 分钟内第二排街</td><td class="num">480 <span class="tag est">估</span></td><td class="num">480</td><td>省钱 320 → 320；升级 1,000 → 1,000</td></tr>
+      <tr class="total"><td colspan="3">住宿合计</td><td class="num">1,445</td><td>省钱 955 ｜ 升级 3,025</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>5.2 跨城 3 段 + 市内</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:30%">段次</th><th style="width:24%">班次 / 方式</th><th class="num" style="width:12%">单价</th><th class="num" style="width:10%">人均</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>2/12 长春→吉林</td><td>城际高铁约 40 分钟</td><td class="num">38</td><td class="num">38</td><td>11:00 前后退房</td></tr>
+      <tr><td>2/13 吉林→哈尔滨</td><td>动车约 2h10m，11:30 发车</td><td class="num">180 <span class="tag est">估</span></td><td class="num">180</td><td>二等座 165–195</td></tr>
+      <tr><td>长春雪场往返 ×2 天</td><td>市区包车，单程 50–60 分钟</td><td class="num">150/天</td><td class="num">300</td><td>整车 300/天 2 人摊；省钱改直通车 → 120</td></tr>
+      <tr><td>长春市内 2 天</td><td>地铁 + 网约车</td><td class="num">35/天</td><td class="num">70</td><td>2/8 落地日、2/10 全室内日</td></tr>
+      <tr><td>吉林雾凇长廊接送</td><td>06:20 出发，无公交</td><td class="num">40</td><td class="num">40</td><td>往返 80 元/车 2 人摊</td></tr>
+      <tr><td>哈尔滨市内 + 机场</td><td>冰雪大世界往返、机场</td><td class="num">152</td><td class="num">152</td><td>机场大巴 20 可省 35</td></tr>
+      <tr class="total"><td colspan="3">区间交通合计</td><td class="num">780</td><td>省钱 510 ｜ 升级 1,600</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>5.3 门票 5 项</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:26%">项目</th><th style="width:22%">时段</th><th class="num" style="width:12%">人均</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>伪满皇宫</td><td>2/10 09:00–12:00</td><td class="num">70</td><td>省钱 60</td></tr>
+      <tr><td>长影旧址博物馆</td><td>2/10 14:00–16:30</td><td class="num">120</td><td>区间 90–120，按上限；省钱 90</td></tr>
+      <tr><td>雾凇长廊</td><td>2/13 06:20–08:00</td><td class="num">0</td><td>免费，接送费已计入区间</td></tr>
+      <tr><td>冰雪大世界</td><td>2/14 15:30–18:45</td><td class="num">328</td><td>按人头，与时长无关；15:00 到门口排队</td></tr>
+      <tr><td>中央大街 / 索菲亚外观</td><td>2/14 上午</td><td class="num">0</td><td>免费</td></tr>
+      <tr class="total"><td colspan="2">门票合计</td><td class="num">518</td><td>省钱 478</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>5.4 滑雪 2 天（2/9、2/11 莲花山）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:26%">细项</th><th style="width:28%">口径</th><th class="num" style="width:12%">省钱</th><th class="num" style="width:12%">舒适</th><th class="num" style="width:12%">升级</th></tr></thead>
+    <tbody>
+      <tr><td>雪票 ×2 天</td><td>约 280/天，含板/鞋/杖</td><td class="num">560</td><td class="num">560</td><td class="num">560</td></tr>
+      <tr><td>雪服 ×2 天</td><td>约 60/天；雪裤林女士自带</td><td class="num">120</td><td class="num">120</td><td class="num">120</td></tr>
+      <tr><td>护具包 ×2 天</td><td>头盔 + 护膝 + 护臀，200 封顶</td><td class="num">200</td><td class="num">200</td><td class="num">200</td></tr>
+      <tr><td>雪镜</td><td>不含，自备或现场另租</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td>私教 2 节</td><td>1 对 2，400–700/节（两人合计）</td><td class="num">400<br><small>下限</small></td><td class="num">550<br><small>中值</small></td><td class="num">800<br><small>1对1 400×2</small></td></tr>
+      <tr class="total"><td colspan="2">滑雪合计 / 人</td><td class="num">1,280</td><td class="num">1,430</td><td class="num">1,680</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><small>私教两天要同一位教练，订课时指定；林女士 150cm，雪鞋 34–35 码、雪板 140–145cm 必须提前向雪场预约预留，春节现场大概率没有小码。</small></p>
+</section>
+
+<!-- 6 七项 -->
+<section>
+  <h2><span class="num">06</span>预算七项 × 三档</h2>
+  <p class="lead">单位：元 / 人。七项结构不变，「门票」拆 4a 景区门票与 4b 滑雪。</p>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th style="width:12%">分项</th><th style="width:28%">构成</th><th class="num">省钱档</th><th class="num">舒适档</th><th class="num">升级档</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1 大交通</strong></td><td>广州→长春 + 哈尔滨→广州，开口程含税</td><td class="num">2,900</td><td class="num">3,900</td><td class="num">5,600</td></tr>
+      <tr><td><strong>2 区间交通</strong></td><td>3 段跨城 + 雪场包车 + 市内</td><td class="num">510</td><td class="num">780</td><td class="num">1,600</td></tr>
+      <tr><td><strong>3 住宿</strong></td><td>7 晚，房费按 2 人摊，含早</td><td class="num">955</td><td class="num">1,445</td><td class="num">3,025</td></tr>
+      <tr><td><strong>4 门票</strong></td><td>景区门票 + 滑雪</td><td class="num">1,758</td><td class="num">1,948</td><td class="num">2,198</td></tr>
+      <tr class="sub"><td>4a 景区门票</td><td>伪满 70 / 长影 120 / 冰雪大世界 328 / 雾凇 0</td><td class="num">478</td><td class="num">518</td><td class="num">518</td></tr>
+      <tr class="sub"><td>4b 滑雪</td><td>雪票 + 雪服 + 护具包 + 私教（雪镜不含）</td><td class="num">1,280</td><td class="num">1,430</td><td class="num">1,680</td></tr>
+      <tr><td><strong>5 餐饮</strong></td><td>8 天，不含酒水</td><td class="num">520</td><td class="num">1,040</td><td class="num">2,000</td></tr>
+      <tr><td><strong>6 装备</strong></td><td>冬装租赁 + 帽手套自购（雪镜另计）</td><td class="num">360</td><td class="num">600</td><td class="num">2,500</td></tr>
+      <tr><td><strong>7 杂项 10%</strong></td><td>前六项合计 ×10%</td><td class="num">700</td><td class="num">971</td><td class="num">1,692</td></tr>
+      <tr class="total"><td colspan="2">人均合计</td><td class="num">7,703</td><td class="num">10,684</td><td class="num">18,615</td></tr>
+      <tr><td colspan="2">两人合计</td><td class="num">15,406</td><td class="num">21,368</td><td class="num">37,230</td></tr>
+      <tr><td colspan="2">人均每天（8 天）</td><td class="num">963</td><td class="num">1,336</td><td class="num">2,327</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><small>加总校验：省钱 7,003 + 700；舒适 9,713 + 971；升级 16,923 + 1,692。与第 05 节各小表逐项对得上。</small></p>
+</section>
+
+<!-- 7 锚点 -->
+<section>
+  <h2><span class="num">07</span>与 V3 锚点对账</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:16%">档位</th><th class="num" style="width:16%">锚点</th><th class="num" style="width:16%">V4 核价</th><th class="num" style="width:16%">差</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td>省钱</td><td class="num">6,750</td><td class="num">7,703</td><td class="num fr">+953</td><td>压不到，见下</td></tr>
+      <tr><td>舒适</td><td class="num">10,600</td><td class="num">10,684</td><td class="num po">+84</td><td>1 个点内，可直接用</td></tr>
+      <tr><td>升级</td><td class="num">18,300</td><td class="num">18,615</td><td class="num po">+315</td><td>2 个点内，可用</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>省钱档差 953，比 V3 的 799 又多了 154，全部是护具。</strong>C 段把「两天滑雪 + 每天 1 节私教」定死，省钱档省不掉：雪票 560 + 雪服 120 + 护具 200 = 880 是硬价，私教取下限 400，滑雪最低 1,280。</p>
+  <p>要压到 6,750，只剩两条路：机票两程全中转压到 2,500（−400，春运余票与准点不可控），住宿压到长春 220 / 吉林 200 / 哈尔滨 270（−135，春节哈尔滨中央大街 10 分钟圈内没这个价，硬要求会破）。<strong>所以我仍然建议省钱档按 7,703 报，不报 6,750。</strong></p>
+</section>
+
+<!-- 8 V2 差额 -->
+<section>
+  <h2><span class="num">08</span>V2 那 942 的差额，V4 更新后是多少</h2>
+  <p class="lead">V4 舒适档 10,684，与 V2 的 11,542 差 <strong>858</strong>；与锚点 10,600 差 942。两个数都能对得上。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:20%">项目</th><th class="num" style="width:15%">V2（B）</th><th class="num" style="width:15%">V4（A）</th><th class="num" style="width:15%">V2 比 V4 多</th><th>差在哪</th></tr></thead>
+    <tbody>
+      <tr><td>大交通</td><td class="num">4,300</td><td class="num">3,900</td><td class="num fr">+400</td><td>V2 按往返直飞报高；A 是开口程，已锁 3,900</td></tr>
+      <tr><td>区间交通</td><td class="num">530</td><td class="num">780</td><td class="num po">−250</td><td>A 多两段跨城 + 雪场包车，这项 A 更贵</td></tr>
+      <tr><td>住宿</td><td class="num">1,575</td><td class="num">1,445</td><td class="num fr">+130</td><td>V2 按 450/间连住 7 晚，档位抬了</td></tr>
+      <tr><td>门票 + 滑雪</td><td class="num">2,518</td><td class="num">1,948</td><td class="num fr">+570</td><td>V2 雪票按 320 且重复单列雪具/雪镜/护具；V4 雪票 280 含板鞋杖，护具合并 200</td></tr>
+      <tr><td>餐饮</td><td class="num">970</td><td class="num">1,040</td><td class="num po">−70</td><td>A 多一个城市</td></tr>
+      <tr><td>装备</td><td class="num">600</td><td class="num">600</td><td class="num">0</td><td>同</td></tr>
+      <tr><td>杂项 10%</td><td class="num">1,049</td><td class="num">971</td><td class="num fr">+78</td><td>随小计联动</td></tr>
+      <tr class="total"><td>合计</td><td class="num">11,542</td><td class="num">10,684</td><td class="num fr">+858</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>结论没变：</strong>V2 贵不是「少跑一个城市」的错，是我在 V2 里把滑雪按高值算（雪票 320、另列雪具 240、雪镜 60、护具 100）并把机票按往返直飞 4,300 报。住宿确实也抬了 130，但不是主因。</p>
+</section>
+
+<!-- 9 风险 -->
+<section>
+  <h2><span class="num">09</span>剩余风险（按金额影响排序）</h2>
+  <h3>1. 锁票前没核退改条款，事后发现退改费 800</h3>
+  <p>这是唯一能一笔吃掉 500 元锁票收益的事。<strong>动作：</strong>按第 03 节 C1–C6 逐条截图，四个数写进合同附件；不满足就换 4,300–4,400 的可改期票。</p>
+  <h3>2. 雪镜没带，到雪场发现租具断货</h3>
+  <p>春节小码与热门装备最容易断。<strong>动作：</strong>两人各备一副，国内先买 100–200 元/副，可复用多年；别把这项押在现场。</p>
+  <h3>3. 冰雪大世界限流，328 不等于能进</h3>
+  <p><strong>动作：</strong>提前在官方渠道预约 2/14 当日时段，确认 328 是否已含预约费；若另收 20–30 元/人，本表需 +20–30/人。</p>
+  <h3>4. 林女士 150cm 的雪鞋雪板现场没货</h3>
+  <p><strong>动作：</strong>订雪票时把身高、体重、鞋码一起报给雪场要求预留；到店先试鞋再上雪道。</p>
+  <h3>5. 2/15 哈尔滨出港除冰延误</h3>
+  <p><strong>动作：</strong>09:30–10:30 早班是对的；另存「哈尔滨西→北京朝阳→广州南」高铁线，最晚留到 15:00。</p>
+</section>
+
+<!-- 10 待确认 -->
+<section>
+  <h2><span class="num">10</span>待确认（三个，答完即可签约）</h2>
+  <div class="q"><p class="n">Q1 · 两程退改条款核到什么结果了？</p>
+    <p>把 C1–C4 四个数发我，我判定锁票是否成立。若 max 超过 500，我立刻给替代票方案（可免费改期 + 贵 300–500 的那种）。</p></div>
+  <div class="q"><p class="n">Q2 · 雪镜自备还是现场租？</p>
+    <p>我建议自备，两人 200–400 元一次性支出，可复用；现场租 30–40 元/天但春节断货风险高。这笔不在三档预算内，需要你确认由谁承担。</p></div>
+  <div class="q"><p class="n">Q3 · 冰雪大世界 328 是否已含预约费？</p>
+    <p>若另收 20–30 元/人，舒适档 → 10,706–10,717，两人多 44–66 元。金额小，但要在合同里写清由谁付。</p></div>
+  <p><small>这三条落定，V4 即为终版；我把每城市每晚房型清单与可取消截止日附在后面即可交付。</small></p>
+</section>
+
+<footer>
+  V4 终版 · 按定制师 V3 A–F 参数核价，仅在机票锁定条件与护具口径上更新 · 价格基准日 2026-12-18 · 全部为春节峰值估算，非报价 · 机票退改、房价、雪票以官方渠道当日条款为准
+</footer>
+
+</div>
+</body>
+</html>

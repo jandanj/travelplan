@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>广州 → 长春 8日行程攻略 V3（定稿）｜黄先生 &amp; 林女士 · 2027 春节</title>
+<style>
+  :root{
+    --ink:#1b1f24; --sub:#5b656f; --line:#e2e6ea; --bg:#f7f8f9;
+    --accent:#1d5f8a; --accent-soft:#eaf2f7; --warn:#a8412a; --warn-soft:#fbf0ec;
+    --ok:#2f6b46; --ok-soft:#edf4ef; --gold:#8a6a1d; --gold-soft:#fbf6e7;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    font-size:15px; line-height:1.78; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px; margin:0 auto; background:#fff; padding:56px 60px 72px; box-shadow:0 1px 3px rgba(0,0,0,.06);}
+  header{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px;}
+  .kicker{font-size:12px; letter-spacing:.18em; color:var(--accent); text-transform:uppercase; margin-bottom:10px;}
+  h1{font-size:28px; line-height:1.35; margin:0 0 14px; letter-spacing:-.01em;}
+  h1 small{display:block; font-size:19px; color:#5b656f; font-weight:400; margin-top:6px;}
+  .meta{font-size:13px; color:var(--sub);}
+  .meta span{margin-right:18px; white-space:nowrap;}
+  h2{font-size:19px; margin:44px 0 16px; padding-left:11px; border-left:4px solid var(--accent); line-height:1.4;}
+  h3{font-size:15.5px; margin:26px 0 8px; color:#0f1318;}
+  h4{font-size:14px; margin:18px 0 6px; color:var(--accent);}
+  p{margin:9px 0;}
+  ul,ol{margin:9px 0; padding-left:22px;}
+  li{margin:4px 0;}
+  strong{font-weight:600;}
+  em{font-style:normal; background:linear-gradient(transparent 62%, #ffe9a8 62%); padding:0 1px;}
+  .lead{background:var(--accent-soft); border-left:4px solid var(--accent); padding:16px 20px; margin:0 0 8px; font-size:15px;}
+  .lead b{color:var(--accent);}
+  .note{background:var(--warn-soft); border-left:4px solid var(--warn); padding:12px 18px; margin:14px 0; font-size:13.8px;}
+  .ok{background:var(--ok-soft); border-left:4px solid var(--ok); padding:12px 18px; margin:14px 0; font-size:13.8px;}
+  .gold{background:var(--gold-soft); border-left:4px solid var(--gold); padding:12px 18px; margin:14px 0; font-size:13.8px;}
+  table{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:13.5px;}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#f2f4f6; font-weight:600; font-size:13px;}
+  tbody tr:nth-child(even){background:#fafbfc;}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums;}
+  tfoot td{background:#eef1f3; font-weight:600;}
+  .tag{display:inline-block; font-size:11.5px; line-height:1.6; padding:1px 7px; border-radius:3px; margin-right:5px; vertical-align:2px;}
+  .t-l1{background:#e6f0f7; color:#1d5f8a;}
+  .t-l2{background:#e8eef8; color:#31548f;}
+  .t-warnt{background:#fbe9e6; color:#a8412a;}
+  .t-okt{background:#e7f1ea; color:#2f6b46;}
+  .t-new{background:#fbf6e7; color:#8a6a1d;}
+  .day{border:1px solid var(--line); border-radius:5px; padding:16px 20px; margin:16px 0; background:#fff;}
+  .day-h{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; border-bottom:1px dashed var(--line); padding-bottom:9px; margin-bottom:10px;}
+  .day-n{font-size:12px; font-weight:700; letter-spacing:.08em; color:#fff; background:var(--accent); padding:2px 8px; border-radius:3px;}
+  .day-n.ski{background:#8a6a1d;}
+  .day-d{font-weight:600; font-size:15px;}
+  .day-s{font-size:12.5px; color:var(--sub); margin-left:auto;}
+  .row{display:grid; grid-template-columns:74px 1fr; gap:2px 10px; margin:5px 0; font-size:14px;}
+  .row dt{color:var(--sub); font-size:12.8px; text-align:right; padding-top:2px;}
+  .row dd{margin:0;}
+  .small{font-size:12.8px; color:var(--sub);}
+  .pick{background:#f6f9fb; border:1px solid #cfdde8; border-radius:5px; padding:16px 20px; margin:16px 0;}
+  .pick h3{margin-top:0;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .chk{list-style:none; padding-left:0;}
+  .chk li{padding-left:22px; position:relative; margin:5px 0;}
+  .chk li::before{content:"□"; position:absolute; left:2px; top:-1px; color:var(--accent); font-size:14px;}
+  .fx{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#f2f4f6; padding:1px 5px; border-radius:3px; font-size:13px;}
+  .params{background:#fbfcfd; border:1px solid #cfdde8; border-radius:6px; padding:20px 24px; margin:14px 0;}
+  .params table{background:#fff;}
+  footer{margin-top:52px; padding-top:16px; border-top:1px solid var(--line); font-size:12.3px; color:var(--sub);}
+  @media print{
+    body{background:#fff; font-size:11.5pt;}
+    .wrap{box-shadow:none; padding:0; max-width:none;}
+    h2{page-break-after:avoid;}
+    .day,.pick,.note,.params{page-break-inside:avoid;}
+  }
+  @media (max-width:720px){
+    .wrap{padding:28px 18px 48px;}
+    .grid2{grid-template-columns:1fr;}
+    .row{grid-template-columns:56px 1fr;}
+    h1{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Travel Plan · V3 · 定稿</div>
+  <h1>广州 → 长春 8 日：两天滑雪（分开排）+ 雾凇 + 哈尔滨<small>黄先生 &amp; 林女士 · 2027-02-08 → 02-15 · 路线 A</small></h1>
+  <div class="meta">
+    <span>长春 4 晚 / 吉林 1 晚 / 哈尔滨 2 晚</span>
+    <span>8 天 7 晚</span>
+    <span>换酒店 2 次</span>
+  </div>
+  <div class="meta" style="margin-top:6px;">
+    <span>价格基准核实日 2026-12-18</span>
+    <span>舒适档人均 ≈ 10,600 元</span>
+    <span>文末附「关键参数」供核价</span>
+  </div>
+</header>
+
+<h2>结论</h2>
+<div class="lead">
+  <p><b>三处都改了，路线一格没动：</b>滑雪从「D2+D3 连排」拆成 <strong>D2 与 D4，中间隔一整天</strong>，每天压到 2 小时私教 + 1.5 小时自练、15:30 前收工；雾凇那晚<strong>固定下来，不设备选</strong>；冰雪大世界 <strong>15:30 进、18:45 出</strong>，亮灯那一下就留在园里看。</p>
+</div>
+<p>拆开滑雪这件事，我先说代价：连着两天学，肌肉记忆是连着的；隔一天再上雪，前一天的动作会忘掉三四成。所以 D3 晚上加一道很小的工序——回酒店看十分钟白天的视频，记两个要点，D4 开课前跟教练说「昨天学的是犁式转弯，今天先复习二十分钟」。有这一下，分开排的损失能补回来大半。</p>
+<p>雾凇那晚固定了，我反而更放心。因为这一注其实很便宜：<em>D6 不管有没有雾凇，11:30 都要去哈尔滨，酒店本来也要住。</em>没雾凇，损失的是一个早上，不是一天行程，也不是一晚房费。你们赌的是「能不能拍到」，不是「这趟值不值」——这两件事别混在一起。</p>
+
+<h2>本版三处改动</h2>
+<table>
+  <thead><tr><th style="width:24%">诉求</th><th style="width:38%">做法</th><th style="width:38%">副作用与补偿</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>滑雪别连着两天</strong><br>150cm、零基础，练完四小时后面几天拍不动照</td>
+      <td>滑雪排 <strong>D2（2/9）与 D4（2/11）</strong>，中间 D3 全排室内。每天 <strong>2h 私教 + 1.5h 自练</strong>，09:30–15:30 收工（原 16:30）</td>
+      <td>雪上总时长从 8h 降到 7h；动作为了衔接，D3 晚加 10 分钟视频复盘，D4 开课先复习 20 分钟。换来 D2/D4 傍晚都还有力气出门拍城市夜景</td>
+    </tr>
+    <tr>
+      <td><strong>雾凇那晚保留，不做可取消备选</strong></td>
+      <td>吉林 1 晚<strong>锁定</strong>，删掉所有「预报不好就退房」的话术。改为：D5 下午江边踩点、晚上查预报、21:30 睡，06:00 出门</td>
+      <td>失去「临时改道」的弹性，但 D6 本来就顺路北上，没雾凇只损失一个早上。备选晨间内容写在 D6 里</td>
+    </tr>
+    <tr>
+      <td><strong>冰雪大世界要看亮灯那一下</strong><br>15:30 进可以，别 17:50 就走</td>
+      <td>改为 <strong>15:30 入园 → 18:45 出园</strong>，中间三段户外 + 两次进暖房。亮灯后留足 70–80 分钟</td>
+      <td>户外总时长 3 小时（原 2h20）。补偿是暖房节奏 + 触屏手套 + 暖手宝轮换，见 D7</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>输入与假设（V3）</h2>
+<table>
+  <thead><tr><th style="width:16%">项目</th><th style="width:32%">取值</th><th style="width:22%">来源</th><th style="width:30%">改动后需重算</th></tr></thead>
+  <tbody>
+    <tr><td>同行构成</td><td>2 名成人（32 / 30 岁，新婚），1 间大床房</td><td>客户信息</td><td>住宿人均、私教 1 对 2 是否成立</td></tr>
+    <tr><td>滑雪基础</td><td><strong>两人均零基础</strong>；林女士身高 150cm</td><td>客户信息</td><td>150cm 影响雪具尺码与租借可行性（见滑雪章节）</td></tr>
+    <tr><td>滑雪目标</td><td>能自己从初级道滑下、能刹住；拍视频为顺带</td><td>客户信息</td><td>若升级为「学会平行式」，7 小时雪上时长不够</td></tr>
+    <tr><td>日期</td><td>2027-02-08 → 02-15，8 天 7 晚</td><td>客户信息</td><td><strong>不改 2/16</strong>（已排除）</td></tr>
+    <tr><td>住宿结构</td><td><strong>长春 4 + 吉林 1 + 哈尔滨 2 = 7 晚，退房 2 次</strong></td><td>客户定 A 版</td><td>加长白山则变 8 晚 / 4 次换店</td></tr>
+    <tr><td>雾凇</td><td><strong>固定 1 晚，不设取消条件</strong></td><td>客户明确要求</td><td>若改为可取消，则需保留哈尔滨第 3 晚库存</td></tr>
+    <tr><td>冰雪大世界</td><td>15:30 入园 – 18:45 出园，含亮灯</td><td>客户要求延后</td><td>若改为只看夜场，可 17:00 进、省 1.5h 户外</td></tr>
+    <tr><td>预算档位</td><td><strong>舒适档</strong>，人均 ≈ 10,600</td><td>默认值</td><td>省钱 ≈ 6,750 / 升级 ≈ 18,300</td></tr>
+    <tr><td>节奏</td><td>中等偏松：滑雪日只排一件事，15:30 收工</td><td>按反馈调整</td><td>—</td></tr>
+    <tr><td>排除项</td><td><strong>[韩屯农家院、亚布力一日、太阳岛雪博会、长白山]</strong></td><td>V2+V3 累积</td><td>全程零出现</td></tr>
+    <tr><td>忌口</td><td>无</td><td>未提供</td><td>清真/素食需整段替换餐饮</td></tr>
+    <tr><td>返程机场</td><td>哈尔滨太平 → 广州（开口程）</td><td>沿用</td><td>长春进出：+1 段高铁 +1 晚，人均 +400～700</td></tr>
+  </tbody>
+</table>
+
+<h2>这次旅行属于哪一档</h2>
+<p><span class="tag t-l1">L1</span><span class="tag t-l2">局部 L2</span> 主体 −15～−22℃ 干冷，只有两个半天摸到 L2：滑雪时的雪面风寒、雾凇清晨的江边。长白山排除后，全程<strong>没有一天需要扛 −28℃ 以下</strong>。对第一次来北方的南方人，这是对的档位：先学会在 −18℃ 里舒服地待三小时，比先去 −30℃ 证明自己能扛有用。</p>
+<p>文化坐标落在<strong>满族 + 俄侨 + 朝鲜族边缘</strong>三层：长春的伪满宫廷与电影工业、哈尔滨的道外与中央大街、吉林的满族火锅与老城。这决定了吃什么不是「东北菜」三个字，而是酸菜白肉、锅包肉、红肠大列巴、烧烤四条线。</p>
+
+<h2>滑雪专项（改：分开两天）</h2>
+
+<h3>为什么可以分开，以及怎么补回损失</h3>
+<p>零基础第一天在雪上会经历：穿板走五步 → 摔 → 起来 → 学会用犁式把速度压住 → 敢从初级道中段滑下。2 小时私教加 1.5 小时自练刚好走完一遍。<strong>第二天的作用是「固化」，隔一天的效果会打折</strong>——这是实话，我不藏着。但它打折的部分是可以人工补的：</p>
+<ul>
+  <li><strong>D3 晚上 10 分钟复盘：</strong>看当天视频，只记两个点（比如「膝盖再弯一点」「转弯先看要去的地方」），写在手机备忘录里。别记五个，记不住。</li>
+  <li><strong>D4 开课前 20 分钟复习：</strong>直接跟教练说「昨天学了犁式转弯，但隔了一天，先带她复习刹车和重心交换」。这句话能让第二节课不浪费在重新找感觉上。</li>
+  <li><strong>D3 不做剧烈活动：</strong>全天室内博物馆 + 步行，腿在恢复，不是在消耗。</li>
+</ul>
+
+<h3>雪场：还是长春莲花山，不去亚布力</h3>
+<p>两天都在同一个雪场，好处是 D4 不用重新适应雪道、不用重新租具、教练也认得你们。亚布力一日往返要 2 小时 40 分高铁，春节初级道人最多、私教最贵，最后雪上只剩三小时——那是「体验过滑雪」，不是「学会滑雪」。<strong>具体雪道开放、雪票与教练报价需以雪场官方公众号为准，出行前 1–2 周致电确认。</strong></p>
+
+<h3>150cm 在雪场会遇到的实际问题</h3>
+<p>这不是小事，成人雪具的最小码对 150cm 的人经常偏大，直接影响能不能刹住。</p>
+<table>
+  <thead><tr><th style="width:18%">装备</th><th style="width:44%">问题</th><th style="width:38%">怎么办</th></tr></thead>
+  <tbody>
+    <tr><td>雪鞋</td><td>成人女款常从 36 码起，偏大时脚在鞋里晃，压不住刃，刹车会「软」</td><td>订票时先问清最小码；不够就借儿童区的 34–35 码（儿童鞋硬度低，对新手反而更友好）</td></tr>
+    <tr><td>雪板</td><td>160cm 的成人板对 150cm 的人太重太长，转弯要靠「甩」</td><td>选板长到下巴左右的短板（约 140–145cm），明确跟租具处说「身高 150、零基础，要短板」</td></tr>
+    <tr><td>雪服</td><td>成人最小码袖长裤长常偏长，裤脚拖地会踩到</td><td>自带一条防水雪裤最稳；或租完当场试，裤脚能收到鞋帮以上才行</td></tr>
+    <tr><td>头盔</td><td>大码头盔会转，摔倒时保护不到位</td><td>要小码，戴上后左右晃头不松动为准</td></tr>
+    <tr><td>雪杖</td><td>新手常被发到偏长的杖，撑不住</td><td>倒过来握住杖尖，手臂自然下垂时杖身应接近垂直；不对就换</td></tr>
+  </tbody>
+</table>
+<p class="small">以上是通用适配逻辑，具体库存以雪场实际为准。建议 <strong>D1 晚上就让酒店帮打个电话问一遍小码库存</strong>，别到了现场才发现没有。</p>
+
+<h3>每天练什么（改：3.5 小时，15:30 收工）</h3>
+<table>
+  <thead><tr><th style="width:14%">时段</th><th style="width:43%">D2（2/9）第一次上雪</th><th style="width:43%">D4（2/11）隔一天再上</th></tr></thead>
+  <tbody>
+    <tr><td>09:30–10:00</td><td>取票、租具、换装（春节排队可能 1 小时，<strong>线上先买票</strong>）</td><td>直接上雪，不用再排队租具（装备可寄存或重租，重租更快）</td></tr>
+    <tr><td>10:00–12:00<br><span class="small">2h 私教</span></td>
+      <td>穿脱板、站姿（膝微屈、重心在前）、摔倒与安全起身、<strong>犁式刹车</strong>、魔毯使用</td>
+      <td><strong>先 20 分钟复习刹车与重心</strong>，再进犁式转弯（重心交换、外腿承重）、控速</td></tr>
+    <tr><td>12:00–13:00</td><td>午餐（自带面包坚果，雪场餐厅贵且排队）</td><td>同左</td></tr>
+    <tr><td>13:00–14:30<br><span class="small">1.5h 自练</span></td>
+      <td>初级道中段反复「直滑降 → 犁式刹停」。目标：<strong>在任意位置停住，不靠摔</strong></td>
+      <td>初级道整段连续 S 弯 3–4 趟。<strong>拍视频放在这一段</strong>，固定机位横拍，不跟拍</td></tr>
+    <tr><td>14:30–15:30</td><td>还具、返回市区。<strong>傍晚还有力气出门</strong>——按原方案这天到 16:30，是走不回酒店的</td><td>同左，晚上吃顿正经的犒劳两条腿</td></tr>
+  </tbody>
+</table>
+<div class="gold">
+  <strong>这个排法顺带解决了一件事：</strong>15:30 收工，D2 傍晚能去桂林路拍夜市小吃，D4 傍晚能去重庆路拍街景。林女士说的「后面几天没法拍照」，真正的原因是四小时雪上把当天的余量吃光了——不是滑雪本身有问题。
+</div>
+
+<h3>教练与雪票（估算，非报价）</h3>
+<table>
+  <thead><tr><th style="width:30%">项目</th><th class="num" style="width:20%">估算</th><th style="width:50%">说明</th></tr></thead>
+  <tbody>
+    <tr><td>私教 1 对 2，每次 2 小时</td><td class="num">400–700 元<br><span class="small">两人合计/次</span></td><td>两人合请一节，比分头请两个 1 对 1 省 30%–40%。<strong>两次课要同一位教练</strong>，D2 下课时就约 D4</td></tr>
+    <tr><td>私教 1 对 1</td><td class="num">300–500 元</td><td>若两人进度差很多（一人怕摔）可拆开</td></tr>
+    <tr><td>雪票（含板/鞋/杖）</td><td class="num">≈280 元/天</td><td>春节可能上浮，需官方确认</td></tr>
+    <tr><td>雪服 / 头盔 租赁</td><td class="num">≈60 / ≈30 元每天</td><td>必租，别用自己的羽绒服</td></tr>
+  </tbody>
+</table>
+<p><strong>约教练三件事：</strong>①春节最紧，<strong>提前 3–7 天</strong>通过雪场公众号或电话约，指定「零基础教学」的教练；②约 10:00 的早课时段，人少、雪面好；③D2 结束时当场锁 D4 同一人同一时段。</p>
+
+<h2>雾凇：这一晚我们赌，不设备选</h2>
+<p>按你们的意思，吉林那晚定死，不做「预报不好就退房」的备选。我把话说明白：<strong>雾凇不保证出现</strong>，它要前一晚高湿度、夜间降温、无风三个条件同时成立。所以下面不是退路，是<strong>把命中率尽量抬高的三个动作</strong>。</p>
+<ul>
+  <li><strong>D5 下午去江边踩点（30 分钟）：</strong>先走到明早要站的位置，看树挂有没有开始结、哪一段视野开阔。踩点比查预报更准，因为树挂是从凌晨开始长的。</li>
+  <li><strong>D5 晚上查官方雾凇预报：</strong>吉林市当地每天发布雾凇晨报，比天气 App 准。查完就睡，21:30 前躺下。</li>
+  <li><strong>06:00 出门，不要拖到 06:40：</strong>日出前 20 分钟到亮起来的 20 分钟，是唯一出片窗口（2 月中旬吉林日出约 6:50，估算）。晚到十分钟，就是逆光拍白墙。</li>
+</ul>
+<p><strong>地点是松花江市区段的雾凇长廊</strong>（临江门大桥一带是常见观景段，具体最佳位置问酒店前台，他们比攻略准），免费，城市步道，从江畔酒店走十分钟。<strong>不做雾凇岛</strong>——那要 5 点出城走 40 公里冰路，房间还是农家院，这正是上一版删掉它的原因。</p>
+<div class="note">
+  <strong>如果 D6 早上没有雾凇：</strong>不要在原地看着别人收三脚架。改走「江城广场晨景 + 松花江边慢慢走一圈 + 回酒店正经吃个早饭」，10:30 退房，11:30 的车照常。<strong>这一注输的是半卷照片，不是一天行程</strong>——这是市区长廊比雾凇岛值的地方。
+</div>
+
+<h2>冰雪大世界：亮灯那一下</h2>
+<p>按黄先生的要求，不走 17:50。但三小时户外是有代价的，所以排成「三段户外 + 两次暖房」的节奏，而不是一口气站到底。</p>
+<table>
+  <thead><tr><th style="width:16%">时间</th><th style="width:24%">在哪</th><th style="width:60%">干什么</th></tr></thead>
+  <tbody>
+    <tr><td>15:00</td><td>园区门口</td><td>到门口排队安检、取票。<strong>提前 30 分钟到，不占户外时间</strong></td></tr>
+    <tr><td>15:30–16:25</td><td><span class="tag t-l1">户外 A</span></td><td>白天冰建。这一段光最好，人像和冰建的细节都拍得出来，<strong>先把人像拍完</strong></td></tr>
+    <tr><td>16:25–16:45</td><td><span class="tag t-okt">暖房 1</span></td><td>热饮、上厕所、把手机和相机放进内袋回温。这一步决定后面还能不能拍</td></tr>
+    <tr><td>16:45–17:25</td><td><span class="tag t-l1">户外 B</span></td><td>日落前后，天空转蓝、冰体反光，是白天里最漂亮的一段</td></tr>
+    <tr><td>17:25–17:45</td><td><span class="tag t-okt">暖房 2</span></td><td>换暖足贴、换一块电池。<strong>亮灯前把手机掏出来预热</strong>，别在灯亮的瞬间才发现冻关机</td></tr>
+    <tr><td>17:45–18:45</td><td><span class="tag t-l1">户外 C</span></td><td>亮灯全开。这一段不用赶，慢慢走。<strong>主塔和冰滑梯周围人最密，往边缘的冰建走反而空</strong></td></tr>
+    <tr><td>18:45–19:00</td><td>出园</td><td>打车回中央大街，吃马迭尔</td></tr>
+  </tbody>
+</table>
+<p class="small">户外累计约 3 小时。2 月中旬哈尔滨日落约 17:05、亮灯约 17:10–17:20（<strong>估算，需以官方当日公告为准</strong>）；若亮灯时间不同，把 A/B 段的分界线整体前后挪，暖房两次不动。</p>
+<div class="gold">
+  <strong>拍亮灯那一下的实操：</strong>①<strong>触屏手套</strong>必戴——摘手套 30 秒手就木了，这是林女士上次的痛点根源；②手机挂绳套手腕，戴手套时容易滑；③进暖房前把镜头盖盖好，否则从 −20℃ 进 +20℃ 会立刻结雾，得等十分钟才散；④电池不放在外袋，内袋贴身两块轮换；⑤人像用白天那段的，夜景用广角拍全景——<strong>别指望在灯下拍出清楚的人脸</strong>，光比太大。
+</div>
+
+<h2>行程（V3）</h2>
+
+<div class="day">
+  <div class="day-h"><span class="day-n">DAY 1</span><span class="day-d">2/8 周一（初三）广州 → 长春</span><span class="day-s">宿 长春（第 1 晚）</span></div>
+  <dl class="row"><dt>主活动</dt><dd>落地后不排景点。下午酒店附近慢走适应，晚上铁锅炖。今晚三件事：约好明天雪场的票与教练、<strong>让酒店帮问一下 150cm 的小码雪鞋库存</strong>、把雪镜和滑雪袜拿出来。</dd></dl>
+  <dl class="row"><dt>交通</dt><dd>广州白云 → 长春龙嘉，直飞约 4h15m（估算，班次待核实）。龙嘉站城际到长春站约 15 分钟，或机场大巴约 50 分钟。</dd></dl>
+  <dl class="row"><dt>体感</dt><dd>白天 −10℃ 上下，夜间 −20℃。第一次出航站楼那 30 秒最刺，在廊桥里就把羽绒、帽子、手套穿好，别在门口翻行李。</dd></dl>
+  <dl class="row"><dt>吃</dt><dd>铁锅炖（排骨炖酸菜）+ 粘豆包。酒店周边 1 公里内解决，春节不少小店歇业。</dd></dl>
+  <dl class="row"><dt>要点</dt><dd>不租车、不夜间自驾。今晚睡够，明天要在雪上站三个半小时。</dd></dl>
+</div>
+
+<div class="day">
+  <div class="day-h"><span class="day-n ski">DAY 2</span><span class="day-d">2/9 周二（初四）滑雪第一次：站住、滑出、停住</span><span class="day-s">宿 长春（第 2 晚）· 莲花山</span></div>
+  <dl class="row"><dt>主活动</dt><dd>09:00 出发 → 09:30 到雪场取票租具换装 → <strong>10:00–12:00 私教</strong> → 午餐 → <strong>13:00–14:30 自练</strong> → 14:30 还具 → 15:30 回市区。</dd></dl>
+  <dl class="row"><dt>练什么</dt><dd>穿脱板、站姿、摔倒与安全起身、<strong>犁式刹车</strong>、魔毯。目标只有一个：在初级道任意位置停住，不靠摔。</dd></dl>
+  <dl class="row"><dt>交通</dt><dd>长春市区 ↔ 莲花山 包车或网约车，单程 50–60 分钟（估算 150 元/天）。<strong>不建议自己开车</strong>，雪场停车场是黑冰区。</dd></dl>
+  <dl class="row"><dt>体感</dt><dd>−15℃，滑起来不冷、停下来立刻冷。<strong>薄羽绒放在休息区</strong>，坐魔毯和吃饭时套上——新手最容易忽略、也最容易感冒的一环。</dd></dl>
+  <dl class="row"><dt>吃</dt><dd>午餐自带面包坚果巧克力，热饮在餐厅买。晚上回市区吃烧烤。</dd></dl>
+  <dl class="row"><dt>要点</dt><dd>头盔必戴，<strong>不上中级道</strong>。<strong>下课时当场约 D4 同一位教练同一时段。</strong>傍晚还有余力：去桂林路拍夜市，这天不用硬撑。</dd></dl>
+</div>
+
+<div class="day">
+  <div class="day-h"><span class="day-n">DAY 3</span><span class="day-d">2/10 周三（初五）长春：恢复日，全室内</span><span class="day-s">宿 长春（第 3 晚）</span></div>
+  <dl class="row"><dt>主活动</dt><dd>上午 <strong>伪满皇宫博物院</strong>（室内为主，3 小时；需预约，门票估算 70 元，待核实）。午餐后回酒店午休 2 小时——<strong>这个午休不要省，它是 D4 还能滑的前提</strong>。下午 <strong>长影旧址博物馆</strong>（室内，2–2.5 小时，门票估算 90–120 元，待核实）。晚上看 10 分钟滑雪视频，记两个要点。</dd></dl>
+  <dl class="row"><dt>交通</dt><dd>市内地铁 + 打车，单程 15–25 分钟。全天零跨城，零雪上活动。</dd></dl>
+  <dl class="row"><dt>体感</dt><dd>−10℃。室内外温差 30℃ 以上，进门先别脱外套等两分钟，眼镜起雾是常态。房间干燥，睡前放一盆水。</dd></dl>
+  <dl class="row"><dt>吃</dt><dd>中午同光路家常菜（锅包肉、溜肉段）；晚上桂林路小吃，少油一点，明天还要动。</dd></dl>
+  <dl class="row"><dt>要点</dt><dd>这一天的作用是让腿恢复。别加码——不要因为「空了一天」就塞进净月潭或冰雪新天地，那会把 D4 废掉。伪满皇宫春节可能缩短开放时间，需查官方公众号。</dd></dl>
+</div>
+
+<div class="day">
+  <div class="day-h"><span class="day-n ski">DAY 4</span><span class="day-d">2/11 周四（初六）滑雪第二次：转弯、控速、拍片</span><span class="day-s">宿 长春（第 4 晚）· 莲花山</span></div>
+  <dl class="row"><dt>主活动</dt><dd>09:00 出发 → 09:30 到 → <strong>10:00–12:00 私教（先复习 20 分钟）</strong> → 午餐 → <strong>13:00–14:30 自练 + 拍视频</strong> → 14:30 还具 → 15:30 回市区。</dd></dl>
+  <dl class="row"><dt>练什么</dt><dd>犁式转弯（重心交换、外腿承重）、控速、连续 S 弯、人多时的安全线路。目标：独立从初级道顶滑到底、在意停的地方停住、<strong>拍出一条完整不摔的片子</strong>。</dd></dl>
+  <dl class="row"><dt>交通</dt><dd>同 D2，同一路线，司机会熟。</dd></dl>
+  <dl class="row"><dt>体感</dt><dd>−15℃。隔了一天后肌肉酸痛正好在峰值，前 20 分钟会明显觉得「腿不听话」，这是正常的，热身开了就好。</dd></dl>
+  <dl class="row"><dt>吃</dt><dd>午餐自带。晚上吃顿正经的，锅包肉或饺子馆。明天不赶早，但后天 06:00 要起，今晚别熬。</dd></dl>
+  <dl class="row"><dt>要点</dt><dd>视频固定机位横拍，让林女士站在初级道中段。收工回酒店后把雪具清单过一遍，明天可以睡懒觉。</dd></dl>
+</div>
+
+<div class="day">
+  <div class="day-h"><span class="day-n">DAY 5</span><span class="day-d">2/12 周五（初七）长春 → 吉林市</span><span class="day-s">宿 吉林市·松花江畔（第 5 晚）· <strong>锁定不取消</strong></span></div>
+  <dl class="row"><dt>主活动</dt><dd>睡到自然醒，11:00 前后退房，高铁到吉林。下午<strong>去江边踩点 30 分钟</strong>（找到明早的机位），傍晚吃满族火锅，21:30 前睡。</dd></dl>
+  <dl class="row"><dt>交通</dt><dd>长春 → 吉林 城际高铁约 40 分钟（估算，二等座 30–40 元，班次待核实）。抵达后打车到酒店，市内 15 分钟内。全天 1 次跨城。</dd></dl>
+  <dl class="row"><dt>体感</dt><dd>−12℃，江边风寒更重。今晚把明早的东西单独装一个袋：暖足贴、护脸、防水手套、充电宝、保温杯。<strong>早上不找东西，等于多睡十分钟。</strong></dd></dl>
+  <dl class="row"><dt>吃</dt><dd>满族火锅（白肉血肠、酸菜）。市区选择比村里多得多——这也是不住韩屯的额外好处。</dd></dl>
+  <dl class="row"><dt>要点</dt><dd>这一晚已定死，不做备选。今晚只做三件事：踩点、查雾凇晨报、<strong>把行李收到「明早只差穿衣服」的程度</strong>。明早 06:00 起，别刷手机到十二点。</dd></dl>
+</div>
+
+<div class="day">
+  <div class="day-h"><span class="day-n">DAY 6</span><span class="day-d">2/13 周六（初八）雾凇长廊 → 哈尔滨</span><span class="day-s">宿 哈尔滨（第 6 晚）</span></div>
+  <dl class="row"><dt>主活动</dt><dd>06:00 出门，<strong>06:20 到雾凇长廊</strong>（免费，城市步道），拍到 08:00。回酒店吃早饭、退房。11:30 高铁去哈尔滨，14:00 到。下午中央大街慢走 + 索菲亚教堂外观（不进付费点，省体力）。晚上老道外。</dd></dl>
+  <dl class="row"><dt>若没雾凇</dt><dd>改走江城广场晨景 + 江边散步，回酒店吃个正经早饭，10:30 退房，11:30 的车照常。<strong>不损失行程，只损失照片。</strong></dd></dl>
+  <dl class="row"><dt>交通</dt><dd>吉林 → 哈尔滨 动车约 2 小时 10 分（估算，二等座 140–170 元，班次待核实）。<strong>步行 + 高铁，全程没有冰路车程。</strong>全天 1 次跨城。</dd></dl>
+  <dl class="row"><dt>体感</dt><dd>清晨江边 −20℃，站 100 分钟是这趟最冷的一段。暖足贴、护脸、手套全上；手机贴暖宝宝，电池内袋轮换。</dd></dl>
+  <dl class="row"><dt>吃</dt><dd>午饭在吉林站附近；晚上老道外：张包铺排骨包子、老厨家锅包肉、大拉皮。</dd></dl>
+  <dl class="row"><dt>要点</dt><dd>雾凇靠运气，节奏不靠运气——不管拍到什么，08:00 收工，11:30 上车。别为了多拍十分钟误了车。</dd></dl>
+</div>
+
+<div class="day">
+  <div class="day-h"><span class="day-n">DAY 7</span><span class="day-d">2/14 周日（初九）哈尔滨：慢上午 + 冰雪大世界看亮灯</span><span class="day-s">宿 哈尔滨（第 7 晚）</span></div>
+  <dl class="row"><dt>主活动</dt><dd>上午 09:30 起，道里菜市场买红肠大列巴、中华巴洛克慢走（<strong>全室内或短距离，为下午存手</strong>）。午餐吃热乎的、吃慢一点。饭后回酒店休息 1 小时。<strong>15:00 到园区门口 → 15:30 入园 → 18:45 出园</strong>，具体节奏见上文三段时间表。</dd></dl>
+  <dl class="row"><dt>交通</dt><dd>市区打车/地铁，单程 20–30 分钟。全天零跨城。</dd></dl>
+  <dl class="row"><dt>体感</dt><dd>−18℃，江边开阔地体感 −25℃。<strong>户外累计 3 小时，中间两次进暖房</strong>——不是硬扛三小时，是分成三段。</dd></dl>
+  <dl class="row"><dt>吃</dt><dd>中午砂锅或杀猪菜，让身体带着热量进园。园内只买热饮。出园后回中央大街吃马迭尔。</dd></dl>
+  <dl class="row"><dt>要点</dt><dd>亮灯的那一下留在园里看，这是这天的全部目的。带触屏手套、两块电池、两个暖手宝。若遇极端天气闭园，改看中央大街夜景 + 老道外，不硬等。</dd></dl>
+</div>
+
+<div class="day">
+  <div class="day-h"><span class="day-n">DAY 8</span><span class="day-d">2/15 周一（初十）哈尔滨 → 广州</span><span class="day-s">宿 无</span></div>
+  <dl class="row"><dt>主活动</dt><dd>05:30 起，06:30 出发去机场，09:30–10:30 起飞，14:00–15:00 落地广州。</dd></dl>
+  <dl class="row"><dt>交通</dt><dd>市区 → 太平机场：机场大巴约 50 分钟（估算 20 元）或打车 40 分钟（估算 120–150 元）。哈尔滨 → 广州 直飞约 4h40m（估算，班次待核实）。</dd></dl>
+  <dl class="row"><dt>体感</dt><dd>清晨 −22℃ 等车最难受。最厚的手套放随身包，别托运。</dd></dl>
+  <dl class="row"><dt>吃</dt><dd>机场吃，提前买面包。</dd></dl>
+  <dl class="row"><dt>要点</dt><dd>2/15 是返程高峰，机票最贵且易售罄，<strong>这张票优先锁</strong>。冬季航班有除冰延误，不选转机。</dd></dl>
+</div>
+
+<h2>住宿</h2>
+<table>
+  <thead><tr><th style="width:16%">住宿段</th><th style="width:9%">晚数</th><th style="width:37%">住哪、为什么</th><th style="width:38%">订房硬要求</th></tr></thead>
+  <tbody>
+    <tr><td>长春</td><td>4 晚</td><td>人民广场 / 重庆路一带，地铁与打车方便。<strong>连住 4 晚不换店</strong>：两个滑雪日回来都不用收行李，这是给林女士最直接的减负</td><td>地暖或暖气可调、24 小时热水、地铁 500 米内、可免费取消</td></tr>
+    <tr><td>吉林市</td><td>1 晚</td><td><strong>松花江畔、临江门一带正规酒店</strong>。雾凇长廊就在江边，早上走十分钟<br><span class="small">按客户要求：这一晚<strong>固定，不做可取消备选</strong></span></td><td>地暖、24 小时热水、能 06:00 出门（前台 24 小时有人）、离江边步行 15 分钟内</td></tr>
+    <tr><td>哈尔滨</td><td>2 晚</td><td>中央大街步行 10 分钟内的<strong>第二排街</strong>。正街春节溢价最狠，退一条街价差三到四成，体感几乎没区别</td><td>同上，另加：离冰雪大世界打车 20 分钟内</td></tr>
+  </tbody>
+</table>
+<p class="small">总计 7 晚、退房 2 次。仍建议订「可免费取消」的房价——<strong>不是给雾凇留退路（那一晚已经定死），是防航班取消或雪场关闭这类不可控变动。</strong></p>
+<div class="note">
+  <strong>关于「房间和图片差很远」：</strong>①只订可免费撤销的；②下单前让酒店发<strong>当季实拍视频</strong>，不是官方图；③到店先看房再办入住，不满意当场换。吉林那晚尤其要看暖气实拍——江边老楼有些是空调取暖，−20℃ 的夜里会顶不住。
+</div>
+
+<h2>清单</h2>
+
+<div class="grid2">
+  <div>
+    <h4>证件与票务</h4>
+    <ul class="chk">
+      <li>身份证（住宿 + 高铁 + 景区实名预约）</li>
+      <li>机票行程单截图（存本地，机场信号差）</li>
+      <li>高铁票（注意「长春站/长春西」「吉林站/吉林西」别搞混）</li>
+      <li>预约截图：伪满皇宫、长影旧址、冰雪大世界</li>
+      <li><strong>雪场门票 ×2 天 + 教练课 ×2 节</strong>预约凭证</li>
+      <li>滑雪专项保险（普通旅游险多不赔滑雪）</li>
+      <li>旅游意外险（含低温、冰雪路面意外）</li>
+    </ul>
+
+    <h4>衣物（三层法）</h4>
+    <ul class="chk">
+      <li>贴身排汗层 ×3（速干，<strong>绝不棉质</strong>）</li>
+      <li>中间保暖层 ×2（抓绒 / 薄羽绒）</li>
+      <li>外层防风羽绒 ×1（长款过膝，挡风比保暖重要）</li>
+      <li>可压缩薄羽绒 ×1（<strong>滑雪休息时套上</strong>）</li>
+      <li>保暖内衣裤 ×2、羊毛袜 ×4</li>
+      <li>帽子护耳、护脸、防水手套 ×2</li>
+      <li>滑雪袜（长筒）×2——雪鞋硬，棉袜会磨破脚踝</li>
+      <li>雪镜（自备，租的常刮花）</li>
+      <li><strong>防水雪裤 ×1（150cm 必需）</strong>——成人租的最小码常偏长，裤脚拖地会踩到</li>
+    </ul>
+
+    <h4>鞋与防滑</h4>
+    <ul class="chk">
+      <li>防滑雪地靴（深纹大底，鞋内留一指空间）</li>
+      <li>简易冰爪（江边步道、景区栈道必用）</li>
+      <li>暖足贴 ×1 盒（雾凇清晨、冰雪大世界各一对）</li>
+      <li>备用鞋垫</li>
+    </ul>
+  </div>
+
+  <div>
+    <h4>电子与保温（冰雪大世界靠这些撑 3 小时）</h4>
+    <ul class="chk">
+      <li>充电宝 ≥20000mAh</li>
+      <li><strong>手机暖宝宝</strong>（贴背面）</li>
+      <li>相机备用电池 ×2，全部内袋贴身</li>
+      <li><strong>触屏手套</strong>——拍亮灯那一下的关键，摘手套 30 秒手就木</li>
+      <li>手机挂绳（戴手套容易滑脱）</li>
+      <li>手机防水袋（摔雪里、口袋化雪会进水）</li>
+      <li>密封袋（相机进暖房前套住，防结雾）</li>
+      <li>多口充电器 + 插线板</li>
+    </ul>
+
+    <h4>药品与护肤</h4>
+    <ul class="chk">
+      <li>感冒药、退烧药、肠胃药</li>
+      <li>创可贴 + 碘伏（冰面摔倒最高频）</li>
+      <li><strong>跌打损伤喷雾 / 活络油</strong>（两晚必用，D4 的酸痛峰值）</li>
+      <li>润唇膏、高保湿面霜、护手霜</li>
+      <li>眼药水（雪地反光）</li>
+      <li>常用药（8 天 + 2 天余量）</li>
+    </ul>
+
+    <h4>现金与其他</h4>
+    <ul class="chk">
+      <li>现金 300–500 元</li>
+      <li>保温杯（雾凇清晨、冰雪大世界全靠它）</li>
+      <li>零食（坚果、巧克力，雪场与景区餐饮贵且排队）</li>
+      <li>纸巾、湿巾、小垃圾袋</li>
+      <li>折叠购物袋（红肠、大列巴）</li>
+    </ul>
+
+    <h4>按时间倒排</h4>
+    <ul class="chk">
+      <li>D-60～D-45：机票（2/15 优先锁）</li>
+      <li>D-45～D-30：全部酒店（7 晚，2 次退房）</li>
+      <li>D-15 开售当天：高铁票（预售期通常 15 天，以 12306 公告为准）</li>
+      <li>D-15～D-7：伪满皇宫、长影旧址、冰雪大世界 预约</li>
+      <li><strong>D-7～D-3：雪票 ×2 + 教练 ×2（同一人，D2 与 D4）</strong></li>
+      <li>D-3：致电雪场确认 <strong>150cm 小码雪鞋与短板库存</strong>；查雾凇晨报</li>
+      <li>D-1：确认航班、装备试穿、雪镜与滑雪袜装包</li>
+    </ul>
+  </div>
+</div>
+
+<h2>预算</h2>
+<p><strong>口径：</strong>单人价、人民币、含税实付；2 名成人共用 1 间大床房（住宿按半间摊）；含广州往返大交通，不含购物与酒水。按 2027 春节峰值估算，非报价。</p>
+<p><strong>本版金额与 V2 相同</strong>——改的是时段与顺序，不改天数、不改门票数量：两个滑雪日仍是两天（雪票按天计价，不按小时），冰雪大世界停留更久不另收费，雾凇长廊本就免费。</p>
+<table>
+  <thead>
+    <tr><th style="width:17%">项目</th><th style="width:33%">明细</th><th class="num" style="width:17%">省钱档</th><th class="num" style="width:17%">舒适档</th><th class="num" style="width:16%">升级档</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1. 大交通</td><td>广州↔长春 / 哈尔滨 往返直飞含税（春运峰值）</td><td class="num">2,600</td><td class="num">3,400</td><td class="num">4,800</td></tr>
+    <tr><td>2. 区间交通</td><td>长春↔莲花山 包车 2 天 + 长春→吉林 高铁 + 吉林→哈尔滨 动车 + 两段机场 + 市内</td><td class="num">350</td><td class="num">500</td><td class="num">900</td></tr>
+    <tr><td>3. 住宿</td><td>7 晚（长春 4 / 吉林 1 / 哈尔滨 2），人均 = 房价 ÷ 2，含春节溢价</td><td class="num">1,050</td><td class="num">1,925</td><td class="num">3,500</td></tr>
+    <tr><td>4. 门票 + 雪上</td><td>雪票 ×2 天 ≈560 / 雪服 ≈120 / 头盔 ≈60 / <strong>私教 1 对 2 ×2 节 ≈550</strong> / 伪满皇宫 ≈70 / 长影 ≈100 / 雾凇长廊 0 / 冰雪大世界 328（2026-12-18 核实基准）</td><td class="num">1,100</td><td class="num">1,800</td><td class="num">3,000</td></tr>
+    <tr><td>5. 餐饮</td><td>8 天，约 150 元/天；两个滑雪日自带午餐</td><td class="num">640</td><td class="num">1,200</td><td class="num">2,400</td></tr>
+    <tr><td>6. 装备</td><td>一次性：雪镜、护脸、滑雪袜、防水手套、冰爪、暖贴、防水雪裤。雪具雪服不买，租</td><td class="num">400</td><td class="num">800</td><td class="num">2,000</td></tr>
+    <tr><td colspan="2"><strong>小计</strong></td><td class="num">6,140</td><td class="num">9,625</td><td class="num">16,600</td></tr>
+    <tr><td>7. 杂项</td><td>小计的 10%</td><td class="num">614</td><td class="num">963</td><td class="num">1,660</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="2"><strong>单人合计</strong></td><td class="num">≈ 6,750</td><td class="num">≈ 10,600</td><td class="num">≈ 18,300</td></tr>
+    <tr><td colspan="2"><strong>两人总价</strong></td><td class="num">≈ 13,500</td><td class="num">≈ 21,200</td><td class="num">≈ 36,600</td></tr>
+    <tr><td colspan="2"><strong>人均每天</strong></td><td class="num">≈ 844</td><td class="num">≈ 1,325</td><td class="num">≈ 2,283</td></tr>
+  </tfoot>
+</table>
+<p class="small">若改 2/16 返程：多住 1 晚（375 元/人）+ 1 天餐（150）+ 市内（30）≈ <strong>555 元/人</strong>，故 <span class="fx">2/15 价 − 2/16 价 &gt; 555</span> 才划算。客户已排除，此处仅留记录。</p>
+
+<h2>风险：这一趟最可能出问题的 3 件事</h2>
+
+<h3>1. 两个滑雪日分开排，D4 遇到「酸痛峰值 + 手感丢失」的双重打折</h3>
+<p>这是本版新增的结构性风险，也是分开排的代价。D4 上午前 20 分钟大概率会觉得腿沉、动作做不出来，如果这时候正好上坡，容易挫败甚至硬撑受伤。</p>
+<p><strong>对策：</strong>①D4 开课前明确要求教练「先复习 20 分钟刹车与重心」；②D3 午休 2 小时、晚上只看视频不做别的；③<strong>D4 如果状态确实差，就把目标从「转弯」降到「把刹车练到闭眼都对」</strong>——这不丢人，七小时雪上能稳稳停住已经是合格的新手；④跌打喷雾当晚就用，别等到第二天。</p>
+
+<h3>2. 雾凇这一晚是赌注，且已经定死没有退路</h3>
+<p>雾凇要前一晚高湿度、夜间降温、无风同时成立，2 月中旬命中率高于 1 月但绝非天天有。这一晚已按客户要求锁定，不做可取消备选，所以「没出现」这件事必须提前接受。</p>
+<p><strong>对策：</strong>①D5 下午踩点是提高命中率最有效的动作，比查预报准；②06:00 出门，晚十分钟就是逆光白墙；③<strong>没雾凇就按 D6 的备选晨间走，11:30 的车照常</strong>——损失半个早上，不损失行程；④把期待值管理好：这趟的核心记忆是滑雪和亮灯，雾凇是加分项，不是及格线。</p>
+
+<h3>3. 春节峰值 + 冰雪大世界 3 小时户外，冷和挤同时来</h3>
+<p>2/15 返程是春运高峰，机票最贵且易售罄；冰雪大世界在春节限流，15:30 入园时排队可能比平时长；而亮灯后（17:10 之后）是全园人最多的时段，主塔和冰滑梯周围几乎挪不动。同时 3 小时户外，手和电池都会先撑不住。</p>
+<p><strong>对策：</strong>①机票酒店今天就锁，两边都可退改；②15:00 到门口，把排队时间放在户外之前；③<strong>亮灯后往边缘冰建走</strong>，主塔人最密，边缘反而空；④触屏手套 + 两块电池 + 两个暖手宝轮换，每 40 分钟进一次暖房；⑤若遇极端天气闭园（第 27 届曾在 2026/2/21 因高温提前闭园并全额退票），改看中央大街夜景，不硬等。</p>
+
+<h2>待确认 / 待核实</h2>
+<table>
+  <thead><tr><th style="width:25%">项目</th><th style="width:39%">现状</th><th style="width:36%">查询渠道</th></tr></thead>
+  <tbody>
+    <tr><td><strong>莲花山：150cm 小码雪鞋与短板库存</strong></td><td>无法确认库存。这是本版最该提前打电话的一项</td><td>雪场官方电话 / 公众号（D-3 前问清）</td></tr>
+    <tr><td>莲花山 雪票 / 教练 / 租赁价</td><td>雪票 ≈280/天、私教 1 对 2 ≈400–700/节（2h），<strong>全部估算</strong></td><td>同上，春节可能调价限流</td></tr>
+    <tr><td>教练能否连约 D2 与 D4 同一人</td><td>需电话确认排班</td><td>直接问「能不能约 2/9 和 2/11 同一时段同一位零基础教练」</td></tr>
+    <tr><td>冰雪大世界亮灯准确时间</td><td>估算 17:10–17:20，2 月中旬日落约 17:05</td><td>官方公众号当日公告 / 入园时问工作人员</td></tr>
+    <tr><td>冰雪大世界是否允许出园再入</td><td>未核实。若为单次入园，暖房必须在园内</td><td>入园看导览图 / 官方客服</td></tr>
+    <tr><td>冰雪大世界 2027 票价与开闭园</td><td>仅有第 28 届基准：2026-12-16 开园、12/16–12/23 酬宾 298、12/24 起 328（2026-12-18 核实）</td><td>官方公众号（闭园公告首发地）</td></tr>
+    <tr><td>吉林雾凇长廊最佳观景段</td><td>临江门大桥一带为常见段，具体机位未核实</td><td>酒店前台（当地信息最准）+ 吉林雾凇晨报</td></tr>
+    <tr><td>广州↔长春 / 哈尔滨 机票</td><td>量级 2,600–4,800 往返（估算），2027 春运未放价</td><td>航司 App + 价格提醒</td></tr>
+    <tr><td>高铁班次与票价</td><td>长春→吉林、吉林→哈尔滨 为时长估算</td><td>12306（预售期通常 15 天，以官方公告为准）</td></tr>
+    <tr><td>伪满皇宫、长影旧址 票价与开放时间</td><td>估算；春节可能缩短营业或分时预约</td><td>各馆官方公众号</td></tr>
+    <tr><td>2027 春节假期安排</td><td>按 2/5–2/13 估算</td><td>国务院办公厅通知</td></tr>
+    <tr><td>天气与体感</td><td>−8～−25℃ 为常年同期量级，非 2027 实测</td><td>行前 7 天中央气象台，看风寒指数</td></tr>
+  </tbody>
+</table>
+
+<h2>关键参数（供预算师按同一版核价）</h2>
+<div class="params">
+  <h4 style="margin-top:0;">A. 团型与口径</h4>
+  <table>
+    <tbody>
+      <tr><th style="width:26%">团型</th><td>2 成人（32 / 30 岁，新婚），1 间大床房，共 1 间/晚</td></tr>
+      <tr><th>行程区间</th><td>2027-02-08（周一）→ 2027-02-15（周一），<strong>8 天 7 晚</strong></td></tr>
+      <tr><th>路线</th><td>A 版：广州 → 长春 → 吉林 → 哈尔滨 → 广州（<strong>开口程</strong>，哈尔滨出）</td></tr>
+      <tr><th>住宿结构</th><td>长春 4 晚 + 吉林 1 晚 + 哈尔滨 2 晚；<strong>退房 2 次</strong></td></tr>
+      <tr><th>预算档</th><td>舒适档（另附省钱 / 升级两档）</td></tr>
+      <tr><th>价格口径</th><td>单人价、人民币、含税实付、含往返大交通、不含购物酒水；按 2027 春节峰值估算</td></tr>
+      <tr><th>排除项</th><td>韩屯农家院、亚布力一日往返、太阳岛雪博会、长白山</td></tr>
+    </tbody>
+  </table>
+
+  <h4>B. 每晚住哪</h4>
+  <table>
+    <thead><tr><th style="width:10%">晚次</th><th style="width:14%">日期</th><th style="width:16%">城市</th><th style="width:34%">区域 / 要求</th><th style="width:26%">备注</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>2/8 周一</td><td>长春</td><td>人民广场 / 重庆路</td><td>落地日，不排景点</td></tr>
+      <tr><td>2</td><td>2/9 周二</td><td>长春</td><td>同上（连住）</td><td>滑雪日 1</td></tr>
+      <tr><td>3</td><td>2/10 周三</td><td>长春</td><td>同上（连住）</td><td>恢复日，全室内</td></tr>
+      <tr><td>4</td><td>2/11 周四</td><td>长春</td><td>同上（连住）</td><td>滑雪日 2</td></tr>
+      <tr><td>5</td><td>2/12 周五</td><td><strong>吉林市</strong></td><td>松花江畔 / 临江门，正规酒店</td><td><strong>固定不取消</strong>；江边步行 15 分钟内</td></tr>
+      <tr><td>6</td><td>2/13 周六</td><td><strong>哈尔滨</strong></td><td>中央大街步行 10 分钟内第二排街</td><td>上午雾凇后 11:30 高铁</td></tr>
+      <tr><td>7</td><td>2/14 周日</td><td>哈尔滨</td><td>同上（连住）</td><td>冰雪大世界日</td></tr>
+      <tr><td>—</td><td>2/15 周一</td><td>—</td><td>—</td><td>返程，无住宿</td></tr>
+    </tbody>
+  </table>
+
+  <h4>C. 滑雪排哪两天</h4>
+  <table>
+    <thead><tr><th style="width:14%">项</th><th style="width:43%">滑雪日 1</th><th style="width:43%">滑雪日 2</th></tr></thead>
+    <tbody>
+      <tr><td>日期</td><td><strong>2027-02-09（周二）</strong></td><td><strong>2027-02-11（周四）</strong></td></tr>
+      <tr><td>地点</td><td>长春 莲花山滑雪场</td><td>长春 莲花山滑雪场（同一雪场）</td></tr>
+      <tr><td>雪上时长</td><td>3.5h（2h 私教 + 1.5h 自练）</td><td>3.5h（2h 私教 + 1.5h 自练，<strong>前 20 分钟复习</strong>）</td></tr>
+      <tr><td>私教</td><td>1 对 2，2 小时，1 节</td><td>1 对 2，2 小时，1 节（<strong>与 D1 同一位</strong>）</td></tr>
+      <tr><td>时段</td><td>09:30 到雪场 / 10:00–12:00 课 / 13:00–14:30 自练 / 15:30 回市区</td><td>同左</td></tr>
+      <tr><td>交通</td><td>市区包车往返，单程 50–60 分钟</td><td>同左</td></tr>
+      <tr><td>中间日</td><td colspan="2">2/10（周三）不滑雪，全室内：伪满皇宫 + 长影旧址，午休 2 小时</td></tr>
+    </tbody>
+  </table>
+
+  <h4>D. 门票与时段</h4>
+  <table>
+    <thead><tr><th style="width:12%">日期</th><th style="width:22%">项目</th><th style="width:20%">时段</th><th style="width:12%">是否预约</th><th style="width:34%">计价口径</th></tr></thead>
+    <tbody>
+      <tr><td>2/9</td><td>莲花山 雪票 + 雪服 + 头盔</td><td>09:30–15:30</td><td>是</td><td>按天计价，雪票约 280/天</td></tr>
+      <tr><td>2/9</td><td>私教 1 对 2（2h）</td><td>10:00–12:00</td><td>是</td><td>按节计价，2 人合计</td></tr>
+      <tr><td>2/10</td><td>伪满皇宫博物院</td><td>09:00–12:00</td><td>是</td><td>按人头，约 70</td></tr>
+      <tr><td>2/10</td><td>长影旧址博物馆</td><td>14:00–16:30</td><td>是</td><td>按人头，约 90–120</td></tr>
+      <tr><td>2/11</td><td>莲花山 雪票 + 雪服 + 头盔</td><td>09:30–15:30</td><td>是</td><td>按天计价，同 2/9</td></tr>
+      <tr><td>2/11</td><td>私教 1 对 2（2h）</td><td>10:00–12:00</td><td>是</td><td>按节计价，同 2/9</td></tr>
+      <tr><td>2/13</td><td>雾凇长廊</td><td>06:20–08:00</td><td>否</td><td><strong>免费</strong>，无门票无摆渡</td></tr>
+      <tr><td>2/14</td><td>冰雪大世界</td><td><strong>15:30–18:45</strong><br><span class="small">15:00 到门口排队</span></td><td>是（限流）</td><td>按人头，328（2026-12-18 核实基准）；<strong>停留时长不影响票价</strong></td></tr>
+      <tr><td>—</td><td>中央大街 / 索菲亚外观 / 雾凇</td><td>—</td><td>否</td><td>免费</td></tr>
+    </tbody>
+  </table>
+
+  <h4>E. 跨城段（共 3 段）</h4>
+  <table>
+    <thead><tr><th style="width:12%">日期</th><th style="width:30%">区间</th><th style="width:28%">方式与时长</th><th style="width:30%">备注</th></tr></thead>
+    <tbody>
+      <tr><td>2/12</td><td>长春 → 吉林</td><td>城际高铁 ≈40 分钟</td><td>11:00 前后退房</td></tr>
+      <tr><td>2/13</td><td>吉林 → 哈尔滨</td><td>动车 ≈2h10m</td><td>11:30 发车，14:00 前后到</td></tr>
+      <tr><td>2/15</td><td>哈尔滨 → 广州</td><td>直飞 ≈4h40m</td><td>09:30–10:30 起飞</td></tr>
+    </tbody>
+  </table>
+
+  <h4>F. 不含项（核价时请勿计入）</h4>
+  <p style="margin:6px 0 0;">长白山（含万达雪场）、亚布力、太阳岛雪博会、雪乡、购物与酒水、2/16 及以后的住宿、任何「景区含接送」打包产品。</p>
+</div>
+
+<div class="ok">
+  <strong>最后一句：</strong>这版的所有改动都在「时段」和「顺序」上，没有动钱、没有动天数、没有动路线。所以如果预算师那边核出来和 V2 有差价，那一定不是这三处改动造成的，是价格基准更新了——按文末 D、E 两张表的时段去核，口径才对得上。
+</div>
+
+<footer>
+  V3 · 定稿 · 客户定 A 版后按三处反馈修订（滑雪拆分 / 雾凇固定 / 冰雪大世界延至亮灯后）<br>
+  价格基准核实日 2026-12-18 · 未标注确定值的均为估算区间 · 出行前请以官方渠道为准<br>
+  假设：2 成人 / 1 间房 / 舒适档 / 中等偏松节奏 / 排除项 [韩屯农家院、亚布力、雪博会、长白山]
+</footer>
+
+</div>
+</body>
+</html>

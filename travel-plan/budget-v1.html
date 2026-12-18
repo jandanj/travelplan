@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广州 → 长春 · 2027 春节 8 天预算方案</title>
+<style>
+  :root{
+    --ink:#0f2233;
+    --ink-2:#30475e;
+    --muted:#6b7f93;
+    --line:#dbe4ec;
+    --bg:#f5f8fb;
+    --card:#ffffff;
+    --ice:#0e7490;
+    --ice-soft:#e6f4f8;
+    --deep:#0b3a53;
+    --warn:#a4570d;
+    --warn-bg:#fdf3e7;
+    --ok:#14663f;
+    --ok-bg:#e8f5ee;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    font-size:15px;
+    line-height:1.75;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+  header.hero{
+    background:linear-gradient(135deg,#0b3a53 0%,#0e5b78 55%,#11718f 100%);
+    color:#fff;padding:44px 0 36px;margin-bottom:28px;
+  }
+  header.hero .wrap{padding-bottom:0}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin:0 0 10px}
+  h1{font-size:30px;line-height:1.35;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+  .hero-sub{font-size:14px;opacity:.88;margin:0}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .chip{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 12px;font-size:12.5px;
+  }
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin-bottom:20px}
+  h2{font-size:19px;margin:0 0 6px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+  h2 .num{
+    font-size:12px;font-weight:700;color:var(--ice);background:var(--ice-soft);
+    border-radius:6px;padding:2px 7px;letter-spacing:.04em;flex:none;
+  }
+  .lead{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+  h3{font-size:15px;margin:22px 0 8px;color:var(--deep);font-weight:700}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:20px}
+  li{margin-bottom:6px}
+  strong{font-weight:650}
+  small{font-size:12px;color:var(--muted)}
+
+  .concl{background:linear-gradient(180deg,#fbfdfe,#f2f8fb);border:1px solid #cfe3ec;border-radius:12px;padding:20px 22px}
+  .concl p{margin:0 0 8px}
+  .concl p:last-child{margin-bottom:0}
+  .big{font-size:26px;font-weight:700;color:var(--deep);letter-spacing:-.02em}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 6px}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#eef4f8;color:var(--ink-2);font-weight:650;font-size:12.5px;border-bottom:1px solid #cfdde6}
+  tbody tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{background:#f7fafc;font-weight:700}
+  tr.total td.num{color:var(--deep)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 20px}
+  .tier{border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;background:#fbfdff}
+  .tier.rec{border-color:var(--ice);background:linear-gradient(180deg,#f2fbfd,#ffffff);box-shadow:0 1px 0 var(--ice-soft)}
+  .tier .name{font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:.02em}
+  .tier .rec-tag{font-size:11px;color:#fff;background:var(--ice);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+  .tier .amt{font-size:23px;font-weight:700;color:var(--deep);margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .tier .sub{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .tier ul{padding-left:16px;margin:0;font-size:12.5px;color:var(--ink-2)}
+  .tier li{margin-bottom:4px}
+
+  .note{border-left:3px solid var(--ice);background:var(--ice-soft);padding:12px 16px;border-radius:0 8px 8px 0;font-size:13px;margin:14px 0}
+  .note.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+  .note.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+  .note p{margin:0}
+
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;background:#eef4f8;color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+  .tag.est{background:#fdf3e7;color:var(--warn);border-color:#f0d7b8}
+  .tag.fix{background:var(--ok-bg);color:var(--ok);border-color:#c4e3d2}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fbfdff;margin-bottom:12px}
+  .q .n{font-weight:700;color:var(--ice);font-size:12px;letter-spacing:.06em}
+
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:18px 20px 0;border-top:1px solid var(--line);margin-top:8px}
+
+  @media (max-width:760px){
+    body{font-size:14px}
+    h1{font-size:23px}
+    section{padding:20px 16px;border-radius:12px}
+    .tiers{grid-template-columns:1fr}
+    .grid2{grid-template-columns:1fr}
+    .wrap{padding:0 12px 56px}
+    table{font-size:12.5px}
+    th,td{padding:7px 6px}
+  }
+  @media print{
+    body{background:#fff;font-size:11.5pt}
+    header.hero{background:#0b3a53 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{break-inside:avoid;border-color:#ccc}
+    .tiers{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Travel Budget Sheet / 预算师口径</p>
+    <h1>广州 → 长春 · 2027 春节 8 天预算方案</h1>
+    <p class="hero-sub">2027-02-08 出发，2027-02-15 返程 · 7 晚 8 天 · 三档预算 + 逐项花费清单</p>
+    <div class="hero-meta">
+      <span class="chip">价格时点：2026-12-18</span>
+      <span class="chip">币种：人民币含税实付</span>
+      <span class="chip">默认 2 成人 / 1 间双床房</span>
+      <span class="chip">人均口径，含广州往返大交通</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- 1 结论 -->
+<section>
+  <h2><span class="num">01</span>结论先行</h2>
+  <div class="concl">
+    <p><span class="big">人均 7,117 / 11,000 / 19,470 元</span>（省钱 / 舒适 / 升级），2 成人合计 <strong>14,234 / 22,000 / 38,940 元</strong>。</p>
+    <p>折人均每天：<strong>890 / 1,375 / 2,434 元</strong>。舒适档落在 11,000 元，是这个行程最不容易翻车的档位。</p>
+    <p>钱主要花在三样：<strong>广州往返大交通 4,300 元（39%）</strong>、<strong>住宿 1,700 元（15%）</strong>、<strong>门票+区间交通 2,520 元（23%）</strong>。餐饮只占 9%，装备 5%。</p>
+    <p>核心建议：<strong>别在机票上硬省。</strong>2/8 去程是春节正峰，中转票省下的 800–1,000 元会被 8 小时中转和误机风险吃掉；要省就改返程日期、改住宿结构、把装备改成租。</p>
+  </div>
+  <div class="note warn">
+    <p><strong>先说风险：</strong>2027-02-15（正月初十）正撞春运返程高峰，长春出港易遇除冰延误。返程票一定买上午直飞 + 可免费改签舱位，并预留「改高铁走北京」的 B 方案。</p>
+  </div>
+</section>
+
+<!-- 2 输入与假设 -->
+<section>
+  <h2><span class="num">02</span>输入与假设</h2>
+  <p class="lead">你只给了出发地、目的地、两个日期。以下 10 条是我补的默认值，<strong>改任何一条我重算</strong>。</p>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th style="width:18%">项目</th><th style="width:44%">本次采用值</th><th>来源 / 改动影响</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>出发地 / 目的地</td><td>广州（白云 CAN）→ 长春（龙嘉 CGQ）</td><td>你提供</td></tr>
+      <tr><td>日期</td><td>2027-02-08（周一）出发，2027-02-15（周一）返回，共 8 天 7 晚</td><td>你提供</td></tr>
+      <tr><td>人数与构成 <span class="tag est">默认</span></td><td>2 名成人同行，1 间双床房，无老人、无儿童、无婴儿</td><td>未提供。单人独行时住宿项约 ×1.7（房费不摊），人均升 700–800 元</td></tr>
+      <tr><td>预算区间 <span class="tag est">默认</span></td><td>不设上限，按舒适档出主方案，同时给省钱 / 升级两档</td><td>未提供。若给上限，我按上限反推住宿与门票取舍</td></tr>
+      <tr><td>出行偏好 <span class="tag est">默认</span></td><td>中等节奏，每天 1 个主场馆类 + 1 个街区类；普通体力；无滑雪基础</td><td>未提供。偏好「纯拍照」→ 砍净月潭滑雪改雾凇岛住一晚</td></tr>
+      <tr><td>住宿偏好 <span class="tag est">默认</span></td><td>连锁或四星 / 精品民宿，含早，要求集中供暖 + 24h 热水</td><td>未提供。改青旅省 670 元/人；改五星加 1,600 元/人</td></tr>
+      <tr><td>大交通方式 <span class="tag est">默认</span></td><td>广州↔长春直飞经济舱往返（单程约 4 小时）</td><td>未提供。改高铁往返省约 1,900 元/人，但单程 13–15 小时、春运抢票</td></tr>
+      <tr><td>排除项</td><td>无</td><td>你未提出。告诉我「不去长白山」可省 1,900 元/人</td></tr>
+      <tr><td>口径</td><td>人民币含税实付 / 人均 / 已含广州往返大交通 / 房费按 2 人摊 / 不含购物与伴手礼</td><td>本方案统一口径，换口径请说明</td></tr>
+      <tr><td>机动金</td><td>固定 10%，单列在杂项</td><td>不改动，改签、闭园、打车溢价都从这里出</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 3 硬约束 -->
+<section>
+  <h2><span class="num">03</span>硬约束检查</h2>
+  <p class="lead">这四条决定方案能不能成立，先过一遍。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:14%">约束</th><th style="width:46%">实际情况</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>交通可衔接</td>
+        <td>广州白云→长春龙嘉直飞约 4 小时，每日多班；返程同。落地后机场城际动车 8 分钟到长春站，票价约 8.5 元</td>
+        <td><span class="tag fix">成立</span> 首日与末日均可当天完成，不需额外住宿</td>
+      </tr>
+      <tr>
+        <td>日期属性</td>
+        <td>2027 除夕 2/5、初一 2/6；行程覆盖正月初三至初十，属<strong>春节正峰 + 春运返程高峰</strong>。法定假期具体安排以国务院办公厅通知为准</td>
+        <td><span class="tag est">全档按峰值定价</span> 住宿与机票均不能用淡季价推算</td>
+      </tr>
+      <tr>
+        <td>气候</td>
+        <td>长春 2 月日均 −9 ~ −18℃（寒冷档）；长白山北坡 −20 ~ −30℃ 且风寒显著；户外连续停留建议 ≤2 小时即回暖</td>
+        <td><span class="tag est">装备是硬支出</span> 广州出发无现成冬装，必须租或买</td>
+      </tr>
+      <tr>
+        <td>节奏</td>
+        <td>唯一远距离移动是长春↔长白山（高铁 3.5–4 小时），已拆成两天、中间住一晚，单日只跨一次城</td>
+        <td><span class="tag fix">成立</span> 全行程无「一天两次跨城」</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note">
+    <p>已核实的两个时点事实：<strong>长春冰雪新天地</strong>本季开放期为 2026-12-26 至 2027-02-21，10:00–22:00（21:30 停止入园），门市参考价 268 元/人 —— 你的 2/8–2/15 全程在开放期内，不会扑空。<strong>雾凇岛</strong>日场开放约 06:30 起，看雾凇必须在清晨 6:30–9:00。</p>
+  </div>
+</section>
+
+<!-- 4 行程骨架 -->
+<section>
+  <h2><span class="num">04</span>行程骨架</h2>
+  <p class="lead">只保留骨架，不展开景点讲解。「当日现场花费」= 门票 + 餐饮 + 区间交通，<strong>不含住宿与往返机票</strong>，按舒适档单人计，可直接当每日现金预算。</p>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:9%">日期</th>
+        <th style="width:12%">住宿地</th>
+        <th style="width:38%">主要活动</th>
+        <th class="num" style="width:13%">现场花费</th>
+        <th style="width:28%">当天风险</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>2/8</strong><br><small>周一 · 初三</small></td>
+        <td>长春<br><small>重庆路 / 桂林路</small></td>
+        <td>广州直飞长春，下午落地；城际动车进城；傍晚桂林路吃一顿，早睡调整</td>
+        <td class="num">270</td>
+        <td>去程正峰，机票贵、航班易延误；落地取租借装备需提前约</td>
+      </tr>
+      <tr>
+        <td><strong>2/9</strong><br><small>周二 · 初四</small></td>
+        <td>长春</td>
+        <td>上午伪满皇宫（2.5h，室内为主，冷了就进去）；下午这有山 / 长影旧址；16:00 进<strong>冰雪新天地</strong>夜场，每 40 分钟进室内回暖一次</td>
+        <td class="num">428</td>
+        <td>冰雪新天地户外 3 小时以上易失温；极端低温可能局部项目停运</td>
+      </tr>
+      <tr>
+        <td><strong>2/10</strong><br><small>周三 · 初五</small></td>
+        <td>长春</td>
+        <td>净月潭：上午雪场滑雪（含雪具 4 小时），下午雪地徒步 / 雪圈；不滑雪的换成潭边雪景 + 瓦萨博物馆</td>
+        <td class="num">480</td>
+        <td>雪场春节排队，租雪具要留 1 小时；摔伤是这条线最常见的意外</td>
+      </tr>
+      <tr>
+        <td><strong>2/11</strong><br><small>周四 · 初六</small></td>
+        <td>长春</td>
+        <td>06:30 出发去吉林市，08:30 前到<strong>雾凇岛</strong>（雾凇只出清晨）；看完回吉林市区吃午饭，下午返长春</td>
+        <td class="num">406</td>
+        <td>雾凇是概率事件，看不到不能退；起太晚等于白跑，这天必须早起</td>
+      </tr>
+      <tr>
+        <td><strong>2/12</strong><br><small>周五 · 初七</small></td>
+        <td>二道白河</td>
+        <td>上午长春西→长白山站高铁（约 3h50）；下午魔界 / 二道白河小镇，晚上泡温泉恢复</td>
+        <td class="num">558</td>
+        <td>高铁 2 月易因大雪降速；二道白河春节房价最凶，必须提前锁</td>
+      </tr>
+      <tr>
+        <td><strong>2/13</strong><br><small>周六 · 初八</small></td>
+        <td>长春</td>
+        <td>全天长白山北景区：天池（视天气）→ 长白瀑布 → 绿渊潭；16:00 出景区，17:00 高铁返长春</td>
+        <td class="num">1,008</td>
+        <td><strong>天池大风 / 暴雪会临时关闭主峰车</strong>，这是全程最大不确定项</td>
+      </tr>
+      <tr>
+        <td><strong>2/14</strong><br><small>周日 · 初九</small></td>
+        <td>长春</td>
+        <td>机动日：补前几天下雨/闭园没去成的项；买伴手礼；晚上早睡</td>
+        <td class="num">210</td>
+        <td>这天不要排硬预约项，它就是留给意外的</td>
+      </tr>
+      <tr>
+        <td><strong>2/15</strong><br><small>周一 · 初十</small></td>
+        <td>—</td>
+        <td>上午城际动车到龙嘉，直飞返广州</td>
+        <td class="num">120</td>
+        <td>返程高峰，除冰延误常见；<strong>务必买上午班次</strong>，下午班一出问题就回不了家</td>
+      </tr>
+      <tr class="total">
+        <td colspan="3">现场花费合计（不含住宿与机票）</td>
+        <td class="num">3,480</td>
+        <td>与预算表「门票 + 区间 + 餐饮」三项之和一致</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 5 预算总表 -->
+<section>
+  <h2><span class="num">05</span>预算三档总表</h2>
+  <p class="lead">同一套行程，只改实现方式。三档都用同一组日期与同一个骨架，方便你直接比差价。</p>
+
+  <div class="tiers">
+    <div class="tier">
+      <div class="name">省钱档</div>
+      <div class="amt">7,117</div>
+      <div class="sub">人均 · 2 人合计 14,234</div>
+      <ul>
+        <li>中转航班往返</li>
+        <li>经济连锁 + 民宿</li>
+        <li>装备全租</li>
+        <li>不滑雪，只雪圈</li>
+      </ul>
+    </div>
+    <div class="tier rec">
+      <div class="name">舒适档<span class="rec-tag">推荐</span></div>
+      <div class="amt">11,000</div>
+      <div class="sub">人均 · 2 人合计 22,000</div>
+      <ul>
+        <li>直飞往返经济舱</li>
+        <li>四星 / 精品，含早</li>
+        <li>滑雪 + 温泉都保留</li>
+        <li>城铁 + 网约车</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="name">升级档</div>
+      <div class="amt">19,470</div>
+      <div class="sub">人均 · 2 人合计 38,940</div>
+      <ul>
+        <li>优选时段直飞</li>
+        <li>五星 + 温泉度假房</li>
+        <li>全程包车</li>
+        <li>滑雪私教 + 装备自购</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th style="width:22%">档位</th><th class="num">人均总价</th><th class="num">2 人合计</th><th class="num">人均每天</th><th>比舒适档差在哪</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>省钱档</td><td class="num">7,117</td><td class="num">14,234</td><td class="num">890</td><td>省约 3,900：机票改中转 −1,500、住宿降级 −670、餐饮降档 −480、滑雪/温泉砍掉 −440、装备全租 −220、杂项随之 −350</td></tr>
+      <tr><td><strong>舒适档</strong></td><td class="num">11,000</td><td class="num">22,000</td><td class="num">1,375</td><td>基准</td></tr>
+      <tr><td>升级档</td><td class="num">19,470</td><td class="num">38,940</td><td class="num">2,434</td><td>多花约 8,470：包车 +1,250、五星与温泉房 +1,600、餐饮 +1,040、私教与自购装备 +1,480、机票升舱 +1,700、杂项 +770</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 6 七项拆解 -->
+<section>
+  <h2><span class="num">06</span>预算七项 × 三档</h2>
+  <p class="lead">单位：元 / 人。固定七项，不许缺项；杂项按前六项 10% 计提。</p>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%">分项</th>
+        <th style="width:24%">构成说明</th>
+        <th class="num">省钱档</th>
+        <th class="num">舒适档</th>
+        <th class="num">升级档</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1 大交通</strong></td>
+        <td>广州↔长春往返，含税实付</td>
+        <td class="num">2,800</td><td class="num">4,300</td><td class="num">6,000</td>
+      </tr>
+      <tr>
+        <td><strong>2 区间交通</strong></td>
+        <td>机场城铁、市内交通、长春↔吉林、长春↔长白山高铁、景区接驳</td>
+        <td class="num">1,122</td><td class="num">1,342</td><td class="num">2,600</td>
+      </tr>
+      <tr>
+        <td><strong>3 住宿</strong></td>
+        <td>6 晚长春 + 1 晚二道白河，房费按 2 人摊</td>
+        <td class="num">1,030</td><td class="num">1,700</td><td class="num">3,300</td>
+      </tr>
+      <tr>
+        <td><strong>4 门票</strong></td>
+        <td>冰雪新天地、伪满皇宫、净月潭（含滑雪）、雾凇岛、长白山三票、温泉</td>
+        <td class="num">738</td><td class="num">1,178</td><td class="num">1,800</td>
+      </tr>
+      <tr>
+        <td><strong>5 餐饮</strong></td>
+        <td>8 天，正餐尽量放景区外</td>
+        <td class="num">480</td><td class="num">960</td><td class="num">2,000</td>
+      </tr>
+      <tr>
+        <td><strong>6 装备</strong></td>
+        <td>羽绒服 / 雪裤 / 雪套租赁 + 帽子手套等自购</td>
+        <td class="num">300</td><td class="num">520</td><td class="num">2,000</td>
+      </tr>
+      <tr>
+        <td><strong>7 杂项应急</strong></td>
+        <td>前六项 10%，含改签、打车溢价、保险、药品</td>
+        <td class="num">647</td><td class="num">1,000</td><td class="num">1,770</td>
+      </tr>
+      <tr class="total">
+        <td colspan="2">人均合计</td>
+        <td class="num">7,117</td><td class="num">11,000</td><td class="num">19,470</td>
+      </tr>
+      <tr>
+        <td colspan="2">占舒适档比重</td>
+        <td class="num">65%</td><td class="num">100%</td><td class="num">177%</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p><small>说明：省钱档与升级档的「杂项」按各自前六项 10% 计提，不是舒适档的比例折算，所以三项加起来不等于 100%。</small></p>
+</section>
+
+<!-- 7 花费清单 -->
+<section>
+  <h2><span class="num">07</span>花费清单（可照着核价）</h2>
+  <p class="lead">逐项单价与数量，舒适档为实列，另两档只在差异处标注。带 <span class="tag est">估算</span> 的是区间报价，不是确定价。</p>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">项目</th>
+        <th style="width:26%">单价与口径</th>
+        <th class="num" style="width:8%">数量</th>
+        <th class="num" style="width:11%">舒适档</th>
+        <th style="width:31%">省钱 / 升级差异与备注</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>广州→长春 直飞</td>
+        <td>经济舱含税 <span class="tag est">估算 2,200–2,800</span></td>
+        <td class="num">1</td><td class="num">2,400</td>
+        <td>省钱档：中转（经浦东/北京）1,300–1,900；升级档：优选时段 3,300</td>
+      </tr>
+      <tr>
+        <td>长春→广州 直飞</td>
+        <td>经济舱含税 <span class="tag est">估算 1,600–2,200</span></td>
+        <td class="num">1</td><td class="num">1,900</td>
+        <td>2/15 已过假期正峰，比去程便宜约 500；升级档 2,700</td>
+      </tr>
+      <tr>
+        <td>龙嘉机场 ↔ 长春站 城际动车</td>
+        <td>约 8.5 元/程</td>
+        <td class="num">2</td><td class="num">20</td>
+        <td>打车约 110–130 元/车，2 人拼车反而不省，<strong>别在这省钱</strong></td>
+      </tr>
+      <tr>
+        <td>长春市内交通</td>
+        <td>地铁 + 网约车 <span class="tag est">估算 35–45/天</span></td>
+        <td class="num">6 天</td><td class="num">240</td>
+        <td>省钱档走地铁公交 100；升级档全程包车另计</td>
+      </tr>
+      <tr>
+        <td>长春 ↔ 吉林 高铁</td>
+        <td>二等座约 38 元/程</td>
+        <td class="num">2</td><td class="num">76</td>
+        <td>车程约 40 分钟，班次密，无需提前很久订</td>
+      </tr>
+      <tr>
+        <td>吉林站 ↔ 雾凇岛（韩屯）</td>
+        <td>包车往返 260/车 <span class="tag est">估算</span></td>
+        <td class="num">1/2 车</td><td class="num">130</td>
+        <td>省钱档拼车或班车 90；雾凇岛离市区约 40 公里，没有直达公交</td>
+      </tr>
+      <tr>
+        <td>长春西 ↔ 长白山 高铁</td>
+        <td>G8138 二等座 378 元/程，约 3h50</td>
+        <td class="num">2</td><td class="num">756</td>
+        <td>时刻与票价以 12306 为准；部分车次到「长白山西」，票价略低</td>
+      </tr>
+      <tr>
+        <td>长白山站 ↔ 二道白河 ↔ 北景区</td>
+        <td>接送 / 班车 <span class="tag est">估算 60/段</span></td>
+        <td class="num">2 段</td><td class="num">120</td>
+        <td>省钱档班车 80；升级档专车 300</td>
+      </tr>
+      <tr>
+        <td>长春住宿</td>
+        <td>四星 / 精品 450 元/间含早 <span class="tag est">估算 380–550</span></td>
+        <td class="num">6 晚 ÷2</td><td class="num">1,350</td>
+        <td>省钱档经济连锁 280/间 → 840；升级档五星 900/间 → 2,700</td>
+      </tr>
+      <tr>
+        <td>二道白河住宿</td>
+        <td>温泉酒店 700 元/间含早 <span class="tag est">估算 550–900</span></td>
+        <td class="num">1 晚 ÷2</td><td class="num">350</td>
+        <td>省钱档民宿 380/间 → 190；升级档温泉度假房 1,200/间 → 600。春节是全年最高价</td>
+      </tr>
+      <tr>
+        <td>冰雪新天地</td>
+        <td>门市 268 元/人，2026-12-26 至 2027-02-21 开放</td>
+        <td class="num">1</td><td class="num">268</td>
+        <td>早鸟双人票 338 已过期（限 1/31 前使用），2/8 只能买门市价；部分冰上项目另收费</td>
+      </tr>
+      <tr>
+        <td>伪满皇宫博物院</td>
+        <td>成人票 60–70 元（临时调价期 60）</td>
+        <td class="num">1</td><td class="num">70</td>
+        <td>省钱档 60；开放时间与施工封闭区域需查官方公告</td>
+      </tr>
+      <tr>
+        <td>净月潭 门票 + 滑雪</td>
+        <td>门票 30 元；雪具 4 小时 <span class="tag est">估算 200–400</span></td>
+        <td class="num">1</td><td class="num">310</td>
+        <td>省钱档只买门票 30 + 雪圈 50；升级档加私教 780</td>
+      </tr>
+      <tr>
+        <td>雾凇岛</td>
+        <td>门票 <span class="tag est">待核实 30–80</span></td>
+        <td class="num">1</td><td class="num">80</td>
+        <td>官方与 OTA 报价不一致，按 80 取值留余量，以现场为准</td>
+      </tr>
+      <tr>
+        <td>长白山 北景区三票</td>
+        <td>门票 105 + 环保大巴 85 + 天池主峰车 80</td>
+        <td class="num">1</td><td class="num">270</td>
+        <td>三票必须一起买才能上天池；<strong>主峰车会因大风停运，停运部分可退</strong></td>
+      </tr>
+      <tr>
+        <td>长白山温泉</td>
+        <td>二道白河温泉 <span class="tag est">估算 150–250</span></td>
+        <td class="num">1</td><td class="num">180</td>
+        <td>省钱档砍掉；升级档私汤 300</td>
+      </tr>
+      <tr>
+        <td>餐饮（8 天）</td>
+        <td>舒适档 120/天；省钱 60；升级 250</td>
+        <td class="num">8 天</td><td class="num">960</td>
+        <td>景区内一份正餐是市区 2–3 倍；把正餐放景区外是这条线最稳的一笔省</td>
+      </tr>
+      <tr>
+        <td>装备租赁</td>
+        <td>羽绒服+雪裤+雪套 80/天 <span class="tag est">估算 50–100</span></td>
+        <td class="num">4 天</td><td class="num">320</td>
+        <td>省钱档 60/天 → 240；升级档改为自购品牌装备 2,000</td>
+      </tr>
+      <tr>
+        <td>帽子 / 手套 / 围巾 / 暖宝宝</td>
+        <td>自购 <span class="tag est">估算 150–250</span></td>
+        <td class="num">1 套</td><td class="num">200</td>
+        <td>这些不建议租，卫生与合身都难保证</td>
+      </tr>
+      <tr class="total">
+        <td colspan="3">小计</td>
+        <td class="num">10,000</td>
+        <td>上表逐项相加</td>
+      </tr>
+      <tr class="total">
+        <td colspan="3">杂项应急 10%</td>
+        <td class="num">1,000</td>
+        <td>改签手续费、闭园改行程、打车溢价、旅行保险</td>
+      </tr>
+      <tr class="total">
+        <td colspan="3">舒适档人均合计</td>
+        <td class="num">11,000</td>
+        <td>即本方案推荐档的人均预算</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 8 省钱杠杆 -->
+<section>
+  <h2><span class="num">08</span>省钱杠杆（按有效性排序）</h2>
+  <p class="lead">只列真正有效果的 5 条，每条写清怎么操作、能省多少。渠道技巧排最后，因为它最不可靠。</p>
+
+  <h3>1. 改返程窗口（最有效）</h3>
+  <p>2/15 是返程高峰最后一天。把返程挪到 <strong>2/16 或 2/17</strong>，长春→广州直飞通常回落 400–900 元/人，同时避开最挤的一天。去程 2/8 是刚需正峰，挪不动就认。<strong>预计省 400–900 元/人</strong>；代价是多请 1–2 天假、多 1 晚住宿（约 225 元/人）。净省 200–700。</p>
+
+  <h3>2. 把「住景区」换成「住市区」</h3>
+  <p>长白山那晚住二道白河温泉酒店，春节 700–1,200 元/间。若砍掉长白山整段、改成哈尔滨方向或纯长春+吉林，直接省 1,900 元/人（高铁 756 + 住宿 350 + 门票 270 + 温泉 180 + 餐饮 120 + 杂项）。<strong>预计省 1,900 元/人</strong>，代价是少一个天池。这是本行程最大的一笔可省项，你要不要天池，决定这 1,900 花不花。</p>
+
+  <h3>3. 装备只租不买</h3>
+  <p>广州人冬季没有可用冬装，买一套像样的羽绒服 + 雪裤就是 1,200–2,000 元。只在冬天出一次门，<strong>租 4 天 240–320 元/人</strong>，比买省 1,000 元以上。操作要点：提前在长春市区或机场约好（出发前把尺码报过去），别落地现找。</p>
+
+  <h3>4. 机场进城用城际动车，别打车</h3>
+  <p>龙嘉机场 T2 负一层就是城际动车，8 分钟到长春站，8.5 元/人；打车 110–130 元/车。<strong>往返省约 200 元/2 人</strong>，还不用在雪天等车。</p>
+
+  <h3>5. 门票统一走官方公众号 / 小程序</h3>
+  <p>冰雪新天地、伪满皇宫、长白山都有官方购票入口，通常比 OTA 低 10–30 元且能看清退改规则。<strong>全部门票预计省 30–60 元/人</strong>。这条省得少，但能拿到「闭园可退」的凭证，价值不在差价在退改。</p>
+
+  <div class="note ok">
+    <p><strong>反过来提醒一句：</strong>别在 2/8 去程上死磕低价中转。中转省 800–1,000，但 8 小时中转 + 春运 + 东北寒潮，误一次机就要重买一张正峰票，损失 2,000 起。这笔钱省得不值。</p>
+  </div>
+</section>
+
+<!-- 9 风险 -->
+<section>
+  <h2><span class="num">09</span>最可能出问题的 5 件事</h2>
+  <p class="lead">每条给具体动作，不是只列名词。</p>
+
+  <h3>1. 返程航班在除冰坪上延误，当天回不了广州</h3>
+  <p>东北 2 月清晨起飞前要除冰，叠加春运返程高峰，2/15 下午班次延误概率显著上升。<strong>动作：</strong>买上午 10 点前的直飞；选可免费改签的舱位；同时在 12306 存一条「长春西→北京朝阳→广州南」的高铁备选，最晚一班留到 15:00，一旦航班取消立刻切。</p>
+
+  <h3>2. 长白山天池临时关闭，270 元门票打了水漂</h3>
+  <p>天池主峰遇大风、暴雪即停运，这是常态不是意外。<strong>动作：</strong>把长白山放在 2/13 而不是最后两天；购票时确认「主峰车停运可退、景区关闭可退」；天池关了就改长白瀑布 + 绿渊潭 + 温泉，别在山上干等；2/14 留作机动日可回补。</p>
+
+  <h3>3. 冰雪新天地因极端低温临时停运部分项目</h3>
+  <p>上一季（第 27 届）就因气温破极值提前闭园并全额退票，这个风险是真实发生过的。<strong>动作：</strong>夜场排在 2/9，2/10 晚留作备选；只买基础门票，冰上项目到现场看开放情况再付；关注官方公众号的当日公告。</p>
+
+  <h3>4. 春节住宿溢价 + 品质方差，照片和实物差两个档</h3>
+  <p>二道白河与长春桂林路一带，春节房价能翻倍，且服务跟不上。<strong>动作：</strong>12 月底前订「可免费取消」的房；只看近 3 个月的真实评价，重点看「供暖」「热水」「隔音」三个词；下单前打电话确认 24 小时热水与停车。</p>
+
+  <h3>5. 广州装备不足，第一天就冻到改行程</h3>
+  <p>「穿件羽绒服就行」是错的：长春 2 月是 −15℃ 级别，风一吹体感再低 5–8℃，防滑比保暖更要紧。<strong>动作：</strong>出发前租好羽绒服（长款过膝）、雪裤、雪套；自购防滑鞋套、护膝、暖宝宝；充电宝揣内袋，手机贴暖宝宝背面，低温掉电会掉到你怀疑人生。</p>
+</section>
+
+<!-- 10 待核实 -->
+<section>
+  <h2><span class="num">10</span>待核实清单</h2>
+  <p class="lead">哪些数字是我估的、去哪儿查、什么时候查。凡是标估算的，下单前都必须自己核一遍。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:26%">项目</th><th style="width:22%">当前取值</th><th style="width:26%">查询渠道</th><th>时间点</th></tr></thead>
+    <tbody>
+      <tr><td>2027 春节法定假期安排</td><td>按除夕 2/5、初一 2/6 推算</td><td>国务院办公厅通知 / 12306 春运公告</td><td>2026 年 11 月后</td></tr>
+      <tr><td>广州↔长春机票实价 <span class="tag est">估算</span></td><td>往返 4,300 元/人</td><td>南航/国航官网 + 携程比价，统一看含税实付</td><td>2027-01 上旬起每天看，1 月中下旬下手</td></tr>
+      <tr><td>长春↔长白山高铁时刻 <span class="tag est">估算</span></td><td>G8138 二等座 378，3h50</td><td>12306，按 2/12、2/13 实际日期查</td><td>开售日（通常提前 15 天）</td></tr>
+      <tr><td>冰雪新天地春节票价与预约</td><td>门市 268 元/人</td><td>「长春冰雪新天地」官方公众号</td><td>2027-01 确认是否有分时预约</td></tr>
+      <tr><td>伪满皇宫票价与封闭区域</td><td>60–70 元</td><td>伪满皇宫博物院官网 / 公众号</td><td>出行前 1 周</td></tr>
+      <tr><td>长白山景区冬季开放与退改</td><td>三票合计 270 元</td><td>长白山官方票务 / 景区电话</td><td>出行前 3 天 + 当天早晨</td></tr>
+      <tr><td>雾凇岛门票 <span class="tag est">待核实</span></td><td>按 80 元取值</td><td>景区现场 / 吉林市文旅</td><td>出行前 1 周，官方与 OTA 报价不一致</td></tr>
+      <tr><td>二道白河与长春房价 <span class="tag est">估算</span></td><td>700 / 450 元每间</td><td>各 OTA 春节日历房，看可取消房型</td><td>2026-12 底前锁房</td></tr>
+      <tr><td>装备租赁商家与尺码</td><td>80 元/天</td><td>长春市区户外店 / 机场租赁点</td><td>2026-12 底预约</td></tr>
+      <tr><td>雾凇出现概率</td><td>不可估算，概率事件</td><td>吉林市气象 + 雾凇预报</td><td>2/10 晚看次日预报，不行就顺延到 2/11 凌晨</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note">
+    <p>门票、机票、房价年年调整，2027 春节的具体价格要以官方渠道当日价格为准；本页所有带「估算」标记的数字都是区间中值，不是报价。</p>
+  </div>
+</section>
+
+<!-- 11 升级项 -->
+<section>
+  <h2><span class="num">11</span>可选升级项</h2>
+  <p class="lead">花钱能明显改变体验的三项，按性价比排序。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:26%">升级项</th><th class="num" style="width:14%">加价</th><th>为什么值</th></tr></thead>
+    <tbody>
+      <tr><td>雾凇岛日出包车 + 提前一晚住吉林</td><td class="num">+380</td><td>不用 06:30 从长春赶路，能在 07:00 前站到江边。雾凇是唯一「晚到就等于没来」的项目，这钱花得最值</td></tr>
+      <tr><td>长白山温泉升级私汤 / 温泉度假房</td><td class="num">+350</td><td>零下二十几度走完一天，泡汤是恢复体力的关键；公共汤池春节排队严重</td></tr>
+      <tr><td>净月潭滑雪 1 对 1 教练 2 小时</td><td class="num">+780</td><td>无滑雪基础的人，有教练和没教练是两种体验；也是这条线最有效的防伤措施</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 12 待确认 -->
+<section>
+  <h2><span class="num">12</span>待确认（回答后我出最终版）</h2>
+  <p class="lead">只问三个真正会改数的，其余我按默认走。</p>
+  <div class="q">
+    <p class="n">Q1 · 几个人去？</p>
+    <p>默认 2 成人 1 间房。若 1 人独行，房费不摊，人均要升 700–800 元；若带老人或小孩，住宿要换带电梯的连锁，长白山那段建议直接砍掉。</p>
+  </div>
+  <div class="q">
+    <p class="n">Q2 · 长白山这段要不要？</p>
+    <p>它占人均 1,900 元，也是全程唯一要坐 4 小时高铁、且天池可能看不到的项目。砍掉它，人均直接落到 9,100 元；保留它，行程完整度完全不同。</p>
+  </div>
+  <div class="q">
+    <p class="n">Q3 · 返程能不能挪到 2/16？</p>
+    <p>挪一天能省 400–900 元/人并避开返程最挤的一天，代价是多 1 晚房费。如果不能挪，我就按 2/15 上午班次锁死，其余预算不变。</p>
+  </div>
+  <p><small>你回答这三条后，我把预算重算成最终版，并把「待核实」里的估算项替换成你查到的实价。</small></p>
+</section>
+
+<footer>
+  预算师口径 · 价格时点 2026-12-18 · 全部为人民币含税实付估算，非报价 · 门票与房价以官方渠道当日价格为准
+</footer>
+
+</div>
+</body>
+</html>
