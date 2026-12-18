@@ -51,7 +51,9 @@ REQUIRED = (
     "summary", "why", "good_for", "bad_for", "dimensions",
     "winter_note", "tips", "image", "xiaohongshu",
 )
+REQUIRED_OFF = ("id", "name", "city", "category", "status", "status_reason")
 DIMS = ("fame", "fun", "duration", "cost", "crowd")
+STATUS_LABEL = {"open": "", "closed": "冬季关闭", "not_applicable": "不适用"}
 
 
 def esc(value):
@@ -175,14 +177,24 @@ def validate(data, image_base):
             errors.append("spots[{}] 不是对象".format(index))
             continue
         label = str(spot.get("id") or "spots[{}]".format(index))
-        for key in REQUIRED:
-            if key not in spot:
-                errors.append("{} 缺少字段 {}".format(label, key))
+        status = str(spot.get("status") or "open")
+        if status not in STATUS_LABEL:
+            errors.append("{} 的 status 只能是 open / closed / not_applicable".format(label))
         if label in seen:
             errors.append("id 重复：" + label)
         seen.add(label)
         if cities and spot.get("city") not in cities:
             errors.append("{} 的 city「{}」不在 cities 列表里".format(label, spot.get("city")))
+        if status != "open":
+            for key in REQUIRED_OFF:
+                if not spot.get(key):
+                    errors.append("{} 缺少字段 {}".format(label, key))
+            if not spot.get("status_source"):
+                warnings.append("{} 没有 status_source，关闭区来源会留空".format(label))
+            continue
+        for key in REQUIRED:
+            if key not in spot:
+                errors.append("{} 缺少字段 {}".format(label, key))
         dims = spot.get("dimensions") or {}
         for key in DIMS:
             if key not in dims:
@@ -427,9 +439,59 @@ def render_filters(cities, count):
     )
 
 
+def render_off_section(spots):
+    if not spots:
+        return ""
+    cards = []
+    for spot in spots:
+        status = str(spot.get("status") or "open")
+        label = STATUS_LABEL.get(status, status)
+        source = spot.get("status_source") or ""
+        if source and spot.get("status_source_url"):
+            source_html = (
+                '<a class="off-link" href="{}" target="_blank" rel="noopener noreferrer">{}</a>'
+            ).format(esc(spot.get("status_source_url")), esc(source))
+        elif source:
+            source_html = esc(source)
+        else:
+            source_html = "来源待补"
+        cards.append(
+            '<article class="off-card" data-id="{sid}" data-status="{status}">'
+            '<div class="off-top"><span class="off-badge">{label}</span>'
+            '<span class="off-cat">{category}</span></div>'
+            '<h3 class="off-name">{name}</h3>'
+            '<p class="off-place">{city}{district}</p>'
+            '<p class="off-reason">{reason}</p>'
+            '<p class="off-source">来源：{source}</p>'
+            "</article>".format(
+                sid=esc(spot.get("id")),
+                status=esc(status),
+                label=esc(label),
+                category=esc(spot.get("category")),
+                name=esc(spot.get("name")),
+                city=esc(spot.get("city")),
+                district=" · " + esc(spot.get("district")) if spot.get("district") else "",
+                reason=esc(spot.get("status_reason")),
+                source=source_html,
+            )
+        )
+    return """
+<section class="off-section" aria-labelledby="offTitle">
+  <div class="stage-head"><span id="offTitle">冬季关闭 / 不适用</span>
+    <span class="stage-rule" aria-hidden="true"></span>
+    <span class="off-count">{} 个 · 不可勾选</span></div>
+  <p class="off-note">以下景点本季关闭或与本次行程不匹配，灰阶展示，不参与筛选与门票合计。</p>
+  <div class="off-grid">
+{}
+  </div>
+</section>""".format(len(spots), "\n".join(cards))
+
+
 def build_page(data, image_base, quality):
     meta = data.get("meta") or {}
-    spots = data.get("spots") or []
+    all_spots = data.get("spots") or []
+    open_spots = [s for s in all_spots if str(s.get("status") or "open") == "open"]
+    off_spots = [s for s in all_spots if str(s.get("status") or "open") != "open"]
     start, end = meta.get("startdate"), meta.get("backdate")
     span = day_span(start, end)
     people = int(num(meta.get("people"), 1)) or 1
@@ -449,10 +511,12 @@ def build_page(data, image_base, quality):
         '<span class="dc">{}</span>'.format(esc(part)) for part in constraint_parts if part
     )
 
-    cards = "\n".join(render_card(spot, image_base, quality) for spot in spots)
+    cards = "\n".join(render_card(spot, image_base, quality) for spot in open_spots)
+    off_html = render_off_section(off_spots)
     built = date.today().isoformat()
-    priced = sum(1 for spot in spots if ticket_known((spot["dimensions"].get("cost") or {}).get("ticket")))
-    pending = len(spots) - priced
+    foot_stats = "{} · 共 {} 个可勾选景点".format(esc(area), len(open_spots))
+    if off_spots:
+        foot_stats += " · {} 个冬季关闭 / 不适用".format(len(off_spots))
 
     app = {
         "people": people,
@@ -467,9 +531,11 @@ def build_page(data, image_base, quality):
         "@@HEADING@@": esc(heading),
         "@@CONSTRAINTS@@": constraints_html,
         "@@AREA@@": esc(area),
-        "@@FILTERS@@": render_filters(data.get("cities") or [], len(spots)),
+        "@@FILTERS@@": render_filters(data.get("cities") or [], len(open_spots)),
         "@@CARDS@@": cards,
-        "@@COUNT@@": str(len(spots)),
+        "@@OFF_SECTION@@": off_html,
+        "@@COUNT@@": str(len(open_spots)),
+        "@@FOOT_STATS@@": foot_stats,
         "@@APP_JSON@@": app_json,
         "@@BUILT@@": built,
     }
@@ -529,15 +595,19 @@ def main(argv=None):
     out_path.write_text(page, encoding="utf-8")
 
     spots = data["spots"]
-    priced = sum(1 for spot in spots if ticket_known((spot["dimensions"].get("cost") or {}).get("ticket")))
+    open_spots = [s for s in spots if str(s.get("status") or "open") == "open"]
+    priced = sum(
+        1 for spot in open_spots if ticket_known((spot["dimensions"].get("cost") or {}).get("ticket"))
+    )
     print("已生成 " + str(out_path))
     print(
-        "  {} 个景点 · WebP q{} · {:.2f} MB · {} 可核价 / {} 待核实 · {}".format(
-            len(spots),
+        "  {} 个可勾选 · {} 个关闭/不适用 · WebP q{} · {:.2f} MB · {} 可核价 / {} 待核实 · {}".format(
+            len(open_spots),
+            len(spots) - len(open_spots),
             quality,
             size / 1024 / 1024,
             priced,
-            len(spots) - priced,
+            len(open_spots) - priced,
             data_path.name,
         )
     )
@@ -759,6 +829,25 @@ CSS = r"""
   .empty-t{margin:0 0 4px; font-family:var(--serif); font-size:19px; color:#e6f2fa}
   .empty-s{margin:0 0 14px; font-size:12.5px; color:var(--muted)}
 
+  .off-section{margin-top:44px; padding-top:26px; border-top:1px solid var(--line)}
+  .off-section .stage-head{margin-bottom:6px}
+  .off-count{margin-left:auto; font-size:11px; letter-spacing:.04em; color:var(--muted)}
+  .off-note{margin:0 0 16px; font-size:11.5px; color:var(--muted)}
+  .off-grid{display:grid; grid-template-columns:1fr; gap:14px}
+  @media (min-width:760px){.off-grid{grid-template-columns:1fr 1fr}}
+  .off-card{
+    padding:16px 18px 15px; border:1px dashed rgba(150,196,226,.24); border-radius:4px;
+    background:rgba(255,255,255,.018); filter:grayscale(1); opacity:.8; cursor:default;
+  }
+  .off-top{display:flex; align-items:center; gap:8px; margin-bottom:8px}
+  .off-badge{padding:2px 7px; font-size:10px; letter-spacing:.14em; color:#c3d2de; border:1px solid rgba(200,214,226,.4); border-radius:2px}
+  .off-cat{font-size:10px; letter-spacing:.1em; color:var(--muted)}
+  .off-name{margin:0 0 4px; font-family:var(--serif); font-weight:700; font-size:19px; color:#dbe5ee}
+  .off-place{margin:0 0 8px; font-size:11px; letter-spacing:.06em; color:var(--muted)}
+  .off-reason{margin:0 0 8px; font-size:12.5px; line-height:1.7; color:#aebfcd}
+  .off-source{margin:0; font-size:10.5px; line-height:1.6; color:#7f97a9; word-break:break-word}
+  .off-link{color:#9fb6c7; text-decoration:underline}
+
   .foot{max-width:1180px; margin:36px auto 0; padding:22px 20px 30px; border-top:1px solid var(--line); font-size:11px; line-height:1.9; letter-spacing:.05em; color:var(--muted)}
   .foot p{margin:0}
 
@@ -870,10 +959,11 @@ PAGE_HTML = r"""</style>
     <p class="empty-s">换个城市或主题试试。</p>
     <button type="button" class="chip" id="resetFilters">清除筛选</button>
   </div>
+@@OFF_SECTION@@
 </main>
 
 <footer class="foot">
-  <p>@@AREA@@ · 共 @@COUNT@@ 个候选景点 · 图片全部内嵌</p>
+  <p>@@FOOT_STATS@@ · 图片全部内嵌</p>
   <p>票价与开放信息以景区官方为准，未取到官方价目的标注「待核实」；图片来自小红书公开笔记实拍，来源见各卡详情。</p>
   <p>构建于 @@BUILT@@ · 单页离线可开</p>
 </footer>
