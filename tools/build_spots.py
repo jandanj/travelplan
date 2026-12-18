@@ -217,6 +217,18 @@ def validate(data, image_base):
             for result in results:
                 if not (result.get("title") and result.get("url")):
                     errors.append("{} 的搜索结果缺少 title / url".format(label))
+        platform = spot.get("platform_evidence")
+        if platform:
+            for key in ("label", "checked_at", "sources"):
+                if not platform.get(key):
+                    errors.append("{} 的 platform_evidence 缺少 {}".format(label, key))
+            reviews_total = 0
+            for source in platform.get("sources") or []:
+                if not (source.get("platform") and source.get("poi_url")):
+                    errors.append("{} 的平台来源缺少 platform / poi_url".format(label))
+                reviews_total += len(source.get("reviews") or [])
+            if not 2 <= reviews_total <= 3:
+                warnings.append("{} 的平台评论 {} 条，建议 2–3 条".format(label, reviews_total))
         image_file = (spot.get("image") or {}).get("file")
         if not image_file:
             errors.append("{} 缺少 image.file".format(label))
@@ -241,6 +253,10 @@ def render_card(spot, image_base, quality):
     crowd_cls = CROWD_CLASS.get(level, "mid")
     xhs = spot.get("xiaohongshu") or {}
     posts = xhs.get("posts") or []
+    conf_value = str(xhs.get("confidence") or "中")
+    confidence_html = '<span class="conf conf-{}">置信度 {}</span>'.format(
+        CONF_CLASS.get(conf_value, "mid"), esc(conf_value)
+    )
     image = spot.get("image") or {}
     img_credit = "图片：" + esc(image.get("source") or "—")
     if image.get("credit"):
@@ -255,19 +271,92 @@ def render_card(spot, image_base, quality):
 
     evidence_status = str(spot.get("evidence_status") or "")
     evidence_pending = evidence_status not in ("", "ok")
-    conclusion_text = (
-        "小红书口碑待补，当前依据官方 / 平台信息"
-        if evidence_pending
-        else xhs.get("conclusion")
-    )
-    if evidence_status == "搜索引擎收录":
-        tags.append('<span class="tag tag-search">搜索引擎收录</span>')
-        verdict_badge = '<span class="badge-search">搜索引擎收录</span>'
-    elif evidence_pending:
-        tags.append('<span class="tag tag-pending">口碑待补</span>')
-        verdict_badge = '<span class="badge-pending">口碑待补</span>'
-    else:
+    if evidence_status == "平台口碑":
+        conclusion_text = "平台口碑已收录（携程/去哪儿），评论为原文摘录"
+        verdict_label = "平台口碑"
         verdict_badge = ""
+        tags.append('<span class="tag tag-platform">平台口碑</span>')
+        conf_html = ""
+    elif evidence_status == "平台口碑不足":
+        conclusion_text = "平台口碑待补，当前依据官方公开信息"
+        verdict_label = "平台口碑"
+        verdict_badge = '<span class="badge-pending">平台口碑不足</span>'
+        tags.append('<span class="tag tag-pending">平台口碑不足</span>')
+        conf_html = ""
+    elif evidence_status == "搜索引擎收录":
+        conclusion_text = "小红书口碑待补，当前依据官方 / 平台信息"
+        verdict_label = "搜索引擎收录"
+        verdict_badge = '<span class="badge-search">搜索引擎收录</span>'
+        tags.append('<span class="tag tag-search">搜索引擎收录</span>')
+        conf_html = confidence_html
+    elif evidence_pending:
+        conclusion_text = "小红书口碑待补，当前依据官方 / 平台信息"
+        verdict_label = "小红书口碑"
+        verdict_badge = '<span class="badge-pending">口碑待补</span>'
+        tags.append('<span class="tag tag-pending">口碑待补</span>')
+        conf_html = confidence_html
+    else:
+        conclusion_text = xhs.get("conclusion")
+        verdict_label = "小红书口碑"
+        verdict_badge = ""
+        conf_html = confidence_html
+
+    platform = spot.get("platform_evidence") or {}
+    platform_html = ""
+    if platform.get("sources"):
+        shown = 0
+        source_blocks = []
+        for source in platform["sources"]:
+            reviews_html = []
+            for review in source.get("reviews") or []:
+                if shown >= 3:
+                    break
+                shown += 1
+                reviews_html.append(
+                    '<li class="rv-item"><p class="rv-text">{text}</p>'
+                    '<p class="rv-meta"><span>{author}</span><span>{date}</span>'
+                    '<span>评分 {rating}</span>'
+                    '<a class="evi-link" href="{url}" target="_blank" rel="noopener noreferrer">原文 ↗</a>'
+                    "</p></li>".format(
+                        text=esc(review.get("text")),
+                        author=esc(review.get("author")),
+                        date=esc(review.get("date")),
+                        rating=esc(review.get("rating")),
+                        url=esc(review.get("url")),
+                    )
+                )
+            if not reviews_html:
+                continue
+            head_bits = [
+                '<a class="src-name" href="{}" target="_blank" rel="noopener noreferrer">{}</a>'.format(
+                    esc(source.get("poi_url")), esc(source.get("platform"))
+                )
+            ]
+            if source.get("rating") not in (None, ""):
+                head_bits.append("<span>评分 {}</span>".format(esc(source.get("rating"))))
+            if source.get("review_count") not in (None, ""):
+                head_bits.append("<span>{} 条点评</span>".format(esc(source.get("review_count"))))
+            source_blocks.append(
+                '<div class="src-block"><p class="src-head">{}</p>'
+                '<ul class="rv-list">{}</ul></div>'.format(
+                    "".join(head_bits), "".join(reviews_html)
+                )
+            )
+        if source_blocks:
+            meta = " · ".join(
+                bit
+                for bit in (
+                    platform.get("label"),
+                    "核验 " + platform.get("checked_at") if platform.get("checked_at") else "",
+                )
+                if bit
+            )
+            platform_html = (
+                '<div class="platform-block"><h3>平台口碑'
+                '<span class="h3-sub">携程/去哪儿</span></h3>'
+                '<p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p>'
+                '<p class="platform-meta">{}</p>{}</div>'
+            ).format(esc(meta), "".join(source_blocks))
 
     search = spot.get("search_engine_evidence") or {}
     search_items = []
@@ -366,12 +455,17 @@ def render_card(spot, image_base, quality):
         )
 
     if evidence_pending:
-        if evidence_status == "搜索引擎收录":
+        if evidence_status == "平台口碑":
+            pending_note = "小红书证据待补，以下为平台公开口碑（携程/去哪儿）"
+        elif evidence_status == "平台口碑不足":
+            pending_note = "平台口碑不足，当前依据官方公开信息"
+        elif evidence_status == "搜索引擎收录":
             pending_note = "小红书证据待补，以下为搜索引擎收录结果（非站内口碑）"
         else:
             pending_note = "小红书证据待补，当前依据：官方/平台口径"
         evidence_block = (
             '<p class="pending-note">{}</p>'.format(esc(pending_note))
+            + platform_html
             + search_html
             + layer_html
             + '<p class="detail-concl"><b>结论</b>{}</p>'.format(esc(conclusion_text))
@@ -434,7 +528,7 @@ def render_card(spot, image_base, quality):
         <span class="dim-time">最佳 {best_time}</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-{conf_cls}">置信度 {conf}</span>{pending_badge}</p>
+      <p class="verdict-head">{verdict_label}{conf_html}{pending_badge}</p>
       <p class="conclusion">{conclusion}</p>
       <ul class="evi">{short_evi}</ul>
     </div>
@@ -481,12 +575,14 @@ def render_card(spot, image_base, quality):
         crowd_cls=crowd_cls,
         level=esc(level),
         best_time=esc(crowd.get("best_time") or "—"),
-        conf=esc(xhs.get("confidence") or "—"),
-        conf_cls=CONF_CLASS.get(str(xhs.get("confidence")), "mid"),
+        verdict_label=esc(verdict_label),
+        conf_html=conf_html,
         conclusion=esc(conclusion_text),
         short_evi="".join(short_evi)
         or (
-            '<li class="evi-empty">官方/平台口径已核验，小红书证据待补</li>'
+            '<li class="evi-empty">评论原文见下方展开区</li>'
+            if evidence_status == "平台口碑"
+            else '<li class="evi-empty">小红书证据待补，当前依据官方 / 平台信息</li>'
             if evidence_pending
             else '<li class="evi-empty">暂无口碑证据</li>'
         ),
@@ -883,6 +979,7 @@ CSS = r"""
   .tag-cat{color:#04131f; background:rgba(143,216,255,.8); border-color:transparent; font-weight:600}
   .tag-pending{color:#2a1708; background:#ffb16b; border-color:transparent; font-weight:600; letter-spacing:.06em}
   .tag-search{color:#dce8f1; background:rgba(160,190,210,.16); border-color:rgba(160,190,210,.42); font-weight:600; letter-spacing:.06em}
+  .tag-platform{color:#d9efe8; background:rgba(120,200,170,.14); border-color:rgba(120,200,170,.42); font-weight:600; letter-spacing:.06em}
   .name{margin:0 0 8px; font-family:var(--serif); font-weight:700; font-size:clamp(21px,4.6vw,25px); line-height:1.25; letter-spacing:.01em; color:#f2f8fc}
   .sum{margin:0; font-size:13.5px; line-height:1.75; color:#b7cddd}
 
@@ -908,6 +1005,7 @@ CSS = r"""
   .conf{padding:0 5px; font-size:9.5px; letter-spacing:.06em; color:var(--ice); border:1px solid rgba(143,216,255,.3); border-radius:2px}
   .badge-pending{padding:1px 6px; font-size:9px; letter-spacing:.08em; color:#2a1708; background:#ffb16b; border-radius:2px; font-weight:600}
   .badge-search{padding:1px 6px; font-size:9px; letter-spacing:.08em; color:#dce8f1; background:rgba(160,190,210,.2); border:1px solid rgba(160,190,210,.45); border-radius:2px; font-weight:600}
+  .badge-platform{padding:1px 6px; font-size:9px; letter-spacing:.08em; color:#d9efe8; background:rgba(120,200,170,.16); border:1px solid rgba(120,200,170,.45); border-radius:2px; font-weight:600}
   .conf-mid{color:var(--amber); border-color:rgba(255,206,143,.32)}
   .conf-low{color:var(--warn); border-color:rgba(255,159,138,.36)}
   .conclusion{margin:0; font-size:13px; line-height:1.65; color:#e2eff8}
@@ -961,6 +1059,19 @@ CSS = r"""
   .search-title:hover{color:var(--ice); text-decoration:underline}
   .search-snippet{margin:0 0 3px; font-size:11.4px; line-height:1.65; color:#a2b8c8}
   .search-meta{margin:0; font-size:9.5px; letter-spacing:.06em; color:#7f97a9}
+  .platform-block{margin:0 0 14px; padding:11px 12px; background:rgba(120,200,170,.05); border-left:2px solid rgba(120,200,170,.5)}
+  .platform-block h3{margin:0 0 4px}
+  .platform-note{margin:0 0 2px; font-size:10.5px; color:#b7d8cc}
+  .platform-meta{margin:0 0 8px; font-size:9.5px; letter-spacing:.06em; color:var(--muted)}
+  .src-block{padding-top:8px; border-top:1px solid var(--line)}
+  .src-block + .src-block{margin-top:8px}
+  .src-head{display:flex; flex-wrap:wrap; gap:4px 10px; margin:0 0 4px; font-size:10px; letter-spacing:.05em; color:var(--muted)}
+  .src-name{color:#d9efe8; text-decoration:none}
+  .src-name:hover{text-decoration:underline}
+  .rv-list{list-style:none; margin:0; padding:0}
+  .rv-item{padding:7px 0; border-top:1px dashed rgba(150,196,226,.14)}
+  .rv-text{margin:0 0 4px; font-size:11.8px; line-height:1.7; color:#a9c0d2}
+  .rv-meta{display:flex; flex-wrap:wrap; gap:4px 9px; margin:0; font-size:9.5px; letter-spacing:.04em; color:#7f97a9}
   .dim-notes{margin:0 0 10px; padding:0; display:grid; gap:6px}
   .dim-note{display:grid; grid-template-columns:96px 1fr; gap:8px; padding-top:5px; font-size:11.5px; border-top:1px solid rgba(150,196,226,.08)}
   .dim-note dt{font-size:11px; letter-spacing:.04em; color:var(--muted)}

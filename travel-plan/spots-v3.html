@@ -135,6 +135,7 @@
   .tag-cat{color:#04131f; background:rgba(143,216,255,.8); border-color:transparent; font-weight:600}
   .tag-pending{color:#2a1708; background:#ffb16b; border-color:transparent; font-weight:600; letter-spacing:.06em}
   .tag-search{color:#dce8f1; background:rgba(160,190,210,.16); border-color:rgba(160,190,210,.42); font-weight:600; letter-spacing:.06em}
+  .tag-platform{color:#d9efe8; background:rgba(120,200,170,.14); border-color:rgba(120,200,170,.42); font-weight:600; letter-spacing:.06em}
   .name{margin:0 0 8px; font-family:var(--serif); font-weight:700; font-size:clamp(21px,4.6vw,25px); line-height:1.25; letter-spacing:.01em; color:#f2f8fc}
   .sum{margin:0; font-size:13.5px; line-height:1.75; color:#b7cddd}
 
@@ -160,6 +161,7 @@
   .conf{padding:0 5px; font-size:9.5px; letter-spacing:.06em; color:var(--ice); border:1px solid rgba(143,216,255,.3); border-radius:2px}
   .badge-pending{padding:1px 6px; font-size:9px; letter-spacing:.08em; color:#2a1708; background:#ffb16b; border-radius:2px; font-weight:600}
   .badge-search{padding:1px 6px; font-size:9px; letter-spacing:.08em; color:#dce8f1; background:rgba(160,190,210,.2); border:1px solid rgba(160,190,210,.45); border-radius:2px; font-weight:600}
+  .badge-platform{padding:1px 6px; font-size:9px; letter-spacing:.08em; color:#d9efe8; background:rgba(120,200,170,.16); border:1px solid rgba(120,200,170,.45); border-radius:2px; font-weight:600}
   .conf-mid{color:var(--amber); border-color:rgba(255,206,143,.32)}
   .conf-low{color:var(--warn); border-color:rgba(255,159,138,.36)}
   .conclusion{margin:0; font-size:13px; line-height:1.65; color:#e2eff8}
@@ -213,6 +215,19 @@
   .search-title:hover{color:var(--ice); text-decoration:underline}
   .search-snippet{margin:0 0 3px; font-size:11.4px; line-height:1.65; color:#a2b8c8}
   .search-meta{margin:0; font-size:9.5px; letter-spacing:.06em; color:#7f97a9}
+  .platform-block{margin:0 0 14px; padding:11px 12px; background:rgba(120,200,170,.05); border-left:2px solid rgba(120,200,170,.5)}
+  .platform-block h3{margin:0 0 4px}
+  .platform-note{margin:0 0 2px; font-size:10.5px; color:#b7d8cc}
+  .platform-meta{margin:0 0 8px; font-size:9.5px; letter-spacing:.06em; color:var(--muted)}
+  .src-block{padding-top:8px; border-top:1px solid var(--line)}
+  .src-block + .src-block{margin-top:8px}
+  .src-head{display:flex; flex-wrap:wrap; gap:4px 10px; margin:0 0 4px; font-size:10px; letter-spacing:.05em; color:var(--muted)}
+  .src-name{color:#d9efe8; text-decoration:none}
+  .src-name:hover{text-decoration:underline}
+  .rv-list{list-style:none; margin:0; padding:0}
+  .rv-item{padding:7px 0; border-top:1px dashed rgba(150,196,226,.14)}
+  .rv-text{margin:0 0 4px; font-size:11.8px; line-height:1.7; color:#a9c0d2}
+  .rv-meta{display:flex; flex-wrap:wrap; gap:4px 9px; margin:0; font-size:9.5px; letter-spacing:.04em; color:#7f97a9}
   .dim-notes{margin:0 0 10px; padding:0; display:grid; gap:6px}
   .dim-note{display:grid; grid-template-columns:96px 1fr; gap:8px; padding-top:5px; font-size:11.5px; border-top:1px solid rgba(150,196,226,.08)}
   .dim-note dt{font-size:11px; letter-spacing:.04em; color:var(--muted)}
@@ -1525,7 +1540,7 @@
     <span class="visually-hidden">选中 这有山</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">文商旅综合体/室内</span><span class="tag">室内</span><span class="tag">夜景</span><span class="tag">拍照</span><span class="tag">免费</span><span class="tag tag-search">搜索引擎收录</span></div>
+    <div class="tags"><span class="tag tag-cat">文商旅综合体/室内</span><span class="tag">室内</span><span class="tag">夜景</span><span class="tag">拍照</span><span class="tag">免费</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-ccb-zhe-you-shan">这有山</h2>
     <p class="sum">把“一座山”搬进楼里的文商旅综合体，主山道盘旋向上，石阶街巷与店铺交错，红旗街商圈地标。</p>
     <dl class="dims">
@@ -1538,9 +1553,9 @@
         <span class="dim-time">最佳 工作日 15:00 前</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-search">搜索引擎收录</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-ccb-zhe-you-shan">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -1549,7 +1564,7 @@
   <div class="detail" id="detail-ccb-zhe-you-shan" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，以下为搜索引擎收录结果（非站内口碑）</p><div class="search-block"><h3>搜索引擎收录<span class="h3-sub">非站内口碑</span></h3><p class="search-label">DuckDuckGo · 查询：这有山 开放时间 冬季 · 核验 2026-12-19</p><p class="search-note">DuckDuckGo 收录，未验证帖子正文</p><ul class="search-list"><li class="search-item"><a class="search-title" href="https://www.changchun.gov.cn/" target="_blank" rel="noopener noreferrer">这有山 - 官方介绍与开放时间</a><p class="search-snippet">官方页面列出全年开放时间与门票说明，冬季正常营业。</p><p class="search-meta">第 1 条结果</p></li><li class="search-item"><a class="search-title" href="https://you.ctrip.com/" target="_blank" rel="noopener noreferrer">这有山 游玩攻略（2026 更新）</a><p class="search-snippet">平台页显示营业时间 10:30–22:00，室内项目单独收费。</p><p class="search-meta">第 2 条结果</p></li><li class="search-item"><a class="search-title" href="https://www.sohu.com/" target="_blank" rel="noopener noreferrer">长春这有山怎么逛：动线与拍照点</a><p class="search-snippet">游客记录主山道、石阶街与夜间灯光，建议避开周末午后。</p><p class="search-meta">第 3 条结果</p></li><li class="search-item"><a class="search-title" href="https://map.baidu.com/" target="_blank" rel="noopener noreferrer">这有山 周边停车与交通</a><p class="search-snippet">周边停车位紧张，建议地铁或打车前往。</p><p class="search-meta">第 4 条结果</p></li></ul></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">开放时间 10:30–22:00，景区免费参观、内部项目单收费</p><a class="evi-link" href="https://you.ctrip.com/sight/changchun216/5700732.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>长春文旅</span><span>2026-11-13</span></p><p class="layer-sum">2026-11-13 报道：近 10 吨巧克力打造的巧克力博物馆在长春这有山上线</p><a class="evi-link" href="http://wglj.changchun.gov.cn/zjwgl_44812/ysczhyc/202611/t20261113_3525169.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/5700732.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.6</span><span>149 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">这有山是一个商场的名字，仿山城而建，街道建筑风格都是这样的。里面的店铺以食肆为主，也有点儿服装类的店铺。对了，还有怀旧风格的电影院。是一个很有趣的场所。</p><p class="rv-meta"><span>远行者69</span><span>2022-03-17</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/5700732/11/169910095.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">来长春一定要逛这有山，独特的室内山体设计十分惊艳。蜿蜒石阶搭配错落亭台溪流，每一处景致都适合拍照，山顶问蟾亭视野开阔，整体氛围格外出众。店内商铺种类齐全，特色小吃、文创小店、猫咖、影院应有尽有，吃喝休闲可以一次性体验。夜晚灯笼点亮后意境十足…</p><p class="rv-meta"><span>有所思s</span><span>2026-07-07</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/5700732/11/744391880.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">开放时间 10:30–22:00，景区免费参观、内部项目单收费</p><a class="evi-link" href="https://you.ctrip.com/sight/changchun216/5700732.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>长春文旅</span><span>2026-11-13</span></p><p class="layer-sum">2026-11-13 报道：近 10 吨巧克力打造的巧克力博物馆在长春这有山上线</p><a class="evi-link" href="http://wglj.changchun.gov.cn/zjwgl_44812/ysczhyc/202611/t20261113_3525169.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>全室内、暖气足，是 2 月最好的避寒点之一；出楼即回 −20℃。</p>
@@ -1580,7 +1595,7 @@
     <span class="visually-hidden">选中 净月潭国家森林公园</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">森林公园/冰雪</span><span class="tag">冰雪</span><span class="tag">自然</span><span class="tag">5A</span><span class="tag">雪世界</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">森林公园/冰雪</span><span class="tag">冰雪</span><span class="tag">自然</span><span class="tag">5A</span><span class="tag">雪世界</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-ccb-jingyuetan">净月潭国家森林公园</h2>
     <p class="sum">长春东南的 5A 级森林公园，冬季湖面封冻，园内雪世界与瓦萨滑雪场是本地冰雪主场。</p>
     <dl class="dims">
@@ -1593,9 +1608,9 @@
         <span class="dim-time">最佳 9:00 开园</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-high">置信度 高</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-ccb-jingyuetan">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -1604,7 +1619,7 @@
   <div class="detail" id="detail-ccb-jingyuetan" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>长春市文广旅局</span><span>2026-02-03</span></p><p class="layer-sum">成人 30 元/优惠 15 元；正门西门 6:00–19:00；线上渠道含官方小程序/美团/携程/抖音</p><a class="evi-link" href="http://wglj.changchun.gov.cn/sy_44789/gzfw/202602/t20260203_3465881.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/10565.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.7</span><span>9903 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">暑期收尾这周，带着老人和孩子打卡净月潭，名副其实的天然大氧吧！8月末林间木栈道散步格外凉快，避开了暑期人流，游玩舒适度很高。景区体量超大，好在摆渡车有敞篷观光车和封闭空调巴士两种可选，班次密集，随上随下特别方便，一般等几分钟就能上车，对长辈…</p><p class="rv-meta"><span>匿名用户</span><span>2026-11-01</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/10565/11/867197325.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">净月潭国家森林公园，国家5A级景区，是长春旅游必去的景点。净月潭空气清新，全程步道平缓，天气舒适的话可以绕湖行走一圈，约有16公里吧，也可租借自行车电动车环湖或乘坐观光车。大自然的景色优美，在绿油油的树林中步行也是一中身心的享受。 建议带些…</p><p class="rv-meta"><span>无理取闹的怪叔叔木子是尾牛</span><span>2026-11-26</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/10565/11/884027180.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">吉林净月潭国家森林公园位于吉林省长春市东南部，距长春市中心人民广场18公里，因筑坝蓄水呈弯月状而得名，规划面积8300公顷。景区地处长白山山前台地，横跨长白山、内蒙古、华山三个植物区系，地貌呈低山丘陵状，有大小山峰119座，其中海拔高于20…</p><p class="rv-meta"><span>Vincent</span><span>2026-10-04</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/10565/11/848800331.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>长春市文广旅局</span><span>2026-02-03</span></p><p class="layer-sum">成人 30 元/优惠 15 元；正门西门 6:00–19:00；线上渠道含官方小程序/美团/携程/抖音</p><a class="evi-link" href="http://wglj.changchun.gov.cn/sy_44789/gzfw/202602/t20260203_3465881.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>园区开阔风大，体感低于市区 3–5℃；雪地靴必备。</p>
@@ -1635,7 +1650,7 @@
     <span class="visually-hidden">选中 文化广场·地质宫</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">城市地标/广场</span><span class="tag">城市地标</span><span class="tag">夜景</span><span class="tag">免费</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">城市地标/广场</span><span class="tag">城市地标</span><span class="tag">夜景</span><span class="tag">免费</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-ccb-culture-square">文化广场·地质宫</h2>
     <p class="sum">长春最大的城市广场，北端为地质宫（原伪满“新宫廷”预留地），2026 年完成亮化，夜间为打卡点。</p>
     <dl class="dims">
@@ -1648,9 +1663,9 @@
         <span class="dim-time">最佳 17:00 前后</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-ccb-culture-square">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -1659,7 +1674,7 @@
   <div class="detail" id="detail-ccb-culture-square" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">全天开放、免费；冰雕展期至 2 月底（trip.com 游记口径）</p><a class="evi-link" href="https://you.ctrip.com/sight/changchun216/25182.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>腾讯新闻</span><span>2026-07-23</span></p><p class="layer-sum">2026-07：地质宫完成亮化，市民游客夜间打卡；修缮期间可预约入内</p><a class="evi-link" href="https://view.inews.qq.com/a/20260723A048RV00" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/25182.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.7</span><span>278 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">可以逛逛文化广场。 文化广场的冰雕也雕好了，很有小时候过年的样子。打卡的人很多。各大商超里的财神爷也出来送祝福啦。 春节快到了，节味越来越重了。</p><p class="rv-meta"><span>@凉子L</span><span>2026-01-19</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/25182/11/544344046.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">路过文化广场。熟悉的和平鸽雕塑还在。因为宽敞无遮挡，孩子们可以在这里放风筝，周末的时候放风筝的人很多。这里还有曾经的鸽子楼，有很多鸽子。因为地铁修建吗，感觉这几年一直在修建，现在正在修建大型的冰雕呢，也是为长春添彩了。交通很方便，停车麻烦。</p><p class="rv-meta"><span>william0818</span><span>2024-12-24</span><span>评分 4</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/25182/11/200302516.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">全天开放、免费；冰雕展期至 2 月底（trip.com 游记口径）</p><a class="evi-link" href="https://you.ctrip.com/sight/changchun216/25182.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>腾讯新闻</span><span>2026-07-23</span></p><p class="layer-sum">2026-07：地质宫完成亮化，市民游客夜间打卡；修缮期间可预约入内</p><a class="evi-link" href="https://view.inews.qq.com/a/20260723A048RV00" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>广场无遮挡、风口，−20℃ 下停留不超过 30 分钟为宜；地质宫内部修缮期间需预约。</p>
@@ -1690,7 +1705,7 @@
     <span class="visually-hidden">选中 长春市文庙博物馆</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">博物馆/人文</span><span class="tag">人文历史</span><span class="tag">室内</span><span class="tag">免费</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">博物馆/人文</span><span class="tag">人文历史</span><span class="tag">室内</span><span class="tag">免费</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-ccb-confucian-temple">长春市文庙博物馆</h2>
     <p class="sum">始建于 1872 年的文庙，现为博物馆，中轴对称的殿宇与国学展陈，冬季安静。</p>
     <dl class="dims">
@@ -1703,9 +1718,9 @@
         <span class="dim-time">最佳 上午</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-ccb-confucian-temple">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -1714,7 +1729,7 @@
   <div class="detail" id="detail-ccb-confucian-temple" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>长春市文广旅局</span><span>2026-07-03</span></p><p class="layer-sum">冬季 9:00—16:00，每周二至周日；免费开放</p><a class="evi-link" href="http://wglj.changchun.gov.cn/zjwgl_44812/wlzy/bwg/202607/t20260703_3498242.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/1696471.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.6</span><span>114 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">位于亚泰大街与文庙路交汇，亚泰大街上，旁边还有个文庙小学～文庙门口有个小广场，夏天傍晚时总有附近的居民来遛弯，或者跳广场舞～</p><p class="rv-meta"><span>紫色天的双鱼座</span><span>2019-12-27</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/1696471/11/162453503.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">长春文庙门前古木参天，花草满坛，门口有泮池，虹桥尺架其上，过桥就是高大壮观的棂星门，门高7、5米。宽8米，门楼上书有“棂星门”、“取土”、“必得”等字，字迹苍劲挺拔。进门后，中院是文庙的主体建筑——大成殿，大成殿当年富丽堂皇，轩昂庄重，殿内…</p><p class="rv-meta"><span>jy111111</span><span>2022-11-12</span><span>评分 4</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/1696471/11/173596673.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>长春市文广旅局</span><span>2026-07-03</span></p><p class="layer-sum">冬季 9:00—16:00，每周二至周日；免费开放</p><a class="evi-link" href="http://wglj.changchun.gov.cn/zjwgl_44812/wlzy/bwg/202607/t20260703_3498242.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>室内外结合，院落转场需外套；冬季开馆 9:00–16:00。</p>
@@ -1745,7 +1760,7 @@
     <span class="visually-hidden">选中 长春北湖国家湿地公园（万寿寺）</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">湿地公园/寺庙</span><span class="tag">自然</span><span class="tag">人文</span><span class="tag">免费</span><span class="tag">亲子</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">湿地公园/寺庙</span><span class="tag">自然</span><span class="tag">人文</span><span class="tag">免费</span><span class="tag">亲子</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-ccb-beihu">长春北湖国家湿地公园（万寿寺）</h2>
     <p class="sum">4A 级城市湿地公园，冬季雪原+冰面开阔，园内万寿寺为新建大型寺院。</p>
     <dl class="dims">
@@ -1758,9 +1773,9 @@
         <span class="dim-time">最佳 午后</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-low">置信度 低</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-ccb-beihu">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -1769,7 +1784,7 @@
   <div class="detail" id="detail-ccb-beihu" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>长春市文广旅局</span><span>2026-11-03</span></p><p class="layer-sum">2026-11-03 发布冬季运营调整公告（正文为图片，未取到具体时段）</p><a class="evi-link" href="http://wglj.changchun.gov.cn/sy_44789/gzfw/202611/t20261103_3523055.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>去哪儿</span><span>2026-12-18</span></p><p class="layer-sum">8:00–20:00（19:00 停止入园），免费参观</p><a class="evi-link" href="https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=576577077" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/1835337.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.7</span><span>71 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">长春北湖国家湿地公园现在建设完善的已经非常不错了，公园面积很大，进去可以坐观光游览车，一票到底随上随下那种，很方便。如果有体力的话还是见意自已走，更加亲近大自然。</p><p class="rv-meta"><span>驴喵行</span><span>2019-12-30</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/1835337/11/162482402.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">长春北湖国家湿地公园坐落于长春市宽城区北远达大街旁，是4A级旅游景区与水利风景区。景区以大面积湖泊、岛屿、浅滩与芦苇沼泽为自然基底，巧妙融合了江南水乡的婉约灵秀与东北林甸的开阔质朴。园内草木葱郁，水鸟翔集，亭台楼阁与栈桥柳岸相映成趣，是集湿…</p><p class="rv-meta"><span>旅者tin</span><span>2026-09-29</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/1835337/11/842972068.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>长春市文广旅局</span><span>2026-11-03</span></p><p class="layer-sum">2026-11-03 发布冬季运营调整公告（正文为图片，未取到具体时段）</p><a class="evi-link" href="http://wglj.changchun.gov.cn/sy_44789/gzfw/202611/t20261103_3523055.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>去哪儿</span><span>2026-12-18</span></p><p class="layer-sum">8:00–20:00（19:00 停止入园），免费参观</p><a class="evi-link" href="https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=576577077" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>湿地区域风大、无遮挡；积雪深，需雪地靴。</p>
@@ -1800,7 +1815,7 @@
     <span class="visually-hidden">选中 龙潭山公园</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">城市山林/遗址</span><span class="tag">人文历史</span><span class="tag">雪景</span><span class="tag">免费</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">城市山林/遗址</span><span class="tag">人文历史</span><span class="tag">雪景</span><span class="tag">免费</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-jl-longtanshan">龙潭山公园</h2>
     <p class="sum">吉林市区四大名山之一，山上有高句丽龙潭山城遗址与龙潭，登顶可俯瞰松花江与城区。</p>
     <dl class="dims">
@@ -1813,9 +1828,9 @@
         <span class="dim-time">最佳 上午</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-jl-longtanshan">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -1824,7 +1839,7 @@
   <div class="detail" id="detail-jl-longtanshan" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">全年 08:00–16:00 开放，免费</p><a class="evi-link" href="https://you.ctrip.com/sight/jilincity267/9547.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>悠游吉林</span><span>2024-06</span></p><p class="layer-sum">龙潭山为吉林市四大名山之一、新八景“龙山观城”，全天开放免门票</p><a class="evi-link" href="http://m.toutiao.com/group/7221780088134582796/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/9547.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.2</span><span>196 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">龙潭山公园还叫龙潭山遗址公园，山上有一下古城遗址，据说历史非常悠久。东北的历史和中原、江南都是没法比的。龙潭山遗址已经很重要的了。据说山上有水牢和旱牢，龙潭是从水牢的得名的。</p><p class="rv-meta"><span>远行者69</span><span>2019-12-18</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/9547/11/162332640.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">龙潭山古名为尼什哈山，属长白山支脉，是吉林省吉林市名山，坐落在松花江畔，是集寺庙、古城、自然风景和森林于一体的天然园林，也是国家级森林公园。龙潭山山城，历经夫余和高句丽两朝营建，沿山势而筑，规模不小。山城有些位置经清乾隆帝指使，硬生生挖开…</p><p class="rv-meta"><span>水漫三楼</span><span>2024-08-15</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/9547/11/189712461.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">全年 08:00–16:00 开放，免费</p><a class="evi-link" href="https://you.ctrip.com/sight/jilincity267/9547.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>悠游吉林</span><span>2024-06</span></p><p class="layer-sum">龙潭山为吉林市四大名山之一、新八景“龙山观城”，全天开放免门票</p><a class="evi-link" href="http://m.toutiao.com/group/7221780088134582796/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>山道结冰需冰爪；山顶风口冷。</p>
@@ -1855,7 +1870,7 @@
     <span class="visually-hidden">选中 吉林文庙博物馆</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">博物馆/人文</span><span class="tag">人文历史</span><span class="tag">室内</span><span class="tag">免费</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">博物馆/人文</span><span class="tag">人文历史</span><span class="tag">室内</span><span class="tag">免费</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-jl-confucian-temple">吉林文庙博物馆</h2>
     <p class="sum">清代吉林文庙，规模宏大、保存完整，现为文庙博物馆，展出科举与儒学相关陈列。</p>
     <dl class="dims">
@@ -1868,9 +1883,9 @@
         <span class="dim-time">最佳 上午</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-jl-confucian-temple">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -1879,7 +1894,7 @@
   <div class="detail" id="detail-jl-confucian-temple" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>国家文物局博物馆年报</span><span>2023 年报</span></p><p class="layer-sum">免费开放时间每周二至周日 8:30—16:30（周一闭馆，法定节假日除外），地址昌邑区南昌路 2 号</p><a class="evi-link" href="http://nb.ncha.gov.cn/museumdetail.html?msg=912c2a0fda2d4f6f9505f0d7b0ecdd1e&amp;nianfen=2023" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">全年周二至周日 09:00–16:30 开放</p><a class="evi-link" href="https://you.ctrip.com/sight/jilincity267/9544.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/9544.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.5</span><span>170 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">吉林市文庙博物馆 慕名而来的。但是赶上大雪，馆方处于安全考虑就暂时闭馆，以确保游客安全。我只能围着文庙博物馆院墙转转了。</p><p class="rv-meta"><span>远行者69</span><span>2019-12-19</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/9544/11/162346620.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">吉林文庙景色宜人，有历史文化底蕴，感受感受也非常的不错，趣味性强，性价比超高的，经典景点之一，位于吉林省吉林市，中国四大文庙之一，是国家级重点文物保护单位。</p><p class="rv-meta"><span>gz伊妹儿</span><span>2021-02-28</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/9544/11/165855457.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>国家文物局博物馆年报</span><span>2023 年报</span></p><p class="layer-sum">免费开放时间每周二至周日 8:30—16:30（周一闭馆，法定节假日除外），地址昌邑区南昌路 2 号</p><a class="evi-link" href="http://nb.ncha.gov.cn/museumdetail.html?msg=912c2a0fda2d4f6f9505f0d7b0ecdd1e&amp;nianfen=2023" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">全年周二至周日 09:00–16:30 开放</p><a class="evi-link" href="https://you.ctrip.com/sight/jilincity267/9544.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>室内外结合；院落雪后地滑。</p>
@@ -1910,7 +1925,7 @@
     <span class="visually-hidden">选中 吉林天主教堂</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">历史建筑/夜景</span><span class="tag">城市地标</span><span class="tag">夜景</span><span class="tag">拍照</span><span class="tag">免费</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">历史建筑/夜景</span><span class="tag">城市地标</span><span class="tag">夜景</span><span class="tag">拍照</span><span class="tag">免费</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-jl-catholic-church">吉林天主教堂</h2>
     <p class="sum">松花江畔的哥特式教堂，夜间亮灯与江景、音乐喷泉同框，是吉林市最上镜的建筑。</p>
     <dl class="dims">
@@ -1923,9 +1938,9 @@
         <span class="dim-time">最佳 18:20 前到</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-jl-catholic-church">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -1934,7 +1949,7 @@
   <div class="detail" id="detail-jl-catholic-church" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">开放时间约 8:00–18:00，免费；地址松江中路 3 号</p><a class="evi-link" href="https://you.ctrip.com/sight/jilincity267/1831458.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>悠游吉林</span><span>2026</span></p><p class="layer-sum">天主教堂夜间灯光秀 18:30–19:00，位于松花江边</p><a class="evi-link" href="https://m.thepaper.cn/newsDetail_forward_30211689" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/1831458.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.8</span><span>55 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">这座位于松花江对面的天主教堂昨天路过好几次，只是很可惜的是没有机会下车进入内部参观，只见在夜色中闪着金色的光芒，非常耀眼，感觉挺漂亮的。</p><p class="rv-meta"><span>梦露夫人</span><span>2025-12-16</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/1831458/11/238878676.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">在吉林市松花江北岸江城广场，紧邻吉林大桥北端，有一座精美的建筑，那就是吉林市的天主教堂，人们常称其为江边教堂。这座精美的建筑始建于1917年，由法国传教士兰禄业等人筹资建造，1926年完工。它采用了哥特式建筑风格，尖顶直插云霄，花窗绚丽多彩…</p><p class="rv-meta"><span>不可触碰撞的鱼</span><span>2025-01-26</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/1831458/11/202294611.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">开放时间约 8:00–18:00，免费；地址松江中路 3 号</p><a class="evi-link" href="https://you.ctrip.com/sight/jilincity267/1831458.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>悠游吉林</span><span>2026</span></p><p class="layer-sum">天主教堂夜间灯光秀 18:30–19:00，位于松花江边</p><a class="evi-link" href="https://m.thepaper.cn/newsDetail_forward_30211689" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>江边风口冷，拍照需手套+暖宝宝。</p>
@@ -1965,7 +1980,7 @@
     <span class="visually-hidden">选中 吉林市满族博物馆（王百川大院）</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">博物馆/人文</span><span class="tag">人文历史</span><span class="tag">室内</span><span class="tag">免费</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">博物馆/人文</span><span class="tag">人文历史</span><span class="tag">室内</span><span class="tag">免费</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-jl-manchu-museum">吉林市满族博物馆（王百川大院）</h2>
     <p class="sum">依托王百川大院（近代民居建筑）设立的满族专题博物馆，展陈满族民俗与非遗。</p>
     <dl class="dims">
@@ -1978,9 +1993,9 @@
         <span class="dim-time">最佳 下午</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-jl-manchu-museum">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -1989,7 +2004,7 @@
   <div class="detail" id="detail-jl-manchu-museum" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>吉林市满族博物馆官网</span><span>2026-12-18</span></p><p class="layer-sum">免费开放、无需预约；展厅开放时间 9:00—21:00（暂定）；每日 9:00、13:00 免费讲解</p><a class="evi-link" href="http://www.jlsmzbwg.org.cn/Portal/page/index/id/87" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>国家文物局年报</span><span>2022 年报</span></p><p class="layer-sum">冬季 9:00—16:00，周一闭馆；地址德胜路 47 号</p><a class="evi-link" href="http://nb.ncha.gov.cn/museumdetail.html?msg=8298632125f3431399fb1d2d072c10e6&amp;nianfen=2022" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/3144078.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.7</span><span>23 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">这个博物馆不大，但是历史知识点都很有意思。参观完这个博物馆，我才知道萨满文化的发源地居然是吉林，清朝盛产皇后大妃的乌拉那拉氏，也是从吉林走上历史舞台的。</p><p class="rv-meta"><span>老芦在旅行</span><span>2026-02-14</span><span>评分 4</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/3144078/11/641114328.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">满族人生活在白山黑水之间，过着打猎捕鱼的渔猎生活，气候寒冷，有一些奇特的生活方式。比如：大姑娘叼烟袋，孩子吊起来，窗户纸糊在外……</p><p class="rv-meta"><span>妮娜北京</span><span>2023-06-30</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/3144078/11/177301899.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>吉林市满族博物馆官网</span><span>2026-12-18</span></p><p class="layer-sum">免费开放、无需预约；展厅开放时间 9:00—21:00（暂定）；每日 9:00、13:00 免费讲解</p><a class="evi-link" href="http://www.jlsmzbwg.org.cn/Portal/page/index/id/87" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>国家文物局年报</span><span>2022 年报</span></p><p class="layer-sum">冬季 9:00—16:00，周一闭馆；地址德胜路 47 号</p><a class="evi-link" href="http://nb.ncha.gov.cn/museumdetail.html?msg=8298632125f3431399fb1d2d072c10e6&amp;nianfen=2022" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>室内为主，院落需外套；暖气一般。</p>
@@ -2020,7 +2035,7 @@
     <span class="visually-hidden">选中 蛟河红叶谷（冬季畅滑季）</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">山谷/冬季冰雪</span><span class="tag">冰雪</span><span class="tag">冬季限定</span><span class="tag">近郊</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">山谷/冬季冰雪</span><span class="tag">冰雪</span><span class="tag">冬季限定</span><span class="tag">近郊</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-jl-hongyegu">蛟河红叶谷（冬季畅滑季）</h2>
     <p class="sum">老爷岭山谷，秋看红叶；2026–2027 冬季推出“畅滑季”，以 3000 米“森林动车”雪圈道为主。</p>
     <dl class="dims">
@@ -2033,9 +2048,9 @@
         <span class="dim-time">最佳 上午</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-jl-hongyegu">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -2044,7 +2059,7 @@
   <div class="detail" id="detail-jl-hongyegu" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>新华网吉林</span><span>2026-12-08</span></p><p class="layer-sum">2026-12-08：推出“2026-2027 红叶谷畅滑季”，3000 米森林动车雪圈道、落差 210 米</p><a class="evi-link" href="http://www.jl.xinhuanet.com/20261208/3b9f9ae252264996863d4a5c93132fa4/c.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>吉林市政府</span><span>2026-12-10</span></p><p class="layer-sum">项目预计 12 月下旬正式对外开放，配套雪地摩托、马拉爬犁、亲子冰车</p><a class="evi-link" href="http://www.jlcity.gov.cn/yw/xsyw/202612/t20261210_1348546.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/73224.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.1</span><span>159 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">吉林长白山蛟河红叶谷，地处高纬度的深山，每逢秋季，梦幻般的红叶染红满山满谷，《中国国家地理》将其评为“中国十大秋色”之一。 吉林长白山的冬季胜景人人皆知，长白山余脉中的蛟河红叶谷，还是一个秋游拍摄红叶的绝佳地方。红叶谷绵延50多公里，气势磅…</p><p class="rv-meta"><span>境无界</span><span>2023-02-15</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/73224/11/174917042.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">红河谷在蛟河庆岭瀑布。每年十一以后红叶正红，到处都是火红的枫叶，全国知名。这里的美食也非常出名，庆岭活鱼天下第一。这里住宿方便，宾馆、民宿很多，价格实惠，干净整洁</p><p class="rv-meta"><span>和光同尘27</span><span>2026-01-17</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/73224/11/415690577.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div><div class="src-block"><p class="src-head"><a class="src-name" href="https://touch.piao.qunar.com/touch/detail_1675381757.html" target="_blank" rel="noopener noreferrer">去哪儿</a><span>评分 4.1</span><span>102 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">庆岭瀑布上到一半就上不去了（游客止步)，然后右侧有个上山的路就是坑人的（要走上去半个多小时比爬拉法山还累)，上面说是卧虎岭其实就是是个没路的小山包，所以游客们到南湖瀑布就不要往上走了，没意义</p><p class="rv-meta"><span>3*9</span><span>2020-10-05</span><span>评分 </span><a class="evi-link" href="https://touch.piao.qunar.com/touch/detail_1675381757.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>新华网吉林</span><span>2026-12-08</span></p><p class="layer-sum">2026-12-08：推出“2026-2027 红叶谷畅滑季”，3000 米森林动车雪圈道、落差 210 米</p><a class="evi-link" href="http://www.jl.xinhuanet.com/20261208/3b9f9ae252264996863d4a5c93132fa4/c.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>吉林市政府</span><span>2026-12-10</span></p><p class="layer-sum">项目预计 12 月下旬正式对外开放，配套雪地摩托、马拉爬犁、亲子冰车</p><a class="evi-link" href="http://www.jlcity.gov.cn/yw/xsyw/202612/t20261210_1348546.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>山谷风小但气温更低；雪圈道需排队，注意保暖。</p>
@@ -2075,7 +2090,7 @@
     <span class="visually-hidden">选中 哈尔滨大剧院</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">建筑/演出</span><span class="tag">城市地标</span><span class="tag">拍照</span><span class="tag">夜景</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">建筑/演出</span><span class="tag">城市地标</span><span class="tag">拍照</span><span class="tag">夜景</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-hrb-grand-theatre">哈尔滨大剧院</h2>
     <p class="sum">松花江北岸的流线型建筑，与太阳岛隔江相望，本身即是城市地标与摄影点。</p>
     <dl class="dims">
@@ -2088,9 +2103,9 @@
         <span class="dim-time">最佳 周二至周日 10:00–16:00</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-high">置信度 高</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-hrb-grand-theatre">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -2099,7 +2114,7 @@
   <div class="detail" id="detail-hrb-grand-theatre" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>哈尔滨本地宝</span><span>2026</span></p><p class="layer-sum">全年周二至周日 10:00–16:00 开放（15:30 停止售票），周一不开放</p><a class="evi-link" href="https://m.heb.bendibao.com/jingdian/haerbindajuyuan/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>哈尔滨大剧院官网</span><span>2026-12-18</span></p><p class="layer-sum">2026.12.01–12.31 参观（仅参观无演出）9.9 元</p><a class="evi-link" href="https://hrbtheatre.polyt.cn/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/1998814.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.4</span><span>341 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">非常有观赏价值，哈尔滨大剧院作为哈尔滨的标志性建筑，位于美丽的江边湿地上，优美的建筑曲线，张力十足的动感形体宛如雪峰，与北国风光完美融合，给这座硬朗的工业城市带来风情万种的柔情～～</p><p class="rv-meta"><span>yolandazhao</span><span>2024-08-02</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/1998814/66/188179748.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">哈尔滨大剧院位于哈尔滨市松北区的文化中心岛内，这里边的大剧院采用了一型双曲面的设计，包括大剧院一共是1600座小剧场，400座哈尔滨市的很多文体活动都在这里举办，哈尔滨大剧院主要以演出，大型歌剧，舞剧等同时兼有音乐功能。这里是网红打卡地</p><p class="rv-meta"><span>没有故事的大爷</span><span>2025-07-12</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/1998814/66/216691049.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div><div class="src-block"><p class="src-head"><a class="src-name" href="https://touch.piao.qunar.com/touch/detail_3753428599.html" target="_blank" rel="noopener noreferrer">去哪儿</a><span>评分 4.4</span><span>9 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">哈尔滨大剧院建于2015年，位于哈尔滨市松北区的文化中心岛内，里面包括大小剧场，剧场内采用多岛式看台的流线造型，剧场外建筑采用了异型双曲面的外型设计，实现了内外整体风格的统一，成为哈尔滨的标志性建筑之一。</p><p class="rv-meta"><span>渭*布</span><span>2019-04-02</span><span>评分 </span><a class="evi-link" href="https://touch.piao.qunar.com/touch/detail_3753428599.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>哈尔滨本地宝</span><span>2026</span></p><p class="layer-sum">全年周二至周日 10:00–16:00 开放（15:30 停止售票），周一不开放</p><a class="evi-link" href="https://m.heb.bendibao.com/jingdian/haerbindajuyuan/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>哈尔滨大剧院官网</span><span>2026-12-18</span></p><p class="layer-sum">2026.12.01–12.31 参观（仅参观无演出）9.9 元</p><a class="evi-link" href="https://hrbtheatre.polyt.cn/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>岛上是风口，体感极低；室内前厅温暖。</p>
@@ -2130,7 +2145,7 @@
     <span class="visually-hidden">选中 果戈里大街·秋林商圈</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">历史街区/美食</span><span class="tag">人文历史</span><span class="tag">美食</span><span class="tag">免费</span><span class="tag">雪景</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">历史街区/美食</span><span class="tag">人文历史</span><span class="tag">美食</span><span class="tag">免费</span><span class="tag">雪景</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-hrb-gogol-street">果戈里大街·秋林商圈</h2>
     <p class="sum">南岗老城区的主街，俄式建筑与老字号云集，秋林公司、红肠与大列巴是标志。</p>
     <dl class="dims">
@@ -2143,9 +2158,9 @@
         <span class="dim-time">最佳 上午</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-hrb-gogol-street">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -2154,7 +2169,7 @@
   <div class="detail" id="detail-hrb-gogol-street" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>哈尔滨文旅</span><span>2026</span></p><p class="layer-sum">秋林公司开放时间 9:00–20:00；果戈里大街为线路节点</p><a class="evi-link" href="http://m.toutiao.com/group/7676043992630329907/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">免费、全天开放，南岗区一曼街与文昌街之间</p><a class="evi-link" href="https://you.ctrip.com/sight/harbin151/145532.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/145532.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.6</span><span>463 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">哈尔滨果戈里大街光从名字听，就知道这是条俄文名的大街。黑龙江省哈尔滨市南岗区的一条著名商街，至今已有百余年的历史，早在1901年，在南岗的中心位置，一条垂直于南岗“龙脊”的大街初具雏形。这里逐渐兴旺起来商号、药店、影院、银行、教堂甚至领事馆…</p><p class="rv-meta"><span>彪标</span><span>2026-02-04</span><span>评分 4</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/145532/11/635266157.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">果戈里大街2公里多长，下午来到的，人流量比起中央大街要少，可能这里不是步行街，没有那么多旅游团来吧，路口的秋林公司非常醒目，附近也有不少百货公司和食品公司。</p><p class="rv-meta"><span>hj****70</span><span>2026-01-10</span><span>评分 4</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/145532/11/244447323.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div><div class="src-block"><p class="src-head"><a class="src-name" href="https://touch.piao.qunar.com/touch/detail_473338128.html" target="_blank" rel="noopener noreferrer">去哪儿</a><span>评分 4.6</span><span>7 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">给3颗星吧！现在正坐在果戈里书店写这条点评. 这里离秋林公司很近，大约步行10分钟的样子！我是在买完红肠逛过来的，沿路走沿路看，马路两边都一如既往是各种异域风情的建筑物，每一栋房子都那么特别！看着他们不经意就会去了解他们的故事，他的年代..</p><p class="rv-meta"><span>m*y</span><span>2019-08-13</span><span>评分 </span><a class="evi-link" href="https://touch.piao.qunar.com/touch/detail_473338128.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>哈尔滨文旅</span><span>2026</span></p><p class="layer-sum">秋林公司开放时间 9:00–20:00；果戈里大街为线路节点</p><a class="evi-link" href="http://m.toutiao.com/group/7676043992630329907/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">免费、全天开放，南岗区一曼街与文昌街之间</p><a class="evi-link" href="https://you.ctrip.com/sight/harbin151/145532.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>步行街风口冷；雪后路面滑。</p>
@@ -2185,7 +2200,7 @@
     <span class="visually-hidden">选中 哈尔滨极地公园</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">主题场馆/亲子</span><span class="tag">亲子</span><span class="tag">室内</span><span class="tag">动物</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">主题场馆/亲子</span><span class="tag">亲子</span><span class="tag">室内</span><span class="tag">动物</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-hrb-polar-park">哈尔滨极地公园</h2>
     <p class="sum">极地主题场馆群，白鲸、企鹅与海底世界，冬季有“淘学企鹅”巡游。</p>
     <dl class="dims">
@@ -2198,9 +2213,9 @@
         <span class="dim-time">最佳 开馆 9:00 或 13:00 前</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-high">置信度 高</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-hrb-polar-park">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -2209,7 +2224,7 @@
   <div class="detail" id="detail-hrb-polar-park" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>哈尔滨极地公园官网</span><span>2026-12-18</span></p><p class="layer-sum">极地馆 198 元、优待 150 元；当日可多次入园</p><a class="evi-link" href="https://hrbpolarland.com/ticket.html?id=67466f5b10fc6916b15eafbe" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>去哪儿</span><span>2026-12-18</span></p><p class="layer-sum">主场馆 9:00–17:00；淘学企鹅冰雪巡游 13:30；地铁 2 号线太阳岛站 1 号口</p><a class="evi-link" href="https://touch.piao.qunar.com/touch/detail.htm?id=511596" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/106022509.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.9</span><span>5568 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">带孩子来哈尔滨极地馆游玩太合适啦！室内恒温凉爽舒适，夏天游玩格外惬意。各类极地动物种类齐全，小家伙看得目不暇接，沉浸式认识海洋与极地生物，寓教于乐特别有意义。白鲸表演温柔梦幻，美人鱼秀浪漫唯美，互动演出欢乐热闹，孩子看得特别开心。园区游玩路…</p><p class="rv-meta"><span>alanico</span><span>2026-07-20</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/106022509/66/756910974.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">哈尔滨暑期宝藏打卡地认准极地公园！购票升级90天畅玩季卡，随时都能再来，地铁2号线直达超便捷。四大王牌演出各有特色，白鲸秀浪漫、海豚秀炸裂，海狮脱口秀轻松解压，人鱼童话氛围感拉满。除热门小熊猫外，企鹅、北极狐颜值超高超好拍。免费开放的咩咩农…</p><p class="rv-meta"><span>Kiki和小满</span><span>2026-07-24</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/106022509/66/762494272.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div><div class="src-block"><p class="src-head"><a class="src-name" href="https://touch.piao.qunar.com/touch/detail_109632555.html" target="_blank" rel="noopener noreferrer">去哪儿</a><span>评分 4.9</span><span>36 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">首先表扬服务特别好，动物不太多，要是单纯追求动物种类的，可能会失望，但是表演多，肯定让你一天满满当当，快快乐乐的。 里面吃饭种类也多，而且不会特别贵，企鹅🐧餐厅可以一边看企鹅一边吃饭。 要特别说一点，鱼缸的玻璃都很干净，水也很清，让人很舒服…</p><p class="rv-meta"><span>x*9</span><span>2026-02-13</span><span>评分 </span><a class="evi-link" href="https://touch.piao.qunar.com/touch/detail_109632555.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>哈尔滨极地公园官网</span><span>2026-12-18</span></p><p class="layer-sum">极地馆 198 元、优待 150 元；当日可多次入园</p><a class="evi-link" href="https://hrbpolarland.com/ticket.html?id=67466f5b10fc6916b15eafbe" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>去哪儿</span><span>2026-12-18</span></p><p class="layer-sum">主场馆 9:00–17:00；淘学企鹅冰雪巡游 13:30；地铁 2 号线太阳岛站 1 号口</p><a class="evi-link" href="https://touch.piao.qunar.com/touch/detail.htm?id=511596" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>室内为主，进出注意温差；室外排队段冷。</p>
@@ -2240,7 +2255,7 @@
     <span class="visually-hidden">选中 横道河子俄罗斯风情小镇</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">历史小镇</span><span class="tag">人文历史</span><span class="tag">雪景</span><span class="tag">小众</span><span class="tag">免费</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">历史小镇</span><span class="tag">人文历史</span><span class="tag">雪景</span><span class="tag">小众</span><span class="tag">免费</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-hrb-hengdaohezi">横道河子俄罗斯风情小镇</h2>
     <p class="sum">中东铁路沿线的百年俄式小镇，留存 256 栋俄式建筑与全国仅存的木结构东正教堂，雪后极出片。</p>
     <dl class="dims">
@@ -2253,9 +2268,9 @@
         <span class="dim-time">最佳 上午光线</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-hrb-hengdaohezi">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -2264,7 +2279,7 @@
   <div class="detail" id="detail-hrb-hengdaohezi" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>牡丹江市人民政府</span><span>2025-12</span></p><p class="layer-sum">2025-12：哈尔滨出发至横道河子东站仅需 1 个多小时，原生态雪景出片</p><a class="evi-link" href="https://111.40.72.191/mdjsrmzf/c100014/202512/c03_1028147.shtml" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">全年全天开放、无门票；中东铁路博物馆 9:00–17:00（周一闭馆）20 元</p><a class="evi-link" href="https://you.ctrip.com/sight/hailin2240/5073023.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/5073023.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.7</span><span>20 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">总体来说还是很推荐的，真的非常非常适合拍照，各种各样的风格都能拍，而且雪地可以给面部打光，氛围感很强，那边的空气也比较通透，如果有阳光的话，拍出来的照片非常的好看。 时间的话我觉得玩一天足够了。主要还是集中在早上看景色比较好。</p><p class="rv-meta"><span>在路上的蜗牛🐌</span><span>2025-01-02</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/5073023/11/200860346.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">从哈尔滨坐动车到横道河子东站，下来有当地小车，3元一人可以拉到镇中心。小镇很安静，还没有被过度开发，可以避开大部分游客，是个适合慢慢逛的地方</p><p class="rv-meta"><span>chel****rry</span><span>2020-12-11</span><span>评分 4</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/5073023/11/165279323.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>牡丹江市人民政府</span><span>2025-12</span></p><p class="layer-sum">2025-12：哈尔滨出发至横道河子东站仅需 1 个多小时，原生态雪景出片</p><a class="evi-link" href="https://111.40.72.191/mdjsrmzf/c100014/202512/c03_1028147.shtml" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">全年全天开放、无门票；中东铁路博物馆 9:00–17:00（周一闭馆）20 元</p><a class="evi-link" href="https://you.ctrip.com/sight/hailin2240/5073023.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>镇内步行、积雪深；−25℃ 常见，需雪地靴。</p>
@@ -2295,7 +2310,7 @@
     <span class="visually-hidden">选中 二龙山旅游风景区</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">山水景区/近郊</span><span class="tag">自然</span><span class="tag">近郊</span><span class="tag">亲子</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">山水景区/近郊</span><span class="tag">自然</span><span class="tag">近郊</span><span class="tag">亲子</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-hrb-erlongshan">二龙山旅游风景区</h2>
     <p class="sum">“哈尔滨东花园”，一湖三山，冬季湖面封冻、山林雪景，园内有龙珠滑雪场（不计入本方案）。</p>
     <dl class="dims">
@@ -2308,9 +2323,9 @@
         <span class="dim-time">最佳 上午</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-hrb-erlongshan">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -2319,7 +2334,7 @@
   <div class="detail" id="detail-hrb-erlongshan" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>哈尔滨本地宝</span><span>2026</span></p><p class="layer-sum">4A 级，门票 30 元，全年 07:00–22:00（部分口径 8:30–16:00）</p><a class="evi-link" href="https://m.heb.bendibao.com/jingdian/erlongshan/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">景区门票 30 元，儿童/老人等免票政策见页面</p><a class="evi-link" href="https://you.ctrip.com/sight/bincounty2223/7876.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/7876.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.4</span><span>166 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">二龙山风景区性价比是最高的，因为它是免费的景区到现在为止一直都不收费。这个景区开车可以开到距离山顶200米的位置。从山顶停车场到山的最顶端，大约爬行10分钟，根据个人体力不同。在山顶远眺，远处的湖色还是很美丽的。</p><p class="rv-meta"><span>麻辣火锅教大长老</span><span>2025-11-18</span><span>评分 4</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/7876/11/233522780.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">免费游览的景点，如果登岛的话要买船票。湖光山色还不行，离哈尔滨城区驾车一个多小时，景点停车免费，车位很多，还挺方便。</p><p class="rv-meta"><span>虎公公</span><span>2025-07-23</span><span>评分 4</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/7876/11/217698020.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>哈尔滨本地宝</span><span>2026</span></p><p class="layer-sum">4A 级，门票 30 元，全年 07:00–22:00（部分口径 8:30–16:00）</p><a class="evi-link" href="https://m.heb.bendibao.com/jingdian/erlongshan/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>携程景点页</span><span>2026-12-18</span></p><p class="layer-sum">景区门票 30 元，儿童/老人等免票政策见页面</p><a class="evi-link" href="https://you.ctrip.com/sight/bincounty2223/7876.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>湖边风大；山路结冰。</p>
@@ -2350,7 +2365,7 @@
     <span class="visually-hidden">选中 松峰山景区</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">山岳/道教文化</span><span class="tag">自然</span><span class="tag">人文</span><span class="tag">近郊</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">山岳/道教文化</span><span class="tag">自然</span><span class="tag">人文</span><span class="tag">近郊</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-hrb-songfengshan">松峰山景区</h2>
     <p class="sum">张广才岭余脉的道教名山，金代道教遗址与山林雪景，冬季照常开放（8:00–16:30）。</p>
     <dl class="dims">
@@ -2363,9 +2378,9 @@
         <span class="dim-time">最佳 上午</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-hrb-songfengshan">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -2374,7 +2389,7 @@
   <div class="detail" id="detail-hrb-songfengshan" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>哈尔滨本地宝</span><span>2026</span></p><p class="layer-sum">11/01–03/31 08:00–16:30 开放；门票 45 元</p><a class="evi-link" href="https://m.heb.bendibao.com/jingdian/songfengshanziranbaohuqu/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>去哪儿</span><span>2026-12-18</span></p><p class="layer-sum">10/30–03/31 08:00–16:30（15:00 停止入园），门市 45 元</p><a class="evi-link" href="https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=10478" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/7881.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.8</span><span>273 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">今天去阿城区的松峰山景区玩，天气特别好，登高望远、风景也不错，比较洗眼睛，整个人心情都放松了。这里是东北最早的道教圣地，很久以前就有高人在这里修行，山上还有棵五百多年的柞树王，又名祈福树。整个过程基本没什么需要另外收费的项目，前山、后山一圈…</p><p class="rv-meta"><span>匿名用户</span><span>2026-06-07</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/7881/11/719453225.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">松峰山，位于黑龙江省哈尔滨市阿城区松峰山的风景区，面积为15.8平方千米，海拔是627米。是哈尔滨周边最美的山 松峰山，集山险石奇、洞幽水妙于一体，被誉为“天降仙境”，拥有丰富的自然景观、道教文化遗迹及淳朴乡村风情，是周末自驾游的绝佳选择。</p><p class="rv-meta"><span>没有故事的大爷</span><span>2025-07-05</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/7881/11/216074923.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>哈尔滨本地宝</span><span>2026</span></p><p class="layer-sum">11/01–03/31 08:00–16:30 开放；门票 45 元</p><a class="evi-link" href="https://m.heb.bendibao.com/jingdian/songfengshanziranbaohuqu/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>去哪儿</span><span>2026-12-18</span></p><p class="layer-sum">10/30–03/31 08:00–16:30（15:00 停止入园），门市 45 元</p><a class="evi-link" href="https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=10478" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>山路结冰、气温低于市区 3–5℃；15:00 停止入园。</p>
@@ -2405,7 +2420,7 @@
     <span class="visually-hidden">选中 中国雪乡（双峰林场）</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">雪村/冬季限定</span><span class="tag">冰雪</span><span class="tag">夜景</span><span class="tag">冬季限定</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">雪村/冬季限定</span><span class="tag">冰雪</span><span class="tag">夜景</span><span class="tag">冬季限定</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-hrb-xuexiang">中国雪乡（双峰林场）</h2>
     <p class="sum">雪期长、雪质黏的雪村，雪蘑菇与红灯夜景是标志画面，2026-11-19 已开园并实行预约限流。</p>
     <dl class="dims">
@@ -2418,9 +2433,9 @@
         <span class="dim-time">最佳 非节假日清晨</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-high">置信度 高</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-hrb-xuexiang">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -2429,7 +2444,7 @@
   <div class="detail" id="detail-hrb-xuexiang" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>黑龙江省文化和旅游厅</span><span>2026-11-18</span></p><p class="layer-sum">2026-11-19 0 时正式开园，2026—2027 冰雪旅游季启幕</p><a class="evi-link" href="https://wlt.hlj.gov.cn/wlt/c114254/202611/c00_31996413.shtml" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>Trip.com 指南</span><span>2026-12-18</span></p><p class="layer-sum">哈尔滨直达大巴 5–6 小时约 120 元；高铁+换乘 3.5–4 小时</p><a class="evi-link" href="https://www.trip.com/guide/activity/china-snow-town.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/25264.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.6</span><span>2000 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">雪景绝美 雪乡的雪质粘稠，积雪随物赋形，能形成千姿百态的雪蘑菇，屋顶、树桩、篱笆上都覆盖着厚厚的积雪，宛如童话世界。亚雪公路沿途的冰雪画廊、大秃顶子山等地，还可欣赏到雾凇、雪挂等自然奇观</p><p class="rv-meta"><span>爱旅游的莹涵</span><span>2025-11-09</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/25264/11/232246008.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">中国雪乡是冬季旅游热门目的地，有独特的雪景。其雪期长，从每年10月至次年4月，积雪不化，“雪蘑菇”等景观宛如童话世界，夜晚灯光映照下更是梦幻。但雪乡也存在一些问题，如物价比较高，主要原因是雪天路滑运送物资比较困难，可以理解。整体而言，雪乡适…</p><p class="rv-meta"><span>YoYo_6D6Q6V2U</span><span>2025-12-12</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/25264/11/238045214.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">本人感觉雪乡太过商业化，他们每日15:30及19:30 均会又表演，游客甚多都会相当热闹挤拥，而且进入园内，不管是否已预订了园内住宿，均需要先付入园费连交通费共$155，未曾去过的又想感受吓气氛可以不妨到访。但提醒由于本人是12月中前往，是…</p><p class="rv-meta"><span>mkalui</span><span>2025-12-25</span><span>评分 4</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/25264/74/241090186.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>黑龙江省文化和旅游厅</span><span>2026-11-18</span></p><p class="layer-sum">2026-11-19 0 时正式开园，2026—2027 冰雪旅游季启幕</p><a class="evi-link" href="https://wlt.hlj.gov.cn/wlt/c114254/202611/c00_31996413.shtml" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>Trip.com 指南</span><span>2026-12-18</span></p><p class="layer-sum">哈尔滨直达大巴 5–6 小时约 120 元；高铁+换乘 3.5–4 小时</p><a class="evi-link" href="https://www.trip.com/guide/activity/china-snow-town.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>−25~−30℃，雪深及膝；必须专业防寒。</p>
@@ -2460,7 +2475,7 @@
     <span class="visually-hidden">选中 镜泊湖（吊水楼冰瀑）</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">湖泊/冰瀑</span><span class="tag">冰雪</span><span class="tag">自然</span><span class="tag">冬季限定</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">湖泊/冰瀑</span><span class="tag">冰雪</span><span class="tag">自然</span><span class="tag">冬季限定</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-hrb-jingpohu">镜泊湖（吊水楼冰瀑）</h2>
     <p class="sum">中国最大高山堰塞湖，冬季吊水楼瀑布凝成冰瀑，配冰雪季演艺与冰嬉，是黑龙江冬季招牌。</p>
     <dl class="dims">
@@ -2473,9 +2488,9 @@
         <span class="dim-time">最佳 上午 11:00 跳水前</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-high">置信度 高</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-hrb-jingpohu">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -2484,7 +2499,7 @@
   <div class="detail" id="detail-hrb-jingpohu" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>镜泊湖官网</span><span>2026-12-18</span></p><p class="layer-sum">线下门票 100 元/人·次，观光车 30 元；跳水 11:00/15:00</p><a class="evi-link" href="https://jphgeopark.cn/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>镜泊湖官网</span><span>2026-12-02</span></p><p class="layer-sum">吊水楼瀑布凝成冰帘、冰嬉与 NPC 演艺；门票 100 元含跳水与演艺</p><a class="evi-link" href="https://jphgeopark.cn/article/333" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/17415.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.4</span><span>5836 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">镜泊湖景区风光秀丽，火山地貌与瀑布景观独特。游览体验良好，栈道维护到位，沿途指示清晰。但旺季游客较多，略显拥挤。总体评价优秀，自然景观值得一看，建议错峰出行以获得更佳体验。</p><p class="rv-meta"><span>吴楠....</span><span>2026-11-29</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/17415/11/885886765.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/9243.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.6</span><span>219 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">吊水楼瀑布是镜泊湖独特的景致，冬季的时候变成了冰瀑，特别的美，也很壮观！这里的空气非常清新，漫步在景区内感觉心旷神怡！有幸欣赏到了冬季跳水，敬佩跳水者的勇气！</p><p class="rv-meta"><span>蓝凌兰</span><span>2020-01-21</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/9243/11/162703322.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div><div class="src-block"><p class="src-head"><a class="src-name" href="https://touch.piao.qunar.com/touch/detail_4276723474.html" target="_blank" rel="noopener noreferrer">去哪儿</a><span>评分 4.4</span><span>897 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">门票100，半价50，观光车30，如果不坐船也不打算去湖边，可以不用买观光车票，步行很近就可以到达宁古塔和吊脚楼瀑布，要提前看好表演时间，能够观看各种表演，宁古塔员工很卖力，体验感很好，湖感觉一般，可以去湖边散散步，也不错</p><p class="rv-meta"><span>橙*诺</span><span>2026-06-15</span><span>评分 </span><a class="evi-link" href="https://touch.piao.qunar.com/touch/detail_4276723474.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>镜泊湖官网</span><span>2026-12-18</span></p><p class="layer-sum">线下门票 100 元/人·次，观光车 30 元；跳水 11:00/15:00</p><a class="evi-link" href="https://jphgeopark.cn/" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>镜泊湖官网</span><span>2026-12-02</span></p><p class="layer-sum">吊水楼瀑布凝成冰帘、冰嬉与 NPC 演艺；门票 100 元含跳水与演艺</p><a class="evi-link" href="https://jphgeopark.cn/article/333" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>湖区风大、−20℃ 以下；冰面项目需听从景区引导。</p>
@@ -2515,7 +2530,7 @@
     <span class="visually-hidden">选中 凤凰山国家森林公园</span>
   </label>
   <div class="body">
-    <div class="tags"><span class="tag tag-cat">森林公园/雪谷</span><span class="tag">自然</span><span class="tag">冰雪</span><span class="tag">冬季限定</span><span class="tag tag-pending">口碑待补</span></div>
+    <div class="tags"><span class="tag tag-cat">森林公园/雪谷</span><span class="tag">自然</span><span class="tag">冰雪</span><span class="tag">冬季限定</span><span class="tag tag-platform">平台口碑</span></div>
     <h2 class="name" id="name-hrb-fenghuangshan">凤凰山国家森林公园</h2>
     <p class="sum">“龙江第一峰”，冬季与雪谷联动开园，主打高山雪原、林海与雪地项目。</p>
     <dl class="dims">
@@ -2528,9 +2543,9 @@
         <span class="dim-time">最佳 上午入园（15:30 停止入园）</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-mid">置信度 中</span><span class="badge-pending">口碑待补</span></p>
-      <p class="conclusion">小红书口碑待补，当前依据官方 / 平台信息</p>
-      <ul class="evi"><li class="evi-empty">官方/平台口径已核验，小红书证据待补</li></ul>
+      <p class="verdict-head">平台口碑</p>
+      <p class="conclusion">平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
+      <ul class="evi"><li class="evi-empty">评论原文见下方展开区</li></ul>
     </div>
     <button class="more" type="button" aria-expanded="false" aria-controls="detail-hrb-fenghuangshan">
       <span>完整证据与冬季提示</span><span class="more-arrow" aria-hidden="true">▾</span>
@@ -2539,7 +2554,7 @@
   <div class="detail" id="detail-hrb-fenghuangshan" hidden>
     <div class="detail-cols">
       <section class="block">
-        <p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>黑龙江省人民政府</span><span>2026-11</span></p><p class="layer-sum">2026-11-21 正式开启冬季运营</p><a class="evi-link" href="https://www.hlj.gov.cn/hlj/c111007sbq/202611/c00_31996861.shtml" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>新华网黑龙江</span><span>2026-08-11</span></p><p class="layer-sum">2026 年冬季冰雪运营持续至 3 月 1 日，当日起阶段性闭园</p><a class="evi-link" href="http://hlj.xinhuanet.com/20260811/9633afe042894744935e3ad385a32949/c.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>小红书口碑待补，当前依据官方 / 平台信息</p>
+        <p class="pending-note">小红书证据待补，以下为平台公开口碑（携程/去哪儿）</p><div class="platform-block"><h3>平台口碑<span class="h3-sub">携程/去哪儿</span></h3><p class="platform-note">公开页面抓取，未登录；评论为原文摘录</p><p class="platform-meta">携程/去哪儿口碑 · 核验 2026-12-19</p><div class="src-block"><p class="src-head"><a class="src-name" href="https://m.ctrip.com/webapp/you/sight/2/1675916.html" target="_blank" rel="noopener noreferrer">携程</a><span>评分 4.8</span><span>381 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">凤凰山不止去了一次，粗犷弘毅的山峦在龙江绝对值得一游，特别是凤凰山路上的河水在林间川流不息，小镇上的吃的健康美味，每次从哈市都是预留两天时间，遗憾是一直没看见高山的杜鹃</p><p class="rv-meta"><span>老王托洛夫斯基</span><span>2026-01-17</span><span>评分 5</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/1675916/11/430020830.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li><li class="rv-item"><p class="rv-text">五常凤凰山国家森林公园，是黑龙江省内景观特质极具稀缺性的4A级森林公园，总面积广袤，景观类型丰富立体。核心片区空中花园兼具流云、高山花海、原始林海、冰川石海多重地貌，悬空观景台视野绝佳，风光雄浑秀美。大峡谷全域溪流密布，生态空气质量优异，避…</p><p class="rv-meta"><span>密码2013</span><span>2026-07-24</span><span>评分 4</span><a class="evi-link" href="https://m.ctrip.com/webapp/you/comment/detail/1675916/11/762486957.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div><div class="src-block"><p class="src-head"><a class="src-name" href="https://touch.piao.qunar.com/touch/detail_1230163133.html" target="_blank" rel="noopener noreferrer">去哪儿</a><span>评分 4.8</span><span>111 条点评</span></p><ul class="rv-list"><li class="rv-item"><p class="rv-text">景色没的说，大山的雄壮在这里绝对提现的淋漓尽致，我主要想说几点景色外的东西。 1，去景区之前我查了一下，东西南北就一条路，从山河屯到景区脚下的小镇子，这个路简直破到令人发指，唯一一段路况还行的25公里还限速60，其他路请开启你一车人的振动模…</p><p class="rv-meta"><span>V*r</span><span>2026-05-07</span><span>评分 </span><a class="evi-link" href="https://touch.piao.qunar.com/touch/detail_1230163133.html" target="_blank" rel="noopener noreferrer">原文 ↗</a></p></li></ul></div></div><ul class="layer-list"><li class="layer-item"><p class="layer-head"><span>黑龙江省人民政府</span><span>2026-11</span></p><p class="layer-sum">2026-11-21 正式开启冬季运营</p><a class="evi-link" href="https://www.hlj.gov.cn/hlj/c111007sbq/202611/c00_31996861.shtml" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li><li class="layer-item"><p class="layer-head"><span>新华网黑龙江</span><span>2026-08-11</span></p><p class="layer-sum">2026 年冬季冰雪运营持续至 3 月 1 日，当日起阶段性闭园</p><a class="evi-link" href="http://hlj.xinhuanet.com/20260811/9633afe042894744935e3ad385a32949/c.html" target="_blank" rel="noopener noreferrer">查看来源 ↗</a></li></ul><p class="detail-concl"><b>结论</b>平台口碑已收录（携程/去哪儿），评论为原文摘录</p>
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>山区 −25℃ 以下，雪深；山路需车辆防滑。</p>
