@@ -4,33 +4,41 @@
 
 用法：
     python3 tools/build_spots.py
-        读 travel-plan/data/spots.json（不存在则回退 spots.sample.json），
-        图片按 spot.image.file 相对 JSON 所在目录解析，输出 travel-plan/spots-v1.html。
+        读 travel-plan/data/spots.json，图片按 spot.image.file 相对 JSON 所在目录解析，
+        转 WebP（质量 80、最大宽 1100px）后内嵌，输出 travel-plan/spots-v1.html。
 
-    python3 tools/build_spots.py --data travel-plan/data/spots.sample.json
     python3 tools/build_spots.py --data /path/spots.json --images /path/images --out /tmp/x.html
     python3 tools/build_spots.py --check        # 只校验数据，不写文件
 
-图片在构建时转成 base64 内嵌，产物不依赖 CDN、字体或任何外部请求。
+页面超过 6 MB 时会自动逐级降低 WebP 质量重压，不减少卡片；未安装 Pillow 时退回原图内嵌并告警。
+产物不依赖 CDN、字体或任何外部请求。
 """
 
 import argparse
 import base64
+import io
 import json
 import sys
 from datetime import date
 from html import escape
 from pathlib import Path
-from urllib.parse import quote
+
+try:
+    from PIL import Image
+except ImportError:  # 允许无 Pillow 环境兜底
+    Image = None
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA = ROOT / "travel-plan" / "data" / "spots.json"
-SAMPLE_DATA = ROOT / "travel-plan" / "data" / "spots.sample.json"
 DEFAULT_OUT = ROOT / "travel-plan" / "spots-v1.html"
+MAX_PAGE_BYTES = 6 * 1024 * 1024
+MAX_IMAGE_WIDTH = 1100
+QUALITY_STEPS = (80, 74, 68, 60)
 
 THEMES = ("冰雪", "人文", "夜景", "美食", "自然")
 CROWD_RANK = {"低": 1, "中": 2, "高": 3}
 CROWD_CLASS = {"低": "low", "中": "mid", "高": "high"}
+CONF_CLASS = {"高": "high", "中": "mid", "低": "low"}
 MIME = {
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
@@ -64,6 +72,14 @@ def int_text(value):
 def money(value):
     n = int(round(num(value, 0)))
     return "免费" if n == 0 else "¥" + "{:,}".format(n)
+
+
+def ticket_known(value):
+    return value is not None and str(value).strip() != ""
+
+
+def ticket_text(value):
+    return money(value) if ticket_known(value) else "票价待核实"
 
 
 def hours_text(value):
@@ -101,34 +117,35 @@ def resolve_image(base, rel):
     return p if p.is_absolute() else Path(base) / p
 
 
-def fallback_image(name):
-    svg = (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">'
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0" stop-color="#0b2136"/><stop offset="1" stop-color="#1b4f6b"/>'
-        "</linearGradient></defs>"
-        '<rect width="1600" height="1000" fill="url(#g)"/>'
-        '<text x="80" y="500" fill="#bfe0f5" font-size="64" font-family="sans-serif">'
-        + escape(name, quote=False)
-        + "</text>"
-        '<text x="80" y="580" fill="#7fa8c4" font-size="30" font-family="sans-serif">IMAGE MISSING</text>'
-        "</svg>"
-    )
-    return "data:image/svg+xml;charset=utf-8," + quote(svg)
+_IMAGE_CACHE = {}
 
 
-def image_uri(base, rel, name):
+def image_uri(base, rel, quality):
+    """按质量转 WebP 并内嵌；缺图直接中止，避免任何占位图混进正式页。"""
     path = resolve_image(base, rel)
     if not path.is_file():
-        print("  ! 图片缺失，已用占位图：" + str(path), file=sys.stderr)
-        return fallback_image(name)
-    mime = MIME.get(path.suffix.lower())
-    if mime is None:
-        print("  ! 未知图片格式（按 image/jpeg 处理）：" + path.name, file=sys.stderr)
-        mime = "image/jpeg"
-    return "data:{};base64,{}".format(
-        mime, base64.b64encode(path.read_bytes()).decode("ascii")
-    )
+        raise SystemExit("图片缺失，构建中止：" + str(path))
+    key = (str(path), quality)
+    if key in _IMAGE_CACHE:
+        return _IMAGE_CACHE[key]
+    if Image is None:
+        print("  ! 未安装 Pillow，图片未转 WebP：" + path.name, file=sys.stderr)
+        mime = MIME.get(path.suffix.lower(), "image/jpeg")
+        uri = "data:{};base64,{}".format(
+            mime, base64.b64encode(path.read_bytes()).decode("ascii")
+        )
+    else:
+        with Image.open(path) as im:
+            im = im.convert("RGB")
+            if im.width > MAX_IMAGE_WIDTH:
+                height = round(im.height * MAX_IMAGE_WIDTH / im.width)
+                resample = getattr(Image, "Resampling", Image).LANCZOS
+                im = im.resize((MAX_IMAGE_WIDTH, height), resample)
+            buffer = io.BytesIO()
+            im.save(buffer, "WEBP", quality=quality, method=6)
+        uri = "data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
+    _IMAGE_CACHE[key] = uri
+    return uri
 
 
 def validate(data, image_base):
@@ -170,24 +187,34 @@ def validate(data, image_base):
         for key in DIMS:
             if key not in dims:
                 errors.append("{} 的 dimensions 缺少 {}".format(label, key))
+        ticket = (dims.get("cost") or {}).get("ticket")
+        if ticket is not None and not isinstance(ticket, (int, float)):
+            errors.append("{} 的 ticket 必须是数字或 null".format(label))
+        if ticket is not None and num(ticket, -1) < 0:
+            errors.append("{} 的 ticket 不能为负数".format(label))
         posts = (spot.get("xiaohongshu") or {}).get("posts") or []
         if not posts:
             warnings.append("{} 没有任何小红书证据，口碑区会留空".format(label))
         elif len(posts) < 2:
             warnings.append("{} 证据少于 2 条，卡片只显示 1 条".format(label))
         image_file = (spot.get("image") or {}).get("file")
-        if image_file and not resolve_image(image_base, image_file).is_file():
-            warnings.append("{} 的图片不存在：{}".format(label, image_file))
+        if not image_file:
+            errors.append("{} 缺少 image.file".format(label))
+        elif not resolve_image(image_base, image_file).is_file():
+            errors.append("{} 的图片不存在：{}".format(label, image_file))
     return errors, warnings
 
 
-def render_card(spot, image_base):
+def render_card(spot, image_base, quality):
     sid = esc(spot["id"])
     dims = spot["dimensions"]
     fame = int(round(num((dims.get("fame") or {}).get("score"), 0)))
     fun = int(round(num((dims.get("fun") or {}).get("score"), 0)))
     hours = num((dims.get("duration") or {}).get("hours"), 0)
-    ticket = num((dims.get("cost") or {}).get("ticket"), 0)
+    raw_ticket = (dims.get("cost") or {}).get("ticket")
+    ticket_known_flag = ticket_known(raw_ticket)
+    ticket = num(raw_ticket, 0) if ticket_known_flag else 0
+    cost_attr = ' data-cost="{}"'.format(int(round(ticket))) if ticket_known_flag else ""
     crowd = dims.get("crowd") or {}
     level = str(crowd.get("level") or "中")
     crowd_rank = CROWD_RANK.get(level, 2)
@@ -195,6 +222,13 @@ def render_card(spot, image_base):
     xhs = spot.get("xiaohongshu") or {}
     posts = xhs.get("posts") or []
     image = spot.get("image") or {}
+    img_credit = "图片：" + esc(image.get("source") or "—")
+    if image.get("credit"):
+        img_credit += " · " + esc(image.get("credit"))
+    if image.get("source_url"):
+        img_credit += (
+            ' · <a class="evi-link" href="{}" target="_blank" rel="noopener noreferrer">图源 ↗</a>'
+        ).format(esc(image.get("source_url")))
 
     tags = ['<span class="tag tag-cat">{}</span>'.format(esc(spot.get("category")))]
     tags += ['<span class="tag">{}</span>'.format(esc(t)) for t in spot.get("tags") or []]
@@ -249,7 +283,7 @@ def render_card(spot, image_base):
         ("建议时长", hours_text(hours), (dims.get("duration") or {}).get("note")),
         (
             "门票",
-            money(ticket),
+            ticket_text(raw_ticket),
             (dims.get("cost") or {}).get("note"),
         ),
         ("人流", level, (crowd.get("note") or "")),
@@ -267,16 +301,16 @@ def render_card(spot, image_base):
 
     return """
 <article class="spot" data-id="{sid}" data-city="{city}" data-themes="{themes}"
-  data-fame="{fame}" data-fun="{fun}" data-crowd="{crowd_rank}" data-cost="{cost}"
+  data-fame="{fame}" data-fun="{fun}" data-crowd="{crowd_rank}"{cost_attr}
   data-hours="{hours}" aria-labelledby="name-{sid}">
   <div class="media">
-    <img src="{img}" alt="{name}" width="1600" height="1000" loading="lazy" decoding="async">
+    <img src="{img}" alt="{name}" loading="lazy" decoding="async">
     <span class="media-shade" aria-hidden="true"></span>
     <span class="media-place">{city}{district}</span>
     <span class="picked-badge" aria-hidden="true">已选</span>
   </div>
   <label class="pick">
-    <input class="pick-input" type="checkbox" value="{sid}" data-cost="{cost}">
+    <input class="pick-input" type="checkbox" value="{sid}"{cost_attr}>
     <span class="pick-box" aria-hidden="true"></span>
     <span class="visually-hidden">选中 {name}</span>
   </label>
@@ -288,13 +322,13 @@ def render_card(spot, image_base):
       <div class="dim"><dt>知名度</dt><dd>{fame_stars}</dd></div>
       <div class="dim"><dt>可玩性</dt><dd>{fun_stars}</dd></div>
       <div class="dim"><dt>建议时长</dt><dd>{hours_label}</dd></div>
-      <div class="dim"><dt>门票</dt><dd>{ticket_label}</dd></div>
+      <div class="dim"><dt>门票</dt><dd class="{ticket_class}">{ticket_label}</dd></div>
       <div class="dim dim-wide"><dt>人流</dt>
         <dd><span class="lv lv-{crowd_cls}">{level}</span>
         <span class="dim-time">最佳 {best_time}</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf">置信度 {conf}</span></p>
+      <p class="verdict-head">小红书口碑<span class="conf conf-{conf_cls}">置信度 {conf}</span></p>
       <p class="conclusion">{conclusion}</p>
       <ul class="evi">{short_evi}</ul>
     </div>
@@ -317,7 +351,7 @@ def render_card(spot, image_base):
         <p class="fit"><span>适合</span>{good_for}</p>
         <p class="fit"><span>不适合</span>{bad_for}</p>
         <h3>位置</h3><p>{district} · {address}</p>
-        <p class="credit">图片：{img_source}{img_captured}</p>
+        <p class="credit">{img_credit}{img_captured}</p>
       </section>
     </div>
   </div>
@@ -329,20 +363,22 @@ def render_card(spot, image_base):
         fame=fame,
         fun=fun,
         crowd_rank=crowd_rank,
-        cost=int(round(ticket)),
+        cost_attr=cost_attr,
         hours=hours,
         name=esc(spot.get("name")),
-        img=image_uri(image_base, image.get("file") or "", spot.get("name") or sid),
+        img=image_uri(image_base, image.get("file") or "", quality),
         tags="".join(tags),
         summary=esc(spot.get("summary")),
         fame_stars=stars(fame),
         fun_stars=stars(fun),
         hours_label=esc(hours_text(hours)),
-        ticket_label=money(ticket),
+        ticket_label=esc(ticket_text(raw_ticket)),
+        ticket_class="" if ticket_known_flag else "dim-pending",
         crowd_cls=crowd_cls,
         level=esc(level),
         best_time=esc(crowd.get("best_time") or "—"),
         conf=esc(xhs.get("confidence") or "—"),
+        conf_cls=CONF_CLASS.get(str(xhs.get("confidence")), "mid"),
         conclusion=esc(xhs.get("conclusion")),
         short_evi="".join(short_evi) or '<li class="evi-empty">暂无口碑证据</li>',
         post_count=len(posts),
@@ -354,7 +390,7 @@ def render_card(spot, image_base):
         good_for=esc(spot.get("good_for")),
         bad_for=esc(spot.get("bad_for")),
         address=esc(spot.get("address")),
-        img_source=esc(image.get("source") or "—"),
+        img_credit=img_credit,
         img_captured=" · " + esc(image.get("captured")) if image.get("captured") else "",
     )
 
@@ -383,54 +419,43 @@ def render_filters(cities, count):
         '<option value="crowd">人流从低到高</option>'
         '<option value="cost">费用从低到高</option>'
         "</select>"
+        '<div class="bulk"><button type="button" class="linkbtn" id="selectAll">全选</button>'
+        '<button type="button" class="linkbtn" id="clearAll">清空</button></div>'
         '<span class="count" id="resultCount" aria-live="polite">显示 {} / {} 个</span></div>'.format(
             count, count
         )
     )
 
 
-def build_page(data, image_base):
+def build_page(data, image_base, quality):
     meta = data.get("meta") or {}
     spots = data.get("spots") or []
-    sample = bool(meta.get("sample"))
     start, end = meta.get("startdate"), meta.get("backdate")
     span = day_span(start, end)
     people = int(num(meta.get("people"), 1)) or 1
     area = str(meta.get("area") or "东北")
+    route = str(meta.get("route") or "长春进哈尔滨出")
+    ski_text = "滑雪" if meta.get("ski") else "不滑雪"
 
-    meta_line = " · ".join(
-        part
-        for part in (
-            area,
-            span,
-            "{} 人".format(people),
-            "{}{}".format(
-                fmt_dot(start),
-                "–" + fmt_dot(end)[5:]
-                if fmt_dot(start)[:4] == fmt_dot(end)[:4] and len(fmt_dot(end)) == 10
-                else ("–" + fmt_dot(end) if end else ""),
-            ),
-        )
-        if part
+    date_range = "{}{}".format(
+        fmt_dot(start),
+        "–" + fmt_dot(end)[5:]
+        if fmt_dot(start)[:4] == fmt_dot(end)[:4] and len(fmt_dot(end)) == 10
+        else ("–" + fmt_dot(end) if end else ""),
+    )
+    heading = " · ".join(part for part in (area, span) if part)
+    constraint_parts = [span, "{} 人".format(people), date_range, route, ski_text]
+    constraints_html = " · ".join(
+        '<span class="dc">{}</span>'.format(esc(part)) for part in constraint_parts if part
     )
 
-    banner = ""
-    if sample:
-        banner = (
-            '<div class="sample-flag" role="note"><b>SAMPLE</b>'
-            " 样例数据 · 景点信息与小红书证据均为占位示例，仅用于验证页面流程，请勿对外发布</div>"
-        )
-
-    cards = "\n".join(render_card(spot, image_base) for spot in spots)
+    cards = "\n".join(render_card(spot, image_base, quality) for spot in spots)
     built = date.today().isoformat()
-    title = "东北景点勾选 · 2027 春节"
-    if sample:
-        title = "SAMPLE · " + title
+    priced = sum(1 for spot in spots if ticket_known((spot["dimensions"].get("cost") or {}).get("ticket")))
+    pending = len(spots) - priced
 
-    footer_extra = " · 样例" if sample else ""
     app = {
         "people": people,
-        "sample": sample,
         "area": area,
         "built": built,
     }
@@ -438,17 +463,15 @@ def build_page(data, image_base):
 
     page = PAGE_TOP + CSS + PAGE_HTML + PAGE_JS
     replacements = {
-        "@@TITLE@@": esc(title),
-        "@@ROBOTS@@": '<meta name="robots" content="noindex,nofollow">' if sample else "",
-        "@@BANNER@@": banner,
-        "@@META_LINE@@": esc(meta_line),
+        "@@TITLE@@": esc(heading + "｜景点勾选"),
+        "@@HEADING@@": esc(heading),
+        "@@CONSTRAINTS@@": constraints_html,
         "@@AREA@@": esc(area),
         "@@FILTERS@@": render_filters(data.get("cities") or [], len(spots)),
         "@@CARDS@@": cards,
         "@@COUNT@@": str(len(spots)),
         "@@APP_JSON@@": app_json,
         "@@BUILT@@": built,
-        "@@FOOTER_EXTRA@@": footer_extra,
     }
     for token, value in replacements.items():
         page = page.replace(token, value)
@@ -468,12 +491,8 @@ def main(argv=None):
 
     data_path = Path(args.data).resolve() if args.data else DEFAULT_DATA
     if not data_path.is_file():
-        if not args.data and SAMPLE_DATA.is_file():
-            print("! 未找到 spots.json，改用样例数据：" + str(SAMPLE_DATA), file=sys.stderr)
-            data_path = SAMPLE_DATA
-        else:
-            print("找不到数据文件：" + str(data_path), file=sys.stderr)
-            return 1
+        print("找不到数据文件：" + str(data_path), file=sys.stderr)
+        return 1
     image_base = Path(args.images).resolve() if args.images else data_path.parent
     out_path = Path(args.out).resolve() if args.out else DEFAULT_OUT
 
@@ -491,28 +510,39 @@ def main(argv=None):
         for error in errors:
             print("  - " + error, file=sys.stderr)
         return 1
+    if data["meta"].get("sample"):
+        print("数据里仍有 sample 标记，正式页不允许构建，请先确认 meta", file=sys.stderr)
+        return 1
     if args.check:
         print("校验通过：{} 个景点".format(len(data["spots"])))
         return 0
 
-    page = build_page(data, image_base)
+    page, quality = "", QUALITY_STEPS[0]
+    size = 0
+    for quality in QUALITY_STEPS:
+        page = build_page(data, image_base, quality)
+        size = len(page.encode("utf-8"))
+        if size <= MAX_PAGE_BYTES:
+            break
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(page, encoding="utf-8")
 
     spots = data["spots"]
-    meta = data["meta"]
-    size_kb = out_path.stat().st_size / 1024
+    priced = sum(1 for spot in spots if ticket_known((spot["dimensions"].get("cost") or {}).get("ticket")))
     print("已生成 " + str(out_path))
     print(
-        "  {} 个景点 · 图片已内嵌 · {:.0f} KB · {}{}".format(
+        "  {} 个景点 · WebP q{} · {:.2f} MB · {} 可核价 / {} 待核实 · {}".format(
             len(spots),
-            size_kb,
+            quality,
+            size / 1024 / 1024,
+            priced,
+            len(spots) - priced,
             data_path.name,
-            "（样例）" if meta.get("sample") else "",
         )
     )
-    if size_kb > 6144:
-        print("  ! 单页已超过 6 MB，建议先压缩原图（长边 1600px 左右）再重建", file=sys.stderr)
+    if size > MAX_PAGE_BYTES:
+        print("  ! 已降到最低质量 {}，单页仍超过 6 MB".format(quality), file=sys.stderr)
     return 0
 
 
@@ -524,7 +554,7 @@ PAGE_TOP = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#081726">
-@@ROBOTS@@
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23081726'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%238fd8ff'/%3E%3C/svg%3E">
 <title>@@TITLE@@</title>
 <style>
 """
@@ -540,7 +570,7 @@ CSS = r"""
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
-    margin:0; padding-bottom:108px; color:var(--paper);
+    margin:0; padding-bottom:124px; color:var(--paper);
     background:
       radial-gradient(1100px 560px at 10% -6%, rgba(79,179,232,.18), transparent 62%),
       radial-gradient(820px 460px at 94% 2%, rgba(143,216,255,.10), transparent 58%),
@@ -552,22 +582,14 @@ CSS = r"""
   img{max-width:100%}
   .visually-hidden{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
 
-  .sample-flag{
-    background:linear-gradient(90deg,rgba(255,180,90,.20),rgba(255,180,90,.05));
-    border-bottom:1px solid rgba(255,190,120,.35);
-    color:#ffd9a8; font-size:11.5px; letter-spacing:.04em;
-    padding:8px 18px; text-align:center; line-height:1.55;
-  }
-  .sample-flag b{letter-spacing:.24em; margin-right:7px; color:#ffc46b}
-
   .masthead{max-width:1180px; margin:0 auto; padding:52px 20px 26px}
   .kicker{margin:0 0 18px; font-size:11px; letter-spacing:.34em; color:var(--ice)}
   h1{
     margin:0 0 22px; font-family:var(--serif); font-weight:700;
-    font-size:clamp(44px,10.5vw,88px); line-height:.98; letter-spacing:.01em;
+    font-size:clamp(42px,9.2vw,80px); line-height:1.02; letter-spacing:.01em;
   }
-  h1 span{display:inline-block; color:var(--ice)}
   .dateline{margin:0 0 14px; font-size:13px; letter-spacing:.08em; color:#c3d7e6}
+  .dateline .dc{white-space:nowrap}
   .lede{
     margin:0 0 10px; max-width:32em; font-family:var(--serif);
     font-size:clamp(16px,2.4vw,19px); line-height:1.7; color:#dce9f3;
@@ -602,6 +624,14 @@ CSS = r"""
     background-size:5px 5px,5px 5px; background-repeat:no-repeat;
   }
   .sortbox select:focus-visible{outline:2px solid var(--ice); outline-offset:2px}
+  .bulk{display:flex; align-items:center; gap:2px; margin-left:2px}
+  .linkbtn{
+    padding:2px 6px; font:inherit; font-size:11px; letter-spacing:.04em;
+    color:var(--muted); background:none; border:0; border-bottom:1px solid rgba(150,196,226,.28);
+    cursor:pointer;
+  }
+  .linkbtn:hover{color:var(--ice); border-bottom-color:var(--ice)}
+  .linkbtn:focus-visible{outline:2px solid var(--ice); outline-offset:2px}
   .count{margin-left:auto; font-size:11.5px; letter-spacing:.04em; color:var(--muted); font-variant-numeric:tabular-nums}
 
   .stage{max-width:1180px; margin:0 auto; padding:26px 20px 0}
@@ -669,6 +699,7 @@ CSS = r"""
   .stars{font-size:11.5px; letter-spacing:1px; white-space:nowrap}
   .stars b{font-weight:400; color:var(--ice)}
   .stars i{font-style:normal; color:rgba(143,216,255,.24)}
+  .dim-pending{font-size:11px; color:var(--amber)}
   .lv{font-size:11.5px; padding:0 6px; border-radius:2px}
   .lv-high{color:#ffb2a0; background:rgba(255,159,138,.16)}
   .lv-mid{color:var(--amber); background:rgba(255,206,143,.14)}
@@ -677,6 +708,8 @@ CSS = r"""
   .verdict{margin-top:16px; padding:12px 13px; background:rgba(143,216,255,.05); border-left:2px solid var(--ice-2)}
   .verdict-head{display:flex; align-items:center; gap:8px; margin:0 0 6px; font-size:9.5px; letter-spacing:.2em; color:var(--muted)}
   .conf{padding:0 5px; font-size:9.5px; letter-spacing:.06em; color:var(--ice); border:1px solid rgba(143,216,255,.3); border-radius:2px}
+  .conf-mid{color:var(--amber); border-color:rgba(255,206,143,.32)}
+  .conf-low{color:var(--warn); border-color:rgba(255,159,138,.36)}
   .conclusion{margin:0; font-size:13px; line-height:1.65; color:#e2eff8}
   .evi{list-style:none; margin:10px 0 0; padding:0}
   .evi-item{display:flex; flex-direction:column; gap:3px; padding-top:7px; border-top:1px solid var(--line)}
@@ -735,7 +768,7 @@ CSS = r"""
   .dock-main{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; margin:0; font-size:13.5px; font-weight:600; color:#eaf4fb; font-variant-numeric:tabular-nums}
   .dock-main #pickSum{font-weight:400; color:#c2d6e5}
   .dot{font-weight:400; color:var(--muted)}
-  .dock-hint{margin:1px 0 0; font-size:10.5px; letter-spacing:.04em; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dock-hint{margin:1px 0 0; font-size:10.5px; line-height:1.55; letter-spacing:.04em; color:var(--muted)}
   .cta{
     flex:0 0 auto; padding:11px 20px; border:0; border-radius:999px; cursor:pointer;
     font:inherit; font-size:13.5px; font-weight:700; letter-spacing:.02em; color:#04131f;
@@ -810,11 +843,10 @@ CSS = r"""
 PAGE_HTML = r"""</style>
 </head>
 <body>
-@@BANNER@@
 <header class="masthead">
   <p class="kicker">NORTHEAST · 2027 春节</p>
-  <h1>把想去的<br><span>勾出来</span></h1>
-  <p class="dateline">@@META_LINE@@</p>
+  <h1>@@HEADING@@</h1>
+  <p class="dateline">@@CONSTRAINTS@@</p>
   <p class="lede">勾选你想去的地方，提交后我们按选择排路线。</p>
   <p class="hint-line">整卡可点选 · 选择会写进网址，刷新不丢</p>
 </header>
@@ -841,8 +873,9 @@ PAGE_HTML = r"""</style>
 </main>
 
 <footer class="foot">
-  <p>@@AREA@@ · 共 @@COUNT@@ 个候选景点@@FOOTER_EXTRA@@</p>
-  <p>构建于 @@BUILT@@ · 单页离线可开，图片已内嵌</p>
+  <p>@@AREA@@ · 共 @@COUNT@@ 个候选景点 · 图片全部内嵌</p>
+  <p>票价与开放信息以景区官方为准，未取到官方价目的标注「待核实」；图片来自小红书公开笔记实拍，来源见各卡详情。</p>
+  <p>构建于 @@BUILT@@ · 单页离线可开</p>
 </footer>
 
 <div class="dock" role="region" aria-label="选择汇总">
@@ -981,6 +1014,35 @@ PAGE_JS = r"""(function () {
     });
   }
 
+  /* ---------- 全选 / 清空 ---------- */
+  function setPicked(card, on) {
+    var input = card.querySelector('.pick-input');
+    if (!input || input.checked === on) return 0;
+    input.checked = on;
+    card.classList.toggle('is-picked', on);
+    return 1;
+  }
+  var selectAllBtn = document.getElementById('selectAll');
+  if (selectAllBtn) {
+    selectAllBtn.addEventListener('click', function () {
+      var changed = 0;
+      cards.forEach(function (card) {
+        if (!card.hidden) changed += setPicked(card, true);
+      });
+      updateDock();
+      toast(changed ? '已选中当前筛选的 ' + changed + ' 个景点' : '当前筛选下都已选中');
+    });
+  }
+  var clearAllBtn = document.getElementById('clearAll');
+  if (clearAllBtn) {
+    clearAllBtn.addEventListener('click', function () {
+      var changed = 0;
+      cards.forEach(function (card) { changed += setPicked(card, false); });
+      updateDock();
+      toast(changed ? '已清空 ' + changed + ' 个选择' : '还没有选中任何景点');
+    });
+  }
+
   /* ---------- 排序 ---------- */
   var sorters = {
     fame: function (a, b) {
@@ -993,7 +1055,10 @@ PAGE_JS = r"""(function () {
       return readNumber(a, 'crowd') - readNumber(b, 'crowd') || readNumber(b, 'fame') - readNumber(a, 'fame');
     },
     cost: function (a, b) {
-      return readNumber(a, 'cost') - readNumber(b, 'cost') || readNumber(b, 'fame') - readNumber(a, 'fame');
+      var ca = cardCost(a);
+      var cb = cardCost(b);
+      if (ca === cb) return readNumber(b, 'fame') - readNumber(a, 'fame');
+      return ca - cb;
     }
   };
   function applySort() {
@@ -1013,9 +1078,22 @@ PAGE_JS = r"""(function () {
   function selectedInputs() {
     return inputs.filter(function (input) { return input.checked; });
   }
+  function ticketOf(input) {
+    var raw = input.getAttribute('data-cost');
+    if (raw === null || raw === '') return null;
+    var value = parseFloat(raw);
+    return isNaN(value) ? null : value;
+  }
+  function cardCost(card) {
+    var raw = card.getAttribute('data-cost');
+    if (raw === null || raw === '') return Infinity;
+    var value = parseFloat(raw);
+    return isNaN(value) ? Infinity : value;
+  }
   function ticketSum(picks) {
     return picks.reduce(function (sum, input) {
-      return sum + (parseFloat(input.getAttribute('data-cost')) || 0);
+      var price = ticketOf(input);
+      return price === null ? sum : sum + price;
     }, 0);
   }
   function syncHash(picks) {
@@ -1030,16 +1108,17 @@ PAGE_JS = r"""(function () {
   }
   function updateDock(options) {
     var picks = selectedInputs();
+    var priced = picks.filter(function (input) { return ticketOf(input) !== null; });
+    var pending = picks.length - priced.length;
     var perPerson = ticketSum(picks);
     pickCount.textContent = '已选 ' + picks.length + ' 个';
     pickSum.textContent = '门票合计 ' + formatMoney(perPerson * people);
     cta.disabled = picks.length === 0;
     if (!picks.length) {
       dockHint.textContent = '先勾选至少 1 个景点';
-    } else if (people > 1) {
-      dockHint.textContent = '每人 ' + formatMoney(perPerson) + ' · ' + people + ' 人合计';
     } else {
-      dockHint.textContent = '仅门票，未含交通与餐饮';
+      dockHint.textContent = '已含 ' + priced.length + ' 个可核价景点' +
+        (pending ? '，' + pending + ' 个待核实' : '');
     }
     if (!options || !options.silent) syncHash(picks);
   }
@@ -1108,6 +1187,7 @@ PAGE_JS = r"""(function () {
   function buildSheet() {
     var picks = selectedInputs();
     var perPerson = ticketSum(picks);
+    var pending = picks.length - picks.filter(function (input) { return ticketOf(input) !== null; }).length;
     var lines = [];
     sheetList.textContent = '';
     picks.forEach(function (input) {
@@ -1115,7 +1195,8 @@ PAGE_JS = r"""(function () {
       var name = card.querySelector('.name').textContent;
       var placeEl = card.querySelector('.media-place');
       var place = placeEl ? placeEl.textContent : (card.getAttribute('data-city') || '');
-      var cost = parseFloat(input.getAttribute('data-cost')) || 0;
+      var price = ticketOf(input);
+      var priceText = price === null ? '票价待核实' : (price ? formatMoney(price) : '免费');
       var hours = parseFloat(card.getAttribute('data-hours')) || 0;
 
       var row = document.createElement('li');
@@ -1126,20 +1207,20 @@ PAGE_JS = r"""(function () {
       sub.textContent = place;
       nameWrap.appendChild(sub);
       var meta = document.createElement('span');
-      meta.className = 'sheet-meta';
-      meta.textContent = (cost ? formatMoney(cost) : '免费') + ' · ' + hours + ' 小时';
+      meta.className = 'sheet-meta' + (price === null ? ' dim-pending' : '');
+      meta.textContent = priceText + ' · ' + hours + ' 小时';
       row.appendChild(nameWrap);
       row.appendChild(meta);
       sheetList.appendChild(row);
 
-      lines.push(name + '｜' + place + '｜' + (cost ? formatMoney(cost) : '免费') + '｜' + hours + ' 小时｜id:' + input.value);
+      lines.push(name + '｜' + place + '｜' + priceText + '｜' + hours + ' 小时｜id:' + input.value);
     });
 
     plainText.textContent = lines.join('\n');
     copyLines.textContent = lines.length + ' 行';
     sheetCount.textContent = String(picks.length);
     sheetSub.textContent = '门票合计 ' + formatMoney(perPerson * people) +
-      (people > 1 ? '（' + people + ' 人 · 每人 ' + formatMoney(perPerson) + '）' : '');
+      '（' + people + ' 人' + (pending ? '，' + pending + ' 个待核实未计入' : '') + '）';
     return lines;
   }
 

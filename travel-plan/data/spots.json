@@ -1,0 +1,1950 @@
+{
+  "meta": {
+    "area": "东北",
+    "startdate": "2027-02-08",
+    "backdate": "2027-02-15",
+    "people": 2,
+    "generated_at": "2026-12-18T22:28:50+08:00",
+    "source_note": "口碑数据来自 AE 互联“小红书公开笔记搜索”（2026-12-18 检索，按相关度+最新，优先 2026-11 之后笔记，已过滤 is_ad / is_cooperation_note / is_goods_note 及拼单类帖）。票价与开放信息以景区官方为准，未取到官方价目的一律标注“待核实”，核实渠道见 notes.md。图片均为公开帖子实拍，来源链接见 image.source_url。"
+  },
+  "cities": [
+    "长春",
+    "吉林",
+    "哈尔滨",
+    "周边"
+  ],
+  "spots": [
+    {
+      "id": "ccb-ice-world",
+      "name": "长春冰雪新天地",
+      "city": "长春",
+      "district": "莲花山生态旅游度假区",
+      "address": "长春市莲花山生态旅游度假区（导航“长春冰雪新天地”，距市区约 30–40 分钟车程）",
+      "category": "冰雪主题乐园",
+      "tags": [
+        "冰雪",
+        "夜景",
+        "冬季限定"
+      ],
+      "summary": "长春近郊的大型冰雪主题园区，冰建城堡、雪雕与冰雪娱乐项目集中，夜间灯光为主看点。",
+      "why": "2 月冰建状态最稳定，主打冰城堡与雪圈/冰滑道；比哈尔滨冰雪大世界人少、票价低，适合作为长春段的冰雪体验。",
+      "good_for": "想看冰建又不想挤哈尔滨的人；带娃或想玩雪圈滑道的人。",
+      "bad_for": "不玩冰雪项目、只想看城市的人；怕冷不愿长时间户外的人。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "东北区域性冰雪乐园，本地与周边客源为主，非全国级 IP。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "冰滑梯、雪圈、冰上项目集中；只拍照约 2 小时，玩项目需 3–4 小时。"
+        },
+        "duration": {
+          "hours": 4,
+          "note": "建议 16:00 入园，先玩项目再看夜灯"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "票价按年度/场次浮动，未取到 2027 雪季官方价目，待核实（渠道：景区官方小程序/公众号）。",
+          "booking": "官方小程序或现场购票，实名"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "周末与夜场较集中，工作日午后相对空。",
+          "best_time": "工作日 16:00 前后"
+        }
+      },
+      "winter_note": "全户外，2 月常年日间 −10℃ 上下、夜间 −22℃ 左右，园区空旷风大；夜场最冷，需雪地靴+暖宝宝。",
+      "tips": "冰面反光强、手机掉电快，备充电宝；园区大，先看导览图按项目排队。",
+      "image": {
+        "file": "images/ccb-ice-world.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b1a5aa1000000002a011eed?xsec_token=YBcxWui7g1geEyX_XZTjbI3WpbbM0qsWYmd5DHfCyQoI0%3D",
+        "captured": "2026-12-18",
+        "credit": "@曲小姐（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "长春冰雪新天地",
+        "posts": [
+          {
+            "title": "以为哈尔滨够好玩了，直到我去了宝藏长春……",
+            "author": "曲小姐",
+            "date": "2026-12-13",
+            "likes": 374,
+            "collects": 522,
+            "comments": 42,
+            "url": "https://www.xiaohongshu.com/explore/6b1e755f000000000402542c?xsec_token=YBeX7vx1RcEeoQhm4GA6hRvW3iZVUQHVagad-3TfAu3eY%3D",
+            "summary": "如果你也喜欢人少小众、又好玩的玩雪地 那我超超超给你推荐长春‼️ 看冰雕、玩冰雪、看烟花、出片打卡都不落下 这篇冰雪季限",
+            "commercial": false
+          },
+          {
+            "title": "为长春的冰雪大世界举大旗‼️附超全游玩攻略",
+            "author": "曲小姐",
+            "date": "2026-12-10",
+            "likes": 290,
+            "collects": 289,
+            "comments": 112,
+            "url": "https://www.xiaohongshu.com/explore/6b1a5aa1000000002a011eed?xsec_token=YBcxWui7g1geEyX_XZTjbI3WpbbM0qsWYmd5DHfCyQoI0%3D",
+            "summary": "今年1月避开哈尔滨，选择了人少宝藏的长春 同样的冰雪大世界很让我惊喜‼️ 好玩！好拍！蹦迪、看企鹅！周末人还不多~ 这份",
+            "commercial": false
+          },
+          {
+            "title": "别死磕哈尔滨！长春冬天才是隐藏冰雪王国",
+            "author": "远方的家",
+            "date": "2026-11-27",
+            "likes": 280,
+            "collects": 269,
+            "comments": 65,
+            "url": "https://www.xiaohongshu.com/explore/6b09554e000000002a01e3dc?xsec_token=YBtS2U-U_VBS2IXPpt6pUGSVWEczihGsIO-kwaazwkpJw%3D",
+            "summary": "❄️ 来东北不止有哈尔滨！冬天的长春，既有震撼冰雪，又慢悠悠充满烟火气，人相对友好，美食巨顶，整理好这份干货给大家",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：近期笔记以开园实拍为主，冰建与夜灯评价正面；吐槽集中在“项目另收费、园区大走断腿”。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "ccb-puppet-palace",
+      "name": "伪满皇宫博物院",
+      "city": "长春",
+      "district": "宽城区",
+      "address": "长春市宽城区光复北路 5 号（陕西路与光复北路交汇东 100 米）",
+      "category": "历史博物馆",
+      "tags": [
+        "人文历史",
+        "室内",
+        "5A"
+      ],
+      "summary": "末代皇帝溥仪充当伪满洲国傀儡皇帝时的宫廷旧址，同德殿、缉熙楼、勤民楼与东北沦陷史陈列馆集中于一院。",
+      "why": "长春人文含量最高的一站，室内为主，2 月可当“避寒半日”；动线偏绕，配讲解体验差别明显。",
+      "good_for": "对近代史/建筑感兴趣的人；需要室内避寒的半天。",
+      "bad_for": "只想看雪玩冰的人；对历史陈列无兴趣的低龄孩子。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "国家 5A 级景区、全国重点文保，长春城市名片级。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "宫廷旧址+专题陈列+沦陷史馆，讲解/导览机值得加；走完约 3 小时。"
+        },
+        "duration": {
+          "hours": 3,
+          "note": "建议 8:30 开馆即入，上午人少"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "官网仅公布开放时间（8:30 售票进馆、16:30 停止售票、17:30 闭馆），票价未在官网取到，待核实。",
+          "booking": "现场购票或官方公众号"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "团队多在 10:00 后集中，开馆首批最空。",
+          "best_time": "8:30–10:00"
+        }
+      },
+      "winter_note": "室内外混合，院落转场要穿外套；馆内暖气足，建议洋葱式穿衣。",
+      "tips": "按同德殿→缉熙楼→勤民楼顺序走更顺；东北沦陷史陈列馆同院，别漏。",
+      "image": {
+        "file": "images/ccb-puppet-palace.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b1c0882000000000e001958?xsec_token=YBKuPtLqd6G1IjpS7OG45lQOSN24_NjjfCo8WEi7m63Nk%3D",
+        "captured": "2026-12-18",
+        "credit": "@Ty.（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "伪满皇宫博物院",
+        "posts": [
+          {
+            "title": "长春伪满皇宫博物院",
+            "author": "Ty.",
+            "date": "2026-12-11",
+            "likes": 25,
+            "collects": 8,
+            "comments": 2,
+            "url": "https://www.xiaohongshu.com/explore/6b1c0882000000000e001958?xsec_token=YBKuPtLqd6G1IjpS7OG45lQOSN24_NjjfCo8WEi7m63Nk%3D",
+            "summary": "5A博物院，清末的长春盐仓，民国初的吉黑榷运局官署，溥仪的伪满州国宫廷旧址。 建议至少预留半天，动线比较乱最好请人工讲解",
+            "commercial": false
+          },
+          {
+            "title": "叮咚！伪满皇宫博物院雪假攻略来喽✨",
+            "author": "伪满皇宫博物院",
+            "date": "2026-12-06",
+            "likes": 15,
+            "collects": 14,
+            "comments": 9,
+            "url": "https://www.xiaohongshu.com/explore/6b1580af000000000f02a64a?xsec_token=YB4liY-OxmvKbGSyA0kbbRHvdSfO4DAsCor1jFUaGozjM%3D",
+            "summary": "📢2026 雪假如约而至，伪满皇宫博物院为广大学生及家长准备了丰富的文博大餐，欢迎大家前来探馆！ ⏰延时开放",
+            "commercial": false
+          },
+          {
+            "title": "长春新展分享｜被低估的宝藏展馆",
+            "author": "虎老师",
+            "date": "2026-12-07",
+            "likes": 23,
+            "collects": 11,
+            "comments": 5,
+            "url": "https://www.xiaohongshu.com/explore/6b15eecd000000000401f5fe?xsec_token=YB4liY-OxmvKbGSyA0kbbRHhh2s8E36-TfrwC7_lgY32E%3D",
+            "summary": "这个展怎么都不宣传啊！要不是刚好带外地朋友来逛伪满皇宫，还真不知道长春最近有这么一个展。不算大，但是布展很用心，是一个小",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：笔记一致认为“值得看、至少要半天”，反复提到动线乱、建议请讲解或租导览机。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "ccb-film-museum",
+      "name": "长影旧址博物馆",
+      "city": "长春",
+      "district": "朝阳区",
+      "address": "长春市朝阳区红旗街 1118 号",
+      "category": "工业遗产/电影博物馆",
+      "tags": [
+        "人文历史",
+        "室内",
+        "拍照"
+      ],
+      "summary": "长春电影制片厂旧址改造，保留洗印车间、摄影棚等工业空间，展陈新中国电影史。",
+      "why": "全室内、2 月避寒友好；工业风空间好出片，和红旗街商圈“这有山”可拼半天。",
+      "good_for": "电影迷、喜欢工业风/复古空间拍照的人。",
+      "bad_for": "对电影史无感的同行者；想看大场面雪景的人。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "“新中国电影摇篮”，专业与影迷圈知名度高，大众游客占比一般。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "洗印车间、摄影棚、道具与展陈密度高；慢看 2–2.5 小时。"
+        },
+        "duration": {
+          "hours": 2.5,
+          "note": "建议 9:30–12:00"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "笔记反映“门票不便宜”，未取到官方价目，待核实（渠道：景区公众号/现场价目牌）。",
+          "booking": "现场或线上购票"
+        },
+        "crowd": {
+          "level": "中低",
+          "note": "非节假日较空，团队少。",
+          "best_time": "开馆 1 小时内"
+        }
+      },
+      "winter_note": "全室内、暖气足；出馆后红旗街风口冷。",
+      "tips": "与“这有山”步行可达，中午可转室内商场吃饭回暖。",
+      "image": {
+        "file": "images/ccb-film-museum.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6afadf96000000002b03843a?xsec_token=YBj_iIHEuDDUjqJY2LJBLacz0LQarfqU0pLxNNrBIXqm4%3D",
+        "captured": "2026-12-18",
+        "credit": "@眼圈（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "长影旧址博物馆",
+        "posts": [
+          {
+            "title": "长春2天1晚｜伪满旧影、电影之城和一片林海",
+            "author": "yuan汤圆🌍",
+            "date": "2026-12-10",
+            "likes": 74,
+            "collects": 58,
+            "comments": 5,
+            "url": "https://www.xiaohongshu.com/explore/6b17b84a000000001300a8f4?xsec_token=YBViKDzew1jVV2NiSW6ZKUzyBbeLOpGd33haVrS_tJb_s%3D",
+            "summary": "长春常被当成中转站，其实它很值得停两天：一条街装着伪满旧影，一座厂装着新中国的电影，还有一片比城市大得多的人工林海。住人",
+            "commercial": false
+          },
+          {
+            "title": "影迷请集合！在长春做了一场关于老电影的梦",
+            "author": "眼圈",
+            "date": "2026-11-16",
+            "likes": 21,
+            "collects": 11,
+            "comments": 5,
+            "url": "https://www.xiaohongshu.com/explore/6afadf96000000002b03843a?xsec_token=YBj_iIHEuDDUjqJY2LJBLacz0LQarfqU0pLxNNrBIXqm4%3D",
+            "summary": "🎬影迷请集合！在长春做了一场关于老电影的梦✨ 作为一个爱看电影，又喜欢逛博物馆的人，来长春的第一站必须留给长影旧址博物",
+            "commercial": false
+          },
+          {
+            "title": "长影博物馆丨印洗车间",
+            "author": "隔壁欧德王。📸",
+            "date": "2026-12-06",
+            "likes": 22,
+            "collects": 4,
+            "comments": 2,
+            "url": "https://www.xiaohongshu.com/explore/6b15117d000000000902d73f?xsec_token=YBw8HlpAqT9B9aAFnQh8gJzMT79ms2D3-CwWP9754RBOo%3D",
+            "summary": "今天参观了长影博物馆-印洗车间，了解了长春看电影的制作发展史。看到以前电影的制作流程和现在一比，真的是时代在进步。 [浅",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：影迷评价高，洗印车间与老摄影棚是核心看点；普通游客反映“门票不便宜、内容偏静态”。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "ccb-nanhu",
+      "name": "南湖公园（冰上项目）",
+      "city": "长春",
+      "district": "朝阳区",
+      "address": "长春市朝阳区工农大路 2715 号",
+      "category": "城市公园/冰上活动",
+      "tags": [
+        "冰雪",
+        "本地生活",
+        "低价"
+      ],
+      "summary": "市区免费公园，冬季湖面开放冰上项目（雪圈、冰车等），本地人日常遛弯地。",
+      "why": "免费+离市区近，2 月湖面项目开放，适合行程空档的 1–1.5 小时，比景区更有本地感。",
+      "good_for": "想低成本玩冰、拍本地生活的人；带娃。",
+      "bad_for": "追求景观震撼的人；不想在户外久待的人。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "长春老牌城市公园，本地知名度高、全国知名度一般。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "冰上项目集中且便宜（笔记称约 20 元不限时），雪圈/冰车够玩 1–2 小时。"
+        },
+        "duration": {
+          "hours": 1.5,
+          "note": "建议 14:30–16:00 天亮时段"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "公园免费；冰上项目现场另收（2026-12 笔记称约 20 元/不限时，以现场价目为准）。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "中低",
+          "note": "本地人为主，游客少。",
+          "best_time": "工作日午后"
+        }
+      },
+      "winter_note": "湖面风大，体感比市区低 3–5℃；冰面湿滑需防滑鞋。",
+      "tips": "日落前光线最好；项目是否开放以当日现场为准。",
+      "image": {
+        "file": "images/ccb-nanhu.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b1bebf00000000015024984?xsec_token=YBQ-6uWuXdF_yLBCjfTW4YfhF2TWH0NyP6I03zY050Kzc%3D",
+        "captured": "2026-12-18",
+        "credit": "@ccc（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "长春南湖公园 冰雪",
+        "posts": [
+          {
+            "title": "南湖公园 长春最喜欢的一站",
+            "author": "ccc",
+            "date": "2026-12-11",
+            "likes": 332,
+            "collects": 127,
+            "comments": 185,
+            "url": "https://www.xiaohongshu.com/explore/6b1bebf00000000015024984?xsec_token=YBQ-6uWuXdF_yLBCjfTW4YfhF2TWH0NyP6I03zY050Kzc%3D",
+            "summary": "南湖公园充满了东北群像的魅力，原来人可以这样生活呢。玩上了20r不限时的冰车，大爷特热情人特好，还借了我手套给我拍照。原",
+            "commercial": false
+          },
+          {
+            "title": "",
+            "author": "蓝迷",
+            "date": "2026-12-13",
+            "likes": 36,
+            "collects": 24,
+            "comments": 10,
+            "url": "https://www.xiaohongshu.com/explore/6b1e654c0000000029013dde?xsec_token=YBRFqr7m5HaTCohsazx54vXFZAmvl9M1W3LoY__iahGxY%3D",
+            "summary": "长春免费童话雪村✨南湖冬天真的太会了！ 不用去雪乡！长春市区藏着一个免费东北雪村❄️ 今年的南湖公园真的把冬日浪漫拉满",
+            "commercial": false
+          },
+          {
+            "title": "长春南湖公园可以玩了！",
+            "author": "momo",
+            "date": "2026-12-15",
+            "likes": 105,
+            "collects": 52,
+            "comments": 3,
+            "url": "https://www.xiaohongshu.com/explore/6b21614800000000040187c4?xsec_token=YB53MPoSuR2lOg_OGWjC_FlVUrRydMl9pskspiH6q5hfc%3D",
+            "summary": "长春南湖公园冰上项目开啦！ 超级幸运的！今天落地长春就已经开了！ 前几天一直搜搜搜看大家发的都还没开 一直担心玩不到 南",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：本地视角评价好，冰上项目“20 元不限时”被多次提及；缺点是景观不震撼、纯玩项目。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "ccb-xinmin",
+      "name": "新民大街·伪满建筑群",
+      "city": "长春",
+      "district": "朝阳区",
+      "address": "长春市朝阳区新民大街（解放大路至新民广场沿线）",
+      "category": "历史街区",
+      "tags": [
+        "人文历史",
+        "城市漫步",
+        "免费"
+      ],
+      "summary": "伪满时期“宫廷建筑”轴线，两侧集中保存伪满国务院、中央银行等旧址，现多为在用建筑。",
+      "why": "免费、无需预约，雪后建筑立面与行道树好拍；适合与伪满皇宫串成一条历史线。",
+      "good_for": "建筑/近代史爱好者、City walk 拍照的人。",
+      "bad_for": "想进室内参观的人（多数建筑不开放入内）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "长春地标性历史街区，专业圈认知高于大众游客。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "以外立面与街景为主，配合讲解牌约 1–1.5 小时。"
+        },
+        "duration": {
+          "hours": 1.5,
+          "note": "建议 13:00–15:00 顺光"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "街区免费开放。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "以本地通行与拍照为主，基本不拥挤。",
+          "best_time": "全天"
+        }
+      },
+      "winter_note": "全程户外步行约 1.5 公里，路面结冰注意防滑。",
+      "tips": "从文化广场往南走，建筑密度更高、机位更集中。",
+      "image": {
+        "file": "images/ccb-xinmin.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6ae9f5db0000000003005c81?xsec_token=YBFBLLlyeC_TEm--Y8zNAXPwXA77TBhatOrTIdXWM14d8%3D",
+        "captured": "2026-12-18",
+        "credit": "@我行故我在（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "长春新民大街 伪满建筑",
+        "posts": [
+          {
+            "title": "长春小众｜漫步新民大街，看伪满八大部",
+            "author": "我行故我在",
+            "date": "2026-11-03",
+            "likes": 22,
+            "collects": 31,
+            "comments": 5,
+            "url": "https://www.xiaohongshu.com/explore/6ae9f5db0000000003005c81?xsec_token=YBFBLLlyeC_TEm--Y8zNAXPwXA77TBhatOrTIdXWM14d8%3D",
+            "summary": "来长春，除了伪满皇宫，散落在新民大街两旁的“伪满八大部”旧址非常值得花半天时间慢慢走。 🚶 路线与交通 八大部主要集中",
+            "commercial": false
+          },
+          {
+            "title": "长春 | 伪满City Walk (四)：新民大街",
+            "author": "VK的旅行博物馆",
+            "date": "2026-09-21",
+            "likes": 222,
+            "collects": 218,
+            "comments": 24,
+            "url": "https://www.xiaohongshu.com/explore/6ab126760000000035025f9b?xsec_token=YBfSLUoAQgxfIv3mEhApoKRk4J8SwBKOpF7cx4O_wA-AE%3D",
+            "summary": "【伪满军事部旧址】 · 地址：新民大街71号 · 现状：吉大白求恩第一医院 【伪满新京顺天公园旧址】 · 地址：新民大街",
+            "commercial": false
+          },
+          {
+            "title": "长春｜新民大街city walk指南，边溜达边打卡",
+            "author": "雀雀_Jiang🍭",
+            "date": "2026-10-26",
+            "likes": 100,
+            "collects": 92,
+            "comments": 0,
+            "url": "https://www.xiaohongshu.com/explore/6adea089000000000e026f5c?xsec_token=YBhzKfiV9BVuxFCz1iNqPhEB2fdQpPEC9m_WfTiM_Wsvw%3D",
+            "summary": "听了伪满皇宫的讲解后，特意留半天时间给新民大街。这是吉林首条“中国历史文化名街”，也是当年伪满洲国的“中央大道”（原名顺",
+            "commercial": false
+          }
+        ],
+        "conclusion": "一般：建筑爱好者评价好，但笔记普遍反映“多数建筑不开放、只能看外立面”，可玩性有限。",
+        "confidence": "中"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "ccb-guilin",
+      "name": "桂林路美食街",
+      "city": "长春",
+      "district": "朝阳区",
+      "address": "长春市朝阳区桂林路（同志街至人民大街一带）",
+      "category": "美食街区",
+      "tags": [
+        "美食",
+        "夜生活",
+        "室内"
+      ],
+      "summary": "长春老牌学生商圈，东北小吃、烤串、网红店密集，单价亲民。",
+      "why": "2 月晚上户外待不住，桂林路能“吃+逛”解决晚饭；离长影、南湖都近。",
+      "good_for": "想一次吃多种东北小吃的人；夜宵党。",
+      "bad_for": "追求安静用餐环境的人；不吃重口的人。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "长春本地高知名度商圈，外地认知度中等。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "小吃密度高、单价低，逛吃 2 小时足够。"
+        },
+        "duration": {
+          "hours": 2,
+          "note": "建议 17:30–19:30"
+        },
+        "cost": {
+          "ticket": 60,
+          "currency": "CNY",
+          "note": "按人均 60 元计（小吃+主食，区间 50–80 元，2026-12 笔记口径），以门店为准。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "中高",
+          "note": "饭点排队集中。",
+          "best_time": "17:00 前或 20:30 后"
+        }
+      },
+      "winter_note": "半室内场景，但排队在户外，注意保暖。",
+      "tips": "先定 2–3 家目标店，避免边走边选被冻透。",
+      "image": {
+        "file": "images/ccb-guilin.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b233602000000000e000dce?xsec_token=YBd-Ah1uiRNtnmE0WP_1C-bOd7AB5YgAmq7WMKiMfTcnM%3D",
+        "captured": "2026-12-18",
+        "credit": "@胖并快乐着的小冷（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "长春桂林路 美食",
+        "posts": [
+          {
+            "title": "来桂林路不知道吃啥，直接冲金家食堂",
+            "author": "胖并快乐着的小冷",
+            "date": "2026-12-17",
+            "likes": 119,
+            "collects": 101,
+            "comments": 20,
+            "url": "https://www.xiaohongshu.com/explore/6b233602000000000e000dce?xsec_token=YBd-Ah1uiRNtnmE0WP_1C-bOd7AB5YgAmq7WMKiMfTcnM%3D",
+            "summary": "算是吃了好久的老店了，口味一直很稳。 . 炸鸡趁热吃巨香，猪扒甜辣适口，小酥肉火候刚刚好。 . 菜量偏大，建议和朋友一起",
+            "commercial": false
+          },
+          {
+            "title": "桂林路开了很多年依旧抗打的漂亮饭！",
+            "author": "干饭石榴爸",
+            "date": "2026-11-09",
+            "likes": 524,
+            "collects": 326,
+            "comments": 26,
+            "url": "https://www.xiaohongshu.com/explore/6af12d5f000000002c03a743?xsec_token=YB1epIHEsvdCONLXnCpcSiJ6JOAc7dbskwsbzzS8ChmSY%3D",
+            "summary": "里岛真是吃了无数次了，无论饮品还是菜品都在桂林路算较好的了，之前的苹果鹅肝饭就很惊艳，这次的奶油意面也很推荐！班尼迪克蛋",
+            "commercial": false
+          },
+          {
+            "title": "长春 | 桂林路本地人推荐第一弹",
+            "author": "叮叮~",
+            "date": "2026-09-07",
+            "likes": 142,
+            "collects": 140,
+            "comments": 5,
+            "url": "https://www.xiaohongshu.com/explore/6a9e88960000000028034475?xsec_token=YBk0Hj4ETJW9grY8jnC8fLi6uXV6e1t0lHslePk7JBwE4%3D",
+            "summary": "1:蒙雅力港式茶餐厅 必点鸡腿叉烧 芒果西米露 2:开纳利烤肉 韩式烤肉 老字号 3:参谋家 创新融合菜 偏咸一点点",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：本地逛吃笔记密度高，价格与口味评价稳定；缺点是饭点排队、环境嘈杂。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "jl-rime-island",
+      "name": "雾凇岛（韩屯/曾通）",
+      "city": "吉林",
+      "district": "龙潭区",
+      "address": "吉林市龙潭区乌拉街满族镇韩屯村、曾通村（松花江渡口上岛）",
+      "category": "自然景观/雾凇",
+      "tags": [
+        "雾凇",
+        "摄影",
+        "冬季限定"
+      ],
+      "summary": "松花江环绕的江心岛，韩屯、曾通两村为观雾凇主阵地，树挂密度高。",
+      "why": "吉林雾凇的核心机位，2 月仍在雾凇季，出片密度最高；但成败看天气（夜间晴、温差大、无风）。",
+      "good_for": "摄影党、愿意早起的人；已在吉林住 2 晚、可留机动早上的行程。",
+      "bad_for": "起不来早、怕 −25℃ 的人；不能接受“可能看不到”的人。",
+      "dimensions": {
+        "fame": {
+          "score": 5,
+          "note": "“吉林雾凇”为中国四大自然奇观之一，雾凇岛是其代表地。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "6:30–9:30 黄金时段，沿江走拍；日出后树挂易落，玩法单一但密度高。"
+        },
+        "duration": {
+          "hours": 3,
+          "note": "建议 6:30 前到渡口，9:30 前撤离"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "需摆渡/登岛，票价按年度调整，未取到官方价目，待核实（渠道：景区/渡口现场、吉林市文旅）。",
+          "booking": "现场购票，雾凇季建议提前与渡口确认"
+        },
+        "crowd": {
+          "level": "中高",
+          "note": "五星雾凇日人流集中，渡口排队。",
+          "best_time": "6:30 前到渡口"
+        }
+      },
+      "winter_note": "江边体感最低，−25℃ 常见；手机易关机，需暖宝宝+备用电池+雪套。",
+      "tips": "出发前查当地雾凇预报/直播判断等级；看不成可改市区雾凇长廊或北山。",
+      "image": {
+        "file": "images/jl-rime-island.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b1f5384000000001401b8bc?xsec_token=YBUV1_LNpJP3hWWSTjoiM3EElZiY-WSjxENdLamLOL24A%3D",
+        "captured": "2026-12-18",
+        "credit": "@我要闹啦🐽（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "吉林雾凇岛",
+        "posts": [
+          {
+            "title": "12.12在吉林📍 早起迎接一场五星雾凇✨",
+            "author": "我要闹啦🐽",
+            "date": "2026-12-14",
+            "likes": 889,
+            "collects": 206,
+            "comments": 152,
+            "url": "https://www.xiaohongshu.com/explore/6b1f5384000000001401b8bc?xsec_token=YBUV1_LNpJP3hWWSTjoiM3EElZiY-WSjxENdLamLOL24A%3D",
+            "summary": "上周五刷到雾凇预测 想着有三星 周六一早就出发了 从长春直接导航到📍阿什小雾凇岛 刚进吉林市区 路边已经很美啦！ 没想",
+            "commercial": false
+          },
+          {
+            "title": "12张live图！开始期待吉林的雾凇雨了！！！！！！！",
+            "author": "陈小凡",
+            "date": "2026-11-21",
+            "likes": 482,
+            "collects": 298,
+            "comments": 37,
+            "url": "https://www.xiaohongshu.com/explore/6b010258000000002c00df82?xsec_token=YBN0iO9gcjd92QOQxyarzBHlm0M1vekbArSHoxzQJByfk%3D",
+            "summary": "谁懂！！万缕银丝的画面真的是可以记一辈子的浪漫😭 总结了这份详细的打卡攻略📷 愿今年冬天每一个去吉林的朋友都能顺利追",
+            "commercial": false
+          },
+          {
+            "title": "雾凇还得看吉林市",
+            "author": "moon🌙",
+            "date": "2026-12-16",
+            "likes": 103,
+            "collects": 26,
+            "comments": 44,
+            "url": "https://www.xiaohongshu.com/explore/6b2239cd000000020c007e09?xsec_token=YBM0nKTWZi6_777pkzIZQl4yk6Md0ppH7RlqX9WCNr20c%3D",
+            "summary": "最近气温骤降 连续几天都是10星⭐️雾凇 万缕银丝宛如仙境 建议大家不要去太早，太早雾气大，而且没有太阳和蓝天，最好时间",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：雾凇实拍与“追凇攻略”都指向高成功率时段与机位；核心风险是天气，笔记反复提醒“可能跑空”。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "jl-rime-corridor",
+      "name": "松花江雾凇长廊",
+      "city": "吉林",
+      "district": "船营区",
+      "address": "吉林市松花江沿岸（临江门大桥—清江路—松江中路一带）",
+      "category": "城市景观/雾凇",
+      "tags": [
+        "雾凇",
+        "免费",
+        "城市漫步"
+      ],
+      "summary": "市区江畔的雾凇观赏带，沿江步道可看树挂与江雾，不用出城。",
+      "why": "免费、不折腾，雾凇好时市区就能拍；是雾凇岛之外最稳的备选/加场。",
+      "good_for": "不想早起出城的人；住在市区的行程。",
+      "bad_for": "追求“江心岛雪原”画面的人。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "“吉林雾凇”城市名片的一部分，本地普及度高。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "沿江步行 1–1.5 小时，景色看天气；可连天主教堂、江城广场。"
+        },
+        "duration": {
+          "hours": 1.5,
+          "note": "建议 7:00–9:00"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "江畔公共区域免费。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "本地晨练与摄影者为主。",
+          "best_time": "清晨 7:00 前后"
+        }
+      },
+      "winter_note": "江风大，体感低于市区；步道有薄冰。",
+      "tips": "临江门大桥至清江路一带树挂较密；雾凇不佳时改北山公园。",
+      "image": {
+        "file": "images/jl-rime-corridor.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6afbfcdb0000000018029f8f?xsec_token=YB_HxUJKgjhM-r2aLShVKRPie8f3PbZXKlg9BmigEOgKY%3D",
+        "captured": "2026-12-18",
+        "credit": "@云游攻略部（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "吉林市 松花江 雾凇 长廊",
+        "posts": [
+          {
+            "title": "冬游吉林市❄️我最爱的1️⃣日路线",
+            "author": "大乐一个",
+            "date": "2026-12-10",
+            "likes": 251,
+            "collects": 385,
+            "comments": 24,
+            "url": "https://www.xiaohongshu.com/explore/6b1a9663000000000901d796?xsec_token=YBHZ24eKHQtETz2N9fLUD9rVODtkqgi9IadW-7Bui5x2U%3D",
+            "summary": "来吉林看雾凇，别死磕 40 公里外的雾凇岛了。 市区边上的阿什哈达「万缕银丝」，早上就能拍到满树银花，下午再回城逛三个免",
+            "commercial": false
+          },
+          {
+            "title": "别再白跑一趟！吉林雾凇完整攻略新手直接抄",
+            "author": "一个白日梦💭",
+            "date": "2026-11-18",
+            "likes": 117,
+            "collects": 183,
+            "comments": 5,
+            "url": "https://www.xiaohongshu.com/explore/6afcf4c9000000002500972a?xsec_token=YBu19CVpcTOQppO_GSBhP2xHz_jqfR4zs093Z0T4QrDvE%3D",
+            "summary": "谁懂啊！吉林雾凇真的是大自然开盲盒！ 很多人千里奔赴直接跑空！[哭惹R] 整理一份本地追凇攻略，看完不白跑！ 还不赶快收",
+            "commercial": false
+          },
+          {
+            "title": "11月底去吉林体验初东冰雪｜追一场雾凇❄️",
+            "author": "云游攻略部",
+            "date": "2026-11-17",
+            "likes": 104,
+            "collects": 98,
+            "comments": 2,
+            "url": "https://www.xiaohongshu.com/explore/6afbfcdb0000000018029f8f?xsec_token=YB_HxUJKgjhM-r2aLShVKRPie8f3PbZXKlg9BmigEOgKY%3D",
+            "summary": "🌊松花江上升起晨雾，水汽在树枝上凝结成冰晶。等太阳慢慢升起，江边的树木仿佛一夜之间开满了白色的花 今年11月2日，吉林",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：攻略类笔记把它作为“不用出城的雾凇备选”，评价偏实用；景色强度弱于雾凇岛。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "jl-beishan",
+      "name": "北山公园",
+      "city": "吉林",
+      "district": "船营区",
+      "address": "吉林市船营区德胜路（北山公园）",
+      "category": "城市公园/寺庙群",
+      "tags": [
+        "人文",
+        "雪景",
+        "免费"
+      ],
+      "summary": "市区山地公园，佛道庙宇沿山分布，雪后亭台与城市天际线同框。",
+      "why": "免费、离市区近，雪后是吉林市区最好拍的机位之一；雾凇不佳时的替代方案。",
+      "good_for": "想拍“雪中庙宇”的人；有半天机动时间的人。",
+      "bad_for": "腿脚不便、怕爬坡的人（有台阶与坡道）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "吉林市区老牌公园，本地知名度高。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "登山+庙宇+观景台，1.5–2.5 小时；雪后台阶滑。"
+        },
+        "duration": {
+          "hours": 2.5,
+          "note": "建议 9:00–11:30"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "公园免费开放（庙宇个别殿堂另计，现场为准）。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "低中",
+          "note": "春节期间庙会人多，平日很空。",
+          "best_time": "上午"
+        }
+      },
+      "winter_note": "山路结冰需防滑，风口冷。",
+      "tips": "庙会（春节前后）人流大，注意错峰。",
+      "image": {
+        "file": "images/jl-beishan.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b0ab6d4000000002c00d2d7?xsec_token=YBirrA9yIj79mHCTlZFxSj3AlnZwD7fmxCCKNE4pikSto%3D",
+        "captured": "2026-12-18",
+        "credit": "@三川（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "吉林北山公园",
+        "posts": [
+          {
+            "title": "“一半是现代 一半是人间” ｜吉林北山",
+            "author": "三川",
+            "date": "2026-11-28",
+            "likes": 11,
+            "collects": 1,
+            "comments": 5,
+            "url": "https://www.xiaohongshu.com/explore/6b0ab6d4000000002c00d2d7?xsec_token=YBirrA9yIj79mHCTlZFxSj3AlnZwD7fmxCCKNE4pikSto%3D",
+            "summary": "图1-4都是在今天的北山公园拍的 滑雪季来到这座城市 恰好今天北大湖的岗梁线也开了 希望下周可以看到雾凇 今日 徒步上山",
+            "commercial": false
+          },
+          {
+            "title": "吉林市——《北山公园》",
+            "author": "行走的小薯",
+            "date": "2026-09-25",
+            "likes": 36,
+            "collects": 24,
+            "comments": 8,
+            "url": "https://www.xiaohongshu.com/explore/6ab5c9fc0000000018012721?xsec_token=YBesrcGv7UO3kuwsBTSwSGasX1f_f74gUMMeXEaV6p_ek%3D",
+            "summary": "北山公园是吉林省吉林市船营区德胜路的免费 开放城市园林,始建于1924年,占地以山水景 观为主体,主峰海拔270米。园内",
+            "commercial": false
+          },
+          {
+            "title": "吉林印象之二～北山公园",
+            "author": "半瓶水",
+            "date": "2026-09-05",
+            "likes": 44,
+            "collects": 19,
+            "comments": 4,
+            "url": "https://www.xiaohongshu.com/explore/6a9bc749000000002b0037da?xsec_token=YBPE_-bZ_JVmmTLep4jUdVqaNAa0rIGTD3RcXAgf9s28s%3D",
+            "summary": "吉林市内最值得去的公园，湖光山色，一大组寺庙建筑群，山整体不高，绿化很好，游览下来3-4个小时。在这里最能感受到生龙活虎",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：雪后庙宇与城市同框的画面被多次拍摄；笔记以风景为主，实用信息（门票/路线）较少。",
+        "confidence": "中"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "jl-museum",
+      "name": "吉林市博物馆（陨石博物馆）",
+      "city": "吉林",
+      "district": "船营区",
+      "address": "吉林市船营区吉林大街 100 号",
+      "category": "博物馆",
+      "tags": [
+        "人文",
+        "室内",
+        "免费"
+      ],
+      "summary": "馆藏 1976 年吉林陨石雨最大一块“吉林一号”，另有地方历史陈列。",
+      "why": "全室内、免费，2 月最冷时段可用 1.5–2 小时避寒；陨石是别处看不到的点。",
+      "good_for": "亲子、对天文/地方史感兴趣的人；需要室内暖身的时段。",
+      "bad_for": "时间紧、只想看冰雪的人。",
+      "dimensions": {
+        "fame": {
+          "score": 2,
+          "note": "市级博物馆，陨石单项在专业圈有名，大众知名度低。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "陨石厅+地方史陈列，1.5–2 小时；互动性一般。"
+        },
+        "duration": {
+          "hours": 2,
+          "note": "建议 13:30–15:30"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "免费；陨石展是否需预约说法不一（2026-07/09 笔记分别称“需提前预约”“无需预约”），待核实。",
+          "booking": "建议先查官方公众号预约入口"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "基本不排队。",
+          "best_time": "工作日"
+        }
+      },
+      "winter_note": "全室内，暖气足。",
+      "tips": "闭馆日待核实；可与世纪广场、江南公园串半天。",
+      "image": {
+        "file": "images/jl-museum.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b03e5ab000000002b01bea7?xsec_token=YB8eKoA1r9oHpp-MuI8zKLxvA5_pbHeD0nZFrNzoGdomo%3D",
+        "captured": "2026-12-18",
+        "credit": "@甜豆子（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "吉林市博物馆 陨石",
+        "posts": [
+          {
+            "title": "来吉林市，一定要看一眼46亿年前的天外来客",
+            "author": "甜豆子",
+            "date": "2026-11-23",
+            "likes": 5,
+            "collects": 6,
+            "comments": 0,
+            "url": "https://www.xiaohongshu.com/explore/6b03e5ab000000002b01bea7?xsec_token=YB8eKoA1r9oHpp-MuI8zKLxvA5_pbHeD0nZFrNzoGdomo%3D",
+            "summary": "在吉林市博物馆，我见到了世界最大的单体石陨石——吉林一号陨石，重1770公斤，比美国诺顿陨石还重68公斤，被载入吉尼斯世",
+            "commercial": false
+          },
+          {
+            "title": "2026·环游中国第56站·吉林·陨石博物馆",
+            "author": "李晟",
+            "date": "2026-11-26",
+            "likes": 5,
+            "collects": 1,
+            "comments": 0,
+            "url": "https://www.xiaohongshu.com/explore/6b07f37b0000000024031806?xsec_token=YB-qnoZ5aTjSR4EePSBTye97kfB30YnYVALtGdt7avnww%3D",
+            "summary": "1976年3月8日15时1分，一颗直径约4.4米的陨石闯入地球大气层，在吉林上空发生剧烈空爆，碎裂成数千块，形成一场覆盖",
+            "commercial": false
+          },
+          {
+            "title": "到吉林要留点时间看陨石",
+            "author": "原文一创",
+            "date": "2026-11-29",
+            "likes": 5,
+            "collects": 0,
+            "comments": 0,
+            "url": "https://www.xiaohongshu.com/explore/6b0bba3c00000000240314e3?xsec_token=YBZlFvpkHRlkgWEKRj9PqjEAaBqVE76TqZs8egIScdjHk%3D",
+            "summary": "到吉林一定要留点时间去趟吉林市博物馆，一定要看看目前世界上已知最大的单体石陨石-吉林1号，顺便了解一下星空奥密。 可以想",
+            "commercial": false
+          }
+        ],
+        "conclusion": "一般：陨石是唯一强记忆点，笔记量少、互动低；适合避寒不适合专程。",
+        "confidence": "中"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "jl-wulajie",
+      "name": "乌拉街满族镇",
+      "city": "吉林",
+      "district": "龙潭区",
+      "address": "吉林市龙潭区乌拉街满族镇（乌拉老街、魁府/后府/萨府）",
+      "category": "古镇/人文",
+      "tags": [
+        "人文历史",
+        "小众",
+        "低商业化"
+      ],
+      "summary": "清代“乌拉打牲总管”驻地，留存魁府、后府、萨府等古建筑与老街，商业化程度低。",
+      "why": "去雾凇岛顺路（同属乌拉街镇），可把“看雾凇”扩成半天人文；游客少、原生态。",
+      "good_for": "喜欢古镇老建筑、不介意设施一般的人。",
+      "bad_for": "期待“网红古镇”体验的人；带老人小孩走雪路不便的。",
+      "dimensions": {
+        "fame": {
+          "score": 2,
+          "note": "中国历史文化名镇，大众旅游知名度低。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "老街+三府+清真寺，约 2 小时；看点分散需步行。"
+        },
+        "duration": {
+          "hours": 2,
+          "note": "建议 10:00–12:00，雾凇后顺路"
+        },
+        "cost": {
+          "ticket": 15,
+          "currency": "CNY",
+          "note": "三府/清真寺联票约 15 元（2026-09 笔记口径，待现场核实）。",
+          "booking": "现场购票"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "游客很少。",
+          "best_time": "上午"
+        }
+      },
+      "winter_note": "村路积雪结冰，自驾谨慎；餐饮选择少。",
+      "tips": "与雾凇岛韩屯同镇，安排在同一天最省路程。",
+      "image": {
+        "file": "images/jl-wulajie.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6ad59ccd0000000026031cf4?xsec_token=YBM3cAxSvK_XslwVvpiv4KnkhfoZv-f0y-v8lRTQ6WQUE%3D",
+        "captured": "2026-12-18",
+        "credit": "@吉林没事逗你玩儿✨（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "乌拉街满族镇",
+        "posts": [
+          {
+            "title": "📍吉林市·乌拉街",
+            "author": "冬月十七",
+            "date": "2026-08-03",
+            "likes": 95,
+            "collects": 57,
+            "comments": 9,
+            "url": "https://www.xiaohongshu.com/explore/6a7087ed0000000025000acb?xsec_token=YBNJIT4yPImcSuaMWeQSf1VmRsVw9q4OZKuNBHwkW0UGE%3D",
+            "summary": "位置：吉林市龙潭区乌拉街满族镇（距离市区驾车40分钟），号称“中国历史文化名镇” 打卡点： 1️⃣乌拉老街 2️⃣乌拉三",
+            "commercial": false
+          },
+          {
+            "title": "吉林市之乌拉街",
+            "author": "吉林没事逗你玩儿✨",
+            "date": "2026-10-19",
+            "likes": 72,
+            "collects": 37,
+            "comments": 44,
+            "url": "https://www.xiaohongshu.com/explore/6ad59ccd0000000026031cf4?xsec_token=YBM3cAxSvK_XslwVvpiv4KnkhfoZv-f0y-v8lRTQ6WQUE%3D",
+            "summary": "真消费才敢说真话～今日打卡：乌拉街～来到乌拉街必吃三样东西：凉糕、卷饼、火锅🍲～我吃了前两种[偷笑R]～乌拉街新建了一",
+            "commercial": false
+          },
+          {
+            "title": "吉林市乌拉街非自驾自由行攻略",
+            "author": "薯有恒兮",
+            "date": "2026-07-28",
+            "likes": 12,
+            "collects": 12,
+            "comments": 0,
+            "url": "https://www.xiaohongshu.com/explore/6a687cf7000000021f016205?xsec_token=YBlTTq9_BhCHEmc-oMc0b_qGi6xKYPv_0PicOF0lTpoYs%3D",
+            "summary": "1.去程：吉林站西广场的公交站有分市内公交和城际公交，城际公交是大巴车，去乌拉街的车在城际站点最里面，坐T529（图一",
+            "commercial": false
+          }
+        ],
+        "conclusion": "一般：笔记以“顺路看看老街、吃碗面”为主，评价中性；近期（2026-11 后）有效笔记不足 2 条，结论置信度低。",
+        "confidence": "低"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "hrb-ice-world",
+      "name": "哈尔滨冰雪大世界",
+      "city": "哈尔滨",
+      "district": "松北区",
+      "address": "哈尔滨市松北区冰雪大世界园区（太阳岛西侧，松北大道）",
+      "category": "冰雪主题乐园",
+      "tags": [
+        "冰雪",
+        "夜景",
+        "地标"
+      ],
+      "summary": "全球规模最大的冰雪主题园区之一，巨型冰建+灯光秀+冰滑梯，哈尔滨冬季第一 IP。",
+      "why": "客户已定 2/14 15:30–18:45：这个窗口能同时看到白天冰建与 16:30 后亮灯，是性价比最高的时段。",
+      "good_for": "第一次来哈尔滨的人；想拍冰建夜景的人。",
+      "bad_for": "怕冷不能久站的人；不愿排队的人（大滑梯需预约）。",
+      "dimensions": {
+        "fame": {
+          "score": 5,
+          "note": "哈尔滨冰雪季核心 IP，全国乃至海外认知度最高。"
+        },
+        "fun": {
+          "score": 5,
+          "note": "冰建+灯光+滑梯+演出，4–5 小时才够；大滑梯需单独预约。"
+        },
+        "duration": {
+          "hours": 4.5,
+          "note": "建议 15:30 入园（本行程按 3.25 小时：15:30–18:45）"
+        },
+        "cost": {
+          "ticket": 328,
+          "currency": "CNY",
+          "note": "客户档案已确认 328 元/人；园内项目另计，2027 雪季票价以官方为准。",
+          "booking": "官方小程序实名预约，大滑梯单独预约"
+        },
+        "crowd": {
+          "level": "高",
+          "note": "开园与 18:00 后灯光时段最挤。",
+          "best_time": "15:30 开园首批入场"
+        }
+      },
+      "winter_note": "全户外 3–5 小时，−20℃ 以下伴风；必须羽绒+雪地靴+暖宝宝，手机保暖。",
+      "tips": "先玩大滑梯/室外项目再逛冰建，18:00 后灯光最满；园内餐饮贵，可带热水。",
+      "image": {
+        "file": "images/hrb-ice-world.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b229e51000000001100d326?xsec_token=YBM0nKTWZi6_777pkzIZQl4yfLW4zeTQZCLXyyzmQrajo%3D",
+        "captured": "2026-12-18",
+        "credit": "@奶盖小游民（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "哈尔滨冰雪大世界",
+        "posts": [
+          {
+            "title": "冰雪大世界，没做攻略真的会白冻🧊❄️⛄️",
+            "author": "奶盖小游民",
+            "date": "2026-12-16",
+            "likes": 185,
+            "collects": 206,
+            "comments": 19,
+            "url": "https://www.xiaohongshu.com/explore/6b229e51000000001100d326?xsec_token=YBM0nKTWZi6_777pkzIZQl4yfLW4zeTQZCLXyyzmQrajo%3D",
+            "summary": "刚整理的干货！直接抄作业，省时省力不踩雷！ · 🚗交通 ①地铁：2号线至冰雪大世界站4号口出，东检票口入园，步行",
+            "commercial": false
+          },
+          {
+            "title": "冰雪大世界避坑攻略❄️开园第2天已玩80%项目",
+            "author": "OldOld姥姥",
+            "date": "2026-12-18",
+            "likes": 79,
+            "collects": 66,
+            "comments": 31,
+            "url": "https://www.xiaohongshu.com/explore/6b248b29000000000a03f1cf?xsec_token=YBQ90c09qAMvsARjasdkkxV-3lAd0Gz2O_ExnnwoLtxXg%3D",
+            "summary": "▪入园时间和人流：入园时间12点，我以为我已经挺早了，拍了一会照之后，明显感觉到1点后开始人多，此时500米大滑梯要排队",
+            "commercial": false
+          },
+          {
+            "title": "蓝调时刻｜冰雪大世界一天里最值的二十分钟",
+            "author": "不器BUQI",
+            "date": "2026-12-18",
+            "likes": 56,
+            "collects": 14,
+            "comments": 11,
+            "url": "https://www.xiaohongshu.com/explore/6b25107d0000000014021fe1?xsec_token=YBI2AZ8FJpu-fqTmalv2mjeO4TLFY_snn6GMOQmxT8a-I%3D",
+            "summary": "天空还是蓝橙渐变 冰灯已经次第亮了 这个缝隙里拍出来的每一张都像壁纸 可以抢约蓝调时间窗口的大小滑梯 这个时间登上高处风",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：开园实拍与避雷帖密度最高，共识是“15:30–18:00 光影最好、要预约大滑梯、穿够”。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "hrb-central-street",
+      "name": "中央大街",
+      "city": "哈尔滨",
+      "district": "道里区",
+      "address": "哈尔滨市道里区中央大街（北起防洪纪念塔，南至经纬街）",
+      "category": "历史街区/商业街",
+      "tags": [
+        "城市地标",
+        "夜景",
+        "美食"
+      ],
+      "summary": "1450 米面包石步行街，两侧欧式建筑，马迭尔、华梅西餐厅等老字号集中。",
+      "why": "免费、全天可逛；2 月夜晚灯光+雪面反光是哈尔滨最稳的“城市感”画面，与索菲亚、江边步行可达。",
+      "good_for": "所有人；首次到哈尔滨必走。",
+      "bad_for": "讨厌人多与商业街氛围的人。",
+      "dimensions": {
+        "fame": {
+          "score": 5,
+          "note": "哈尔滨城市名片，全国知名。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "建筑+老字号+街头冰雕，2 小时；冷了随时进商场回暖。"
+        },
+        "duration": {
+          "hours": 2,
+          "note": "建议 16:30–19:00 亮灯后"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "逛街免费；马迭尔冰棍/餐饮另计。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "高",
+          "note": "18:00–20:00 最挤。",
+          "best_time": "上午 10 点前或 21:00 后"
+        }
+      },
+      "winter_note": "步行街风口冷，面包石结冰滑。",
+      "tips": "从防洪纪念塔往南走顺光；马迭尔窗口排队但出餐快。",
+      "image": {
+        "file": "images/hrb-central-street.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b1975e90000000009017257?xsec_token=YB8s_szvbW2JGoqTArunTS1HnHGHGq7u6Z8Xq_3yQrTBI%3D",
+        "captured": "2026-12-18",
+        "credit": "@好好（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "哈尔滨中央大街 夜景",
+        "posts": [
+          {
+            "title": "哈尔滨中央大街推荐攻略",
+            "author": "好好",
+            "date": "2026-12-09",
+            "likes": 14,
+            "collects": 5,
+            "comments": 1,
+            "url": "https://www.xiaohongshu.com/explore/6b1975e90000000009017257?xsec_token=YB8s_szvbW2JGoqTArunTS1HnHGHGq7u6Z8Xq_3yQrTBI%3D",
+            "summary": "北国好风光，尽在黑龙江[烟花R][烟花R] 昨天我刚从哈尔滨回来，必须马上整理出我的踩坑还有小经验，希望对大家有帮助 说",
+            "commercial": false
+          },
+          {
+            "title": "哈尔滨❄️夜幕下的中央大街📷必打卡机位",
+            "author": "诺言日记",
+            "date": "2026-11-19",
+            "likes": 15,
+            "collects": 3,
+            "comments": 0,
+            "url": "https://www.xiaohongshu.com/explore/6aff007e000000001802e723?xsec_token=YBm5acF4fTzXGUk4kPZbxkPWqKBVvH39mNt95DGMDqniU%3D",
+            "summary": "图1、图2是在网红桥 图3-7是在桥下，我个人比较喜欢图6那种感觉 图8、图9是防洪纪念塔 图10-14是肖克庭院 图",
+            "commercial": false
+          },
+          {
+            "title": "哈尔滨雪夜5大绝美地标❄️",
+            "author": "好宝贝的成长日记",
+            "date": "2026-12-15",
+            "likes": 12,
+            "collects": 7,
+            "comments": 1,
+            "url": "https://www.xiaohongshu.com/explore/6b210ab7000000000d006808?xsec_token=YBPCLnGnn88dK8QZyPztMPmiUiXHALEDdnz7D4Ax_9DgI%3D",
+            "summary": "来哈尔滨一定要等一场夜里的雪🌨️ 把这几个地标逛了个遍，张张都能当壁纸👇 📍中央大街：百年面包石+暖黄灯带，转角还",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：机位与逛法笔记最多，评价稳定；吐槽集中在人多、商业化和路面滑。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "hrb-sophia",
+      "name": "圣索菲亚教堂",
+      "city": "哈尔滨",
+      "district": "道里区",
+      "address": "哈尔滨市道里区透笼街 88 号",
+      "category": "地标建筑",
+      "tags": [
+        "城市地标",
+        "拍照",
+        "夜景"
+      ],
+      "summary": "拜占庭风格东正教堂，哈尔滨标志性建筑，广场开放式，夜间亮灯。",
+      "why": "2 月 16:00 后亮灯，蓝调时刻最出片；离中央大街步行约 10 分钟。",
+      "good_for": "拍照党、建筑爱好者。",
+      "bad_for": "想进教堂做礼拜/深度参观的人（内部为建筑艺术馆，另行收费待核实）。",
+      "dimensions": {
+        "fame": {
+          "score": 5,
+          "note": "哈尔滨第一视觉符号，全国知名。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "广场拍照 40–60 分钟，机位在广场四角与透笼街口。"
+        },
+        "duration": {
+          "hours": 1,
+          "note": "建议 16:00–17:00 蓝调时刻"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "广场免费；入内参观另计，价格待核实。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "中高",
+          "note": "拍照位需排队。",
+          "best_time": "9:00 前或 16:00 前后"
+        }
+      },
+      "winter_note": "广场无遮挡，风大体感低。",
+      "tips": "广角拍全景、长焦拍穹顶；夜间三脚架注意人流。",
+      "image": {
+        "file": "images/hrb-sophia.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b0d726600000000180283ea?xsec_token=YB16virfxaysoH1mIQwhrS_Y44k1v-0qwh5lCMQTIdhso%3D",
+        "captured": "2026-12-18",
+        "credit": "@刘惜君（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "哈尔滨圣索菲亚教堂",
+        "posts": [
+          {
+            "title": "冬天要发哈尔滨",
+            "author": "刘惜君",
+            "date": "2026-11-30",
+            "likes": 1638,
+            "collects": 103,
+            "comments": 133,
+            "url": "https://www.xiaohongshu.com/explore/6b0d726600000000180283ea?xsec_token=YB16virfxaysoH1mIQwhrS_Y44k1v-0qwh5lCMQTIdhso%3D",
+            "summary": "来圣·索菲亚大教堂",
+            "commercial": false
+          },
+          {
+            "title": "Live图💜索菲亚教堂就拍1️⃣8️⃣个绝美机位！！",
+            "author": "长野青一",
+            "date": "2026-12-16",
+            "likes": 577,
+            "collects": 611,
+            "comments": 20,
+            "url": "https://www.xiaohongshu.com/explore/6b222e16000000000b0380b9?xsec_token=YB3JmLBz69EQ6wKLim4clqbJm68w8TjSDbpawHhKoj24Y%3D",
+            "summary": "索菲亚教堂真是哈尔滨人巨多的地方 但是！！所有好看人少的机位我都找好啦！！ 记得冬天来哈尔滨~直接抄作业就行！！ 随手拍",
+            "commercial": false
+          },
+          {
+            "title": "12.3哈尔滨刚回，说点真实的游玩体验",
+            "author": "好运来",
+            "date": "2026-12-03",
+            "likes": 285,
+            "collects": 410,
+            "comments": 16,
+            "url": "https://www.xiaohongshu.com/explore/6b10c688000000000c00dbe6?xsec_token=YBJT7sUkEP87jfoqIdSqANAhexvabCE2fDqrKeuaf2XuQ%3D",
+            "summary": "刚从哈尔滨回来，这趟踩了不少坑，也总结了一些实用经验。今天给大家整理一下穿衣、随身物品，还有几个热门景点的导航避坑指南",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：亮灯时间（约 16:30）被多篇笔记验证，机位信息具体；广场人多是主要抱怨。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "hrb-sun-island",
+      "name": "太阳岛雪博会",
+      "city": "哈尔滨",
+      "district": "松北区",
+      "address": "哈尔滨市松北区太阳大道 1 号（太阳岛风景区）",
+      "category": "雪雕艺术展",
+      "tags": [
+        "冰雪",
+        "艺术",
+        "亲子"
+      ],
+      "summary": "太阳岛上的国际雪雕艺术博览会，巨型雪塑为主，白天观看效果最好。",
+      "why": "与冰雪大世界的“冰”互补，雪雕只有白天看得清；2 月雪雕仍在维护，适合上午半天。",
+      "good_for": "喜欢雪雕艺术、带娃拍照的人。",
+      "bad_for": "已看过冰雪大世界且时间紧的人（内容有重叠感）。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "与冰雪大世界并列的哈尔滨冰雪季两大展。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "雪雕群+雪圈等项目，2.5–3 小时。"
+        },
+        "duration": {
+          "hours": 3,
+          "note": "建议 9:30–12:30"
+        },
+        "cost": {
+          "ticket": 198,
+          "currency": "CNY",
+          "note": "2026-11 笔记称雪博会单独售票约 128–198 元（分票种），待官方核实；太阳岛公园大门另计。",
+          "booking": "线上或现场购票"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "开园与周末上午较集中。",
+          "best_time": "9:00 开园前后"
+        }
+      },
+      "winter_note": "开阔地风大、雪面反光强，需墨镜。",
+      "tips": "雪雕细节上午侧光最好；与冰雪大世界分两天更省体力。",
+      "image": {
+        "file": "images/hrb-sun-island.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b0f516500000000240001ba?xsec_token=YBqvmG5J30Usk7nzOJfhI1lwuQ6tSuRQDtymj96vryUdw%3D",
+        "captured": "2026-12-18",
+        "credit": "@冰城不太冷（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "太阳岛雪博会 雪雕",
+        "posts": [
+          {
+            "title": "哈尔滨看雪｜太阳岛雪博会打卡✅",
+            "author": "星期日不上发条🍃",
+            "date": "2026-11-28",
+            "likes": 7,
+            "collects": 4,
+            "comments": 16,
+            "url": "https://www.xiaohongshu.com/explore/6b0a314c000000002b01a2a6?xsec_token=YBctB3o2icD2gWUVQLWD4GMbpIPG6kUFaF4uC7xGhY2-U%3D",
+            "summary": "📍地址：松北区太阳大道1号 🎫门票：太阳岛大门免费｜雪博会单独购票（约128-198元）；俄罗斯风情小镇30元、熊猫",
+            "commercial": false
+          },
+          {
+            "title": "别再搞混啦！太阳岛雪博会≠冰雪大世界",
+            "author": "冰城不太冷",
+            "date": "2026-12-02",
+            "likes": 14,
+            "collects": 5,
+            "comments": 10,
+            "url": "https://www.xiaohongshu.com/explore/6b0f516500000000240001ba?xsec_token=YBqvmG5J30Usk7nzOJfhI1lwuQ6tSuRQDtymj96vryUdw%3D",
+            "summary": "宝子们敲重点！！ 中央大街是逛街吃美食！！ 太阳岛雪博会是巨型雪雕乐园！！千万别跑错！！ ✅ 简单分清 - 中央大街",
+            "commercial": false
+          },
+          {
+            "title": "太阳岛雪人先生进度99%｜游客中心印章两枚",
+            "author": "跳舞拿铁",
+            "date": "2026-12-11",
+            "likes": 93,
+            "collects": 22,
+            "comments": 33,
+            "url": "https://www.xiaohongshu.com/explore/6b1ba5100000000013004897?xsec_token=YBFY3vOdwTkTVNMvdHZ4Dedgg-hUlGPODHw8HFL9b2GZA%3D",
+            "summary": "12.11太阳岛大雪人实况播报：雪人先生进度刷新至99%，还剩底座、后背、细节装饰和地面清理等收尾工作。雪雕师傅们还在加",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：雪雕实拍评价好，普遍建议“白天去、与冰雪大世界分开看”；票价与票种说法不一（128–198）。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "hrb-songhua",
+      "name": "松花江冰上嘉年华",
+      "city": "哈尔滨",
+      "district": "道里区",
+      "address": "哈尔滨市道里区防洪纪念塔下松花江江面（斯大林公园外侧）",
+      "category": "冰上活动",
+      "tags": [
+        "冰雪",
+        "免费",
+        "亲子"
+      ],
+      "summary": "江面冰雪乐园，入园免费、项目单收费，冰滑梯、雪圈、冰上自行车等集中。",
+      "why": "免费入园、随到随玩，与中央大街/防洪纪念塔同一动线；2 月江面项目正常开放。",
+      "good_for": "想低成本玩冰的人；带娃。",
+      "bad_for": "怕冷、嫌项目排队的人。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "哈尔滨冰雪季常规项目，本地与游客都去。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "项目多、可按需单买，1–2 小时。"
+        },
+        "duration": {
+          "hours": 1.5,
+          "note": "建议 13:00–15:00"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "入园免费，项目单独收费（2026-12 笔记口径，以现场价目为准）。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "午后与周末较集中。",
+          "best_time": "工作日午后"
+        }
+      },
+      "winter_note": "江面风最大、体感最低，冰面滑。",
+      "tips": "先看项目价目再买；日落时江面光线好。",
+      "image": {
+        "file": "images/hrb-songhua.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b1226940000000009017b0b?xsec_token=YBwyhftY3VpgTr4AcuSkmbpdWPURBzwO3R4goInTXqY8M%3D",
+        "captured": "2026-12-18",
+        "credit": "@冰城不太冷（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "松花江冰雪嘉年华 哈尔滨",
+        "posts": [
+          {
+            "title": "❄️哈尔滨｜松花江冰雪嘉年华！免费进！",
+            "author": "冰城不太冷",
+            "date": "2026-12-04",
+            "likes": 66,
+            "collects": 83,
+            "comments": 77,
+            "url": "https://www.xiaohongshu.com/explore/6b1226940000000009017b0b?xsec_token=YBwyhftY3VpgTr4AcuSkmbpdWPURBzwO3R4goInTXqY8M%3D",
+            "summary": "📍位置就在防洪纪念塔旁边，紧挨着中央大街！逛完大街直接冲过来，太顺啦！！ ✅入园免费！玩项目单独花钱，不用一上来就买套",
+            "commercial": false
+          },
+          {
+            "title": "尔滨最快乐的项目——江北冰雪，没有之一",
+            "author": "笑点有点低",
+            "date": "2026-12-13",
+            "likes": 17,
+            "collects": 14,
+            "comments": 23,
+            "url": "https://www.xiaohongshu.com/explore/6b1e309500000000060254af?xsec_token=YBRFqr7m5HaTCohsazx54vXP1Zr4au0ueeFXJT4K7aFhI%3D",
+            "summary": "真的超级快乐，情绪级别给的超级高 一次性体验了各种雪上冰上项目，真的好开心呀 #冰雪嘉年华  #江北冰雪",
+            "commercial": false
+          },
+          {
+            "title": "哈尔滨冬季3天2晚，冰雪线一次看全",
+            "author": "云见面旅行纪",
+            "date": "2026-11-30",
+            "likes": 92,
+            "collects": 60,
+            "comments": 2,
+            "url": "https://www.xiaohongshu.com/explore/6b0d4011000000002501fd89?xsec_token=YBr7pzSwSd5l1rNA496sUcSP7c6uKzMJ54cSGE_84nTk0%3D",
+            "summary": "很多人去哈尔滨只盯着冰雪大世界，其实整条冰雪线一次能看全，才不亏这趟机票。 先记三个时间点：冰雪大世界12月17日开园",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：“免费进、项目单收”被多篇验证，适合顺路玩 1 小时；项目价格与排队是主要槽点。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "hrb-laodaowai",
+      "name": "老道外·中华巴洛克",
+      "city": "哈尔滨",
+      "district": "道外区",
+      "address": "哈尔滨市道外区靖宇街、南头道街一带",
+      "category": "历史街区/美食",
+      "tags": [
+        "人文历史",
+        "美食",
+        "小众"
+      ],
+      "summary": "中华巴洛克建筑群+“老哈尔滨”市井餐饮，游客密度低于中央大街。",
+      "why": "想吃本地老店、看真老建筑，这里可替代中央大街；2 月室内老店吃饭不受冻。",
+      "good_for": "吃货、喜欢老建筑与市井气的人。",
+      "bad_for": "追求整洁商业街区体验的人。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "哈尔滨历史街区代表，本地认知度高。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "建筑+老店+拍摄，2 小时；餐饮是主角。"
+        },
+        "duration": {
+          "hours": 2,
+          "note": "建议 11:30–13:30 午餐时段"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "街区免费，餐饮人均 40–80 元。",
+          "booking": "老店建议提前取号"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "饭点老店排队。",
+          "best_time": "11:00 前入店"
+        }
+      },
+      "winter_note": "街区步行、路面结冰；部分老店暖气一般。",
+      "tips": "张包铺、老厨家等饭点排队，建议 11:00 到店取号。",
+      "image": {
+        "file": "images/hrb-laodaowai.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6af65d94000000001802e813?xsec_token=YBfIBBKcgQTKHFKNFerRlnkOFSuEJDyOVTwZHmSo2VlLI%3D",
+        "captured": "2026-12-18",
+        "credit": "@Evelyn（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "哈尔滨老道外中华巴洛克",
+        "posts": [
+          {
+            "title": "中华巴洛克最全攻略💭请收好❗️",
+            "author": "酒点半.",
+            "date": "2026-11-13",
+            "likes": 106,
+            "collects": 234,
+            "comments": 3,
+            "url": "https://www.xiaohongshu.com/explore/6af6ab010000000024033d5f?xsec_token=YBfIBBKcgQTKHFKNFerRlnkKDa_fkk-H6-RcL-mtElVMQ%3D",
+            "summary": "来哈尔滨，千万别错过中华巴洛克！ 结合街区真实布局和假期人流，给宝宝们整理了一条【不走回头路的逛法】！ 📍怎么去 地铁",
+            "commercial": false
+          },
+          {
+            "title": "哈尔滨5天4晚保姆级攻略❄️ ｜冰城童话线",
+            "author": "丁趣趣",
+            "date": "2026-12-02",
+            "likes": 204,
+            "collects": 102,
+            "comments": 7,
+            "url": "https://www.xiaohongshu.com/explore/6b0f92c2000000003201d13f?xsec_token=YBqvmG5J30Usk7nzOJfhI1l6yzk7Rq5TR4G55lf7C9PWw%3D",
+            "summary": "总要有个冬天留给哈尔滨！落雪的欧式老建筑、透明冰城堡、白色雪雕和冰封江面，随便走走都像闯进冰雪童话。这份5天4晚路线不赶",
+            "commercial": false
+          },
+          {
+            "title": "哈尔滨中华巴洛克｜1h一线速通✅不走回头路",
+            "author": "Evelyn",
+            "date": "2026-11-13",
+            "likes": 131,
+            "collects": 140,
+            "comments": 8,
+            "url": "https://www.xiaohongshu.com/explore/6af65d94000000001802e813?xsec_token=YBfIBBKcgQTKHFKNFerRlnkOFSuEJDyOVTwZHmSo2VlLI%3D",
+            "summary": "来老道外别瞎绕！单线直达，省时疯狂出片✨ 📍路线（无折返） 3号线中华巴洛克站→大牌楼→南三道街（戏台+文创） →南二",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：本地人推荐的老店合集多，评价集中在“吃得地道、人比中央大街少”；街区整治中，部分老店搬迁。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "hrb-731",
+      "name": "侵华日军第七三一部队罪证陈列馆",
+      "city": "哈尔滨",
+      "district": "平房区",
+      "address": "哈尔滨市平房区新疆大街 23 号",
+      "category": "纪念馆",
+      "tags": [
+        "人文历史",
+        "室内",
+        "爱国主义教育"
+      ],
+      "summary": "731 部队遗址上的罪证陈列馆，展览以史料与遗存为主，气氛沉重。",
+      "why": "全室内、免费，是哈尔滨最有分量的历史现场；2 月可作“避寒+严肃”半日。",
+      "good_for": "想了解近代史的人；能接受沉重内容的成年人。",
+      "bad_for": "低龄儿童；情绪敏感者。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "全国重点文保、国家级纪念馆。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "以参观为主，约 2 小时；需安静观看。"
+        },
+        "duration": {
+          "hours": 2,
+          "note": "建议 9:00–11:00"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "免费，需实名预约（2026-11 笔记口径），限流。",
+          "booking": "官方渠道实名预约"
+        },
+        "crowd": {
+          "level": "中高",
+          "note": "团队与研学集中，限流。",
+          "best_time": "开馆首批"
+        }
+      },
+      "winter_note": "室内为主，馆外遗址区需户外步行。",
+      "tips": "距市区约 40 分钟车程，建议单独半天；闭馆日待核实（常规周一闭馆）。",
+      "image": {
+        "file": "images/hrb-731.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b0c34d1000000002a00fee3?xsec_token=YBgRfCZb1y97xmW8W-JZtQsJDP9Kf49gMPe9c05Nz9IZM%3D",
+        "captured": "2026-12-18",
+        "credit": "@Katherine⭐（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "731部队罪证陈列馆",
+        "posts": [
+          {
+            "title": "731部队遗址里面阴气好重",
+            "author": "Katherine⭐",
+            "date": "2026-11-29",
+            "likes": 9530,
+            "collects": 922,
+            "comments": 612,
+            "url": "https://www.xiaohongshu.com/explore/6b0c34d1000000002a00fee3?xsec_token=YBgRfCZb1y97xmW8W-JZtQsJDP9Kf49gMPe9c05Nz9IZM%3D",
+            "summary": "原址的楼里面没怎么重建，进去就感受到阴森森的，图5.图6讲解介绍的就是当时日本头头的办公室，整个环境压抑但有剧烈的警示作",
+            "commercial": false
+          },
+          {
+            "title": "no51菊池齐（731细菌研究部长）",
+            "author": "类人生物群星档案馆",
+            "date": "2026-11-30",
+            "likes": 255,
+            "collects": 43,
+            "comments": 37,
+            "url": "https://www.xiaohongshu.com/explore/6b0cf073000000002a00d274?xsec_token=YBgRfCZb1y97xmW8W-JZtQsOiFznFCkR6ba2yFev936Eg%3D",
+            "summary": "日军军医少将，毕业于东京帝国大学医学部，曾任驻北京的1855部队部队长。1942年调入731部队，出任侵华日军731部队",
+            "commercial": false
+          },
+          {
+            "title": "📍如果你来哈尔滨｜请来七三一罪证陈列馆",
+            "author": "小xuxu",
+            "date": "2026-11-26",
+            "likes": 124,
+            "collects": 69,
+            "comments": 26,
+            "url": "https://www.xiaohongshu.com/explore/6b0805f6000000002a01dae2?xsec_token=YB2JupZGAVzXwIUkF1bpsibivZhiPYESA4mvYjmuzI6Fk%3D",
+            "summary": "来哈尔滨，除了#冰雪大世界 和#中央大街 ，这里一定要去。 每一件文物、每一段影像，都是沉甸甸的历史。 我们习以为常的烟",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：参观者一致认为“内容沉重但必要”，提醒“需预约、留足 2 小时、别穿太厚”。",
+        "confidence": "高"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "hrb-flood",
+      "name": "防洪纪念塔·斯大林公园",
+      "city": "哈尔滨",
+      "district": "道里区",
+      "address": "哈尔滨市道里区斯大林街（中央大街北端江畔）",
+      "category": "城市地标/江畔公园",
+      "tags": [
+        "城市地标",
+        "夜景",
+        "免费"
+      ],
+      "summary": "中央大街北端的江畔地标，纪念塔+斯大林公园带状江岸，冬季可看冰封江面。",
+      "why": "免费、与中央大街连成一条线；2 月江面冰封+塔身剪影，是“到过松花江”的证据照。",
+      "good_for": "所有人；顺路 20–30 分钟。",
+      "bad_for": "专程前往的人（内容量小）。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "哈尔滨城市地标之一。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "拍照+江面远眺，30–45 分钟。"
+        },
+        "duration": {
+          "hours": 1,
+          "note": "建议 16:00–17:00 日落前后"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "免费开放。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "中低",
+          "note": "与中央大街人流叠加，江边相对空。",
+          "best_time": "日落前后"
+        }
+      },
+      "winter_note": "江风口体感最低，台阶结冰。",
+      "tips": "与中央大街、索菲亚连成一条步行线，不用单独安排交通。",
+      "image": {
+        "file": "images/hrb-flood.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b1bbc78000000001203835d?xsec_token=YBQ-6uWuXdF_yLBCjfTW4Yfnx30p1EqyNXRVQMaWGEfvc%3D",
+        "captured": "2026-12-18",
+        "credit": "@林观遥旅记（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "防洪纪念塔 斯大林公园",
+        "posts": [
+          {
+            "title": "松花江半日，从老江桥一路走到圣索菲亚",
+            "author": "林观遥旅记",
+            "date": "2026-12-11",
+            "likes": 50,
+            "collects": 51,
+            "comments": 1,
+            "url": "https://www.xiaohongshu.com/explore/6b1bbc78000000001203835d?xsec_token=YBQ-6uWuXdF_yLBCjfTW4Yfnx30p1EqyNXRVQMaWGEfvc%3D",
+            "summary": "哈尔滨逛松花江，最顺的走法是从百年老江桥起步，沿江吹风，最后直奔圣索菲亚大教堂。全程不到3公里，不走回头路，一次集齐“钢",
+            "commercial": false
+          },
+          {
+            "title": "为了这🔟张图专门来了哈尔滨‼️",
+            "author": "小芦要早睡😪",
+            "date": "2026-11-06",
+            "likes": 51,
+            "collects": 35,
+            "comments": 2,
+            "url": "https://www.xiaohongshu.com/explore/6aed46d0000000000b0322b3?xsec_token=YBpb6_fFa0z-NVpARYyaECrAX_Jgo6oSZoL6fu0KTBTZY%3D",
+            "summary": "图1️⃣防洪纪念塔广场 图2️⃣中央大街街边 图3️⃣索菲亚大教堂夜景🌃 图4️⃣极地海洋公园🐬 图5️⃣塔道斯餐厅",
+            "commercial": false
+          },
+          {
+            "title": "🚲哈尔滨初冬骑行＋Citywalk路线分享",
+            "author": "大宝乐呵呵",
+            "date": "2026-11-05",
+            "likes": 18,
+            "collects": 15,
+            "comments": 4,
+            "url": "https://www.xiaohongshu.com/explore/6aec974100000000160323ef?xsec_token=YBsY1MuMsJyaU6z6-0hGg0djSyCelKwL9XO-C-clP1Hjg%3D",
+            "summary": "这次来哈尔滨，发现了一条特别适合骑行＋Citywalk的路线！ 从群力音乐公园出发，先沿着松花江骑行，再沿江边一路散步",
+            "commercial": false
+          }
+        ],
+        "conclusion": "一般：多作为“中央大街顺路一站”出现，单独评价少；江景与日落是主要加分项。",
+        "confidence": "中"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "hrb-volga",
+      "name": "伏尔加庄园",
+      "city": "周边",
+      "district": "香坊区",
+      "address": "哈尔滨市香坊区成高子镇阿什河畔（距市区约 30 公里）",
+      "category": "主题园区/俄式建筑",
+      "tags": [
+        "建筑",
+        "拍照",
+        "周边"
+      ],
+      "summary": "阿什河畔的俄式庄园建筑群，冬季雪景+木刻楞教堂，人少、出片。",
+      "why": "2 月积雪覆盖后最像“莫斯科郊外”，游客密度远低于市区；适合半天拍照。",
+      "good_for": "拍照党、想避开人潮的人。",
+      "bad_for": "在哈尔滨只留 2 天、时间紧的人（往返 1.5–2 小时）。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "哈尔滨近郊知名景点，摄影圈认知度高。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "建筑+雪景+园区漫步，3–4 小时；雪地项目另计。"
+        },
+        "duration": {
+          "hours": 4,
+          "note": "建议 10:00–14:00"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "门票按年度与套票浮动，未取到 2027 官方价目，待核实（渠道：景区官网/公众号）。",
+          "booking": "线上或现场购票"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "冬季非周末很空。",
+          "best_time": "上午"
+        }
+      },
+      "winter_note": "郊外风大、雪厚，需雪地靴；园区餐饮少。",
+      "tips": "自驾/包车最顺；建议单独半天，不要与市区景点硬拼一天。",
+      "image": {
+        "file": "images/hrb-volga.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b114c0c000000000901899e?xsec_token=YB4HkHgValpCzRFsAOMA1oI95E8i1esg2js8OINJ9_4cs%3D",
+        "captured": "2026-12-18",
+        "credit": "@伏尔加庄园（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "哈尔滨伏尔加庄园",
+        "posts": [
+          {
+            "title": "12 月 5 日伏尔加庄园雪地漂移项目正式开启",
+            "author": "伏尔加庄园",
+            "date": "2026-12-03",
+            "likes": 65,
+            "collects": 24,
+            "comments": 62,
+            "url": "https://www.xiaohongshu.com/explore/6b114c0c000000000901899e?xsec_token=YB4HkHgValpCzRFsAOMA1oI95E8i1esg2js8OINJ9_4cs%3D",
+            "summary": "雪地漂移就要和大家见面啦🌨️ 提前浇水冻土打底，造雪机不间断铺雪 雪质、安全细节反复测试调整， 把所有准备做好，等你来",
+            "commercial": false
+          },
+          {
+            "title": "🎈南方人勇闯哈尔滨之伏尔加庄园",
+            "author": "Lumina灯",
+            "date": "2026-12-12",
+            "likes": 49,
+            "collects": 29,
+            "comments": 50,
+            "url": "https://www.xiaohongshu.com/explore/6b1c317100000000140199df?xsec_token=YBKuPtLqd6G1IjpS7OG45lQKBktY9bYJOFSSvnkwT9JEY%3D",
+            "summary": "哈喽～哈尔滨第二天，一个人勇闯伏尔加庄园🏰 买了含直通车的票，从索菲亚教堂坐一小时大巴到。到目的地就慢慢拍、慢慢逛、慢",
+            "commercial": false
+          },
+          {
+            "title": "伏尔加庄园和横道河子二选一",
+            "author": "肋骨持续刺痛",
+            "date": "2026-12-08",
+            "likes": 22,
+            "collects": 20,
+            "comments": 73,
+            "url": "https://www.xiaohongshu.com/explore/6b17c4e8000000002a006a18?xsec_token=YBJKAAy-zGo985vfS-OgA8P1Y_d3tL9wpwicnILYHFhoY%3D",
+            "summary": "我们十二月底准备去哈尔滨 一天的安排准备在伏尔加庄园和横道河子之间选择 求求大家推荐#哈尔滨旅行  #哈尔滨",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：雪景与建筑出片评价高，但“门票+交通成本”被反复讨论；冬季项目开放情况说法不一。",
+        "confidence": "中"
+      },
+      "second_layer": []
+    },
+    {
+      "id": "hrb-tiger",
+      "name": "东北虎林园",
+      "city": "哈尔滨",
+      "district": "松北区",
+      "address": "哈尔滨市松北区松北街 88 号",
+      "category": "动物园",
+      "tags": [
+        "亲子",
+        "动物",
+        "半日"
+      ],
+      "summary": "世界规模较大的东北虎繁育基地，乘观光车进入散放区看虎。",
+      "why": "2 月虎群活跃、雪地毛色好看，是松北唯一的“动物向”半日，可与太阳岛串线。",
+      "good_for": "亲子、喜欢动物的人。",
+      "bad_for": "反感圈养动物的人；行程时间紧的人。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "全国知名东北虎繁育基地。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "观光车/惊险车进散放区、可投喂，2–3 小时。"
+        },
+        "duration": {
+          "hours": 2.5,
+          "note": "建议 9:30–12:00"
+        },
+        "cost": {
+          "ticket": 130,
+          "currency": "CNY",
+          "note": "2026-11 笔记称惊险车约 130 元、观光车约 110 元，以景区当日价为准。",
+          "booking": "现场购票，旺季建议线上"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "上午车次排队，午后转空。",
+          "best_time": "9:30 前到场"
+        }
+      },
+      "winter_note": "车内有暖气，下车区冷；雪地反光强。",
+      "tips": "惊险车可投喂、体验更强；与太阳岛同一方向，可拼一天。",
+      "image": {
+        "file": "images/hrb-tiger.jpg",
+        "source": "小红书用户实拍（公开笔记配图）",
+        "source_url": "https://www.xiaohongshu.com/explore/6b054f420000000022039b29?xsec_token=YBeNoXgWKmWeQwo193LC6EbQwoBtb1qxuHsqE3Evrgi2A%3D",
+        "captured": "2026-12-18",
+        "credit": "@贪吃爱玩记录一下（小红书）"
+      },
+      "xiaohongshu": {
+        "query": "东北虎林园 看老虎",
+        "posts": [
+          {
+            "title": "❄️哈尔滨东北虎林园｜冬日雪原观虎攻略",
+            "author": "星期日不上发条🍃",
+            "date": "2026-12-07",
+            "likes": 32,
+            "collects": 25,
+            "comments": 2,
+            "url": "https://www.xiaohongshu.com/explore/6b162e810000000004019e73?xsec_token=YBw8sRXT6HBHbSzS0QpMCkuxVAeHubQ0YcDvlPyF_-CfM%3D",
+            "summary": "📍地址：松北区松北街88号 ⏰冬季时间：8:30–16:00，16:00停止检票，建议游玩2–3h，优先上午9点前到",
+            "commercial": false
+          },
+          {
+            "title": "",
+            "author": "如今我柏儿高中",
+            "date": "2026-12-09",
+            "likes": 47,
+            "collects": 19,
+            "comments": 24,
+            "url": "https://www.xiaohongshu.com/explore/6b1960a40000000014022cfe?xsec_token=YB8s_szvbW2JGoqTArunTS1I9nQ71EJDZOo5d_vvG-CmQ%3D",
+            "summary": "东北虎林园！ 如果你问我东北虎林园值不值得去，值得！！！特别值得！！！ 车分为观光车和惊险车，惊险车125/人，观光车",
+            "commercial": false
+          },
+          {
+            "title": "哈尔滨东北虎林园大猫 票价130元 不太推荐",
+            "author": "贪吃爱玩记录一下",
+            "date": "2026-11-24",
+            "likes": 15,
+            "collects": 2,
+            "comments": 17,
+            "url": "https://www.xiaohongshu.com/explore/6b054f420000000022039b29?xsec_token=YBeNoXgWKmWeQwo193LC6EbQwoBtb1qxuHsqE3Evrgi2A%3D",
+            "summary": "普通观光的110元一个人，喂肉的车票价130元，大概转一圈30分钟，喂肉是20元一块肉，然后就是到走路看虎的地方。全程",
+            "commercial": false
+          }
+        ],
+        "conclusion": "值得：笔记对“惊险车投喂”评价高，也有人认为“票价 130 偏贵、圈养体验一般”，呈两极。",
+        "confidence": "中"
+      },
+      "second_layer": []
+    }
+  ]
+}
