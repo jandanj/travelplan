@@ -67,16 +67,38 @@
   .fx{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:#f2f4f6; padding:1px 5px; border-radius:3px; font-size:13px;}
   .params{background:#fbfcfd; border:1px solid #cfdde8; border-radius:6px; padding:20px 24px; margin:14px 0;}
   .params table{background:#fff;}
+  /* 实时天气组件（Open-Meteo） */
+  .wx-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:16px 0 6px;}
+  .wx-card{border:1px solid var(--line); border-radius:5px; padding:14px 16px; background:#fff;}
+  .wx-card h3{margin:0; font-size:15.5px;}
+  .wx-coord{font-size:11.5px; color:var(--sub); letter-spacing:.02em; margin-bottom:8px;}
+  .wx-now{display:flex; gap:12px; align-items:flex-start; padding-bottom:10px; border-bottom:1px dashed var(--line);}
+  .wx-main{min-width:78px;}
+  .wx-temp{font-size:30px; line-height:1.1; font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .wx-temp span{font-size:14px; font-weight:400; color:var(--sub); margin-left:2px;}
+  .wx-cond{font-size:13px; margin-top:2px;}
+  .wx-facts{margin:0; font-size:12.5px; color:var(--sub); line-height:1.65;}
+  .wx-facts div{display:flex; gap:6px;}
+  .wx-facts dt{min-width:30px; margin:0;}
+  .wx-facts dd{margin:0; color:var(--ink); font-variant-numeric:tabular-nums;}
+  .wx-daily{width:100%; border-collapse:collapse; margin:8px 0 0; font-size:12px;}
+  .wx-daily th,.wx-daily td{border:0; border-bottom:1px solid var(--line); padding:4px 2px; background:transparent;}
+  .wx-daily th{font-size:11.5px; color:var(--sub); font-weight:600;}
+  .wx-daily tbody tr:nth-child(even){background:transparent;}
+  .wx-daily tr:last-child td{border-bottom:0;}
+  .wx-state{font-size:13px; color:var(--sub); padding:14px 0;}
+  .wx-bad{font-size:13px; color:var(--warn); background:var(--warn-soft); border-left:3px solid var(--warn); padding:8px 10px; margin:10px 0;}
+  .wx-stamp{font-size:11.5px; color:var(--sub); margin-top:8px;}
   footer{margin-top:52px; padding-top:16px; border-top:1px solid var(--line); font-size:12.3px; color:var(--sub);}
   @media print{
     body{background:#fff; font-size:11.5pt;}
     .wrap{box-shadow:none; padding:0; max-width:none;}
     h2{page-break-after:avoid;}
-    .day,.pick,.note,.params{page-break-inside:avoid;}
+    .day,.pick,.note,.params,.wx-card{page-break-inside:avoid;}
   }
   @media (max-width:720px){
     .wrap{padding:28px 18px 48px;}
-    .grid2{grid-template-columns:1fr;}
+    .grid2,.wx-grid{grid-template-columns:1fr;}
     .row{grid-template-columns:56px 1fr;}
     h1{font-size:22px;}
   }
@@ -156,6 +178,19 @@
 <h2>这次旅行属于哪一档</h2>
 <p><span class="tag t-l1">L1</span><span class="tag t-l2">局部 L2</span> 主体 −15～−22℃ 干冷，只有两个半天摸到 L2：滑雪时的雪面风寒、雾凇清晨的江边。长白山排除后，全程<strong>没有一天需要扛 −28℃ 以下</strong>。对第一次来北方的南方人，这是对的档位：先学会在 −18℃ 里舒服地待三小时，比先去 −30℃ 证明自己能扛有用。</p>
 <p>文化坐标落在<strong>满族 + 俄侨 + 朝鲜族边缘</strong>三层：长春的伪满宫廷与电影工业、哈尔滨的道外与中央大街、吉林的满族火锅与老城。这决定了吃什么不是「东北菜」三个字，而是酸菜白肉、锅包肉、红肠大列巴、烧烤四条线。</p>
+
+<h2>实时天气（长春 / 吉林市 / 哈尔滨）</h2>
+<p>下面三张卡由 <strong>Open-Meteo 免费接口</strong>在你打开本页时实时拉取，无需 API key。它回答的是「此刻到未来一周，这三座城市有多冷、风多大、会不会下雪」，用来判断穿衣和装备的量级。</p>
+<div class="gold">
+  <strong>先说明这个组件能做什么、不能做什么：</strong>
+  本次行程是 <strong>2027-02-08 → 2027-02-15</strong>。实时天气只能给到<strong>当前</strong>和<strong>未来 7 天</strong>；2027 年 2 月的行程日预报，现在任何公开预报都给不出，Open-Meteo 也要到<strong>出发前约 15 天（约 2027-01-24 之后）</strong>才把 2/8 纳入可预报窗口。<em>所以下面 7 天的日期是「你打开页面的今天起 7 天」，不是行程日，更不是对 2027 年 2 月的预测。</em>行前一周请以中央气象台为准。
+</div>
+<div class="wx-grid" id="wx-grid" aria-live="polite">
+  <div class="wx-card" data-city="长春"><h3>长春</h3><div class="wx-state">正在获取天气…</div></div>
+  <div class="wx-card" data-city="吉林市"><h3>吉林市</h3><div class="wx-state">正在获取天气…</div></div>
+  <div class="wx-card" data-city="哈尔滨"><h3>哈尔滨</h3><div class="wx-state">正在获取天气…</div></div>
+</div>
+<p class="small">数据源：Open-Meteo（open-meteo.com）· 时区 Asia/Shanghai · 未来 7 天为当日 00:00 起算的日最低/最高温与日降水概率最大值。若接口无响应或网络受限，卡片显示「天气暂不可用」，不影响本页其余内容。</p>
 
 <h2>滑雪专项（改：分开两天）</h2>
 
@@ -597,10 +632,112 @@
 <footer>
   V5 · 终版 · 在 V4 基础上仅调整 2/14：晚饭改饺子/小份菜、暖房垫底改五分、出园打车给硬规则；订位时点 2/11 21:30 前<br>
   V3 已确认沿用：滑雪拆分 D2/D4、雾凇那晚固定不取消、冰雪大世界 15:30 进 18:45 出<br>
+  2026-12-18 追加实时天气组件（Open-Meteo）：仅当前 + 未来 7 天，不含 2027 年 2 月行程日预报<br>
   价格基准核实日 2026-12-18 · 未标注确定值的均为估算区间 · 出行前请以官方渠道为准<br>
   假设：2 成人 / 1 间房 / 舒适档 / 中等偏松节奏 / 排除项 [韩屯农家院、亚布力、雪博会、长白山]
 </footer>
 
 </div>
+<script>
+(function () {
+  var CITIES = [
+    { name: '长春', lat: 43.8171, lon: 125.3235 },
+    { name: '吉林市', lat: 43.8378, lon: 126.5497 },
+    { name: '哈尔滨', lat: 45.8038, lon: 126.5349 }
+  ];
+  // WMO 天气代码的中文对照，避免直接显示数字代码
+  var WMO = {
+    0: '晴', 1: '大部晴朗', 2: '多云', 3: '阴', 45: '雾', 48: '雾凇',
+    51: '小毛毛雨', 53: '毛毛雨', 55: '大毛毛雨', 56: '冻毛毛雨', 57: '强冻毛毛雨',
+    61: '小雨', 63: '中雨', 65: '大雨', 66: '冻雨', 67: '强冻雨',
+    71: '小雪', 73: '中雪', 75: '大雪', 77: '雪粒',
+    80: '小阵雨', 81: '阵雨', 82: '强阵雨', 85: '小阵雪', 86: '强阵雪',
+    95: '雷阵雨', 96: '雷阵雨伴冰雹', 99: '强雷阵雨伴冰雹'
+  };
+  var WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  var grid = document.getElementById('wx-grid');
+  if (!grid) return;
+
+  function num(v, digits) {
+    return (v === null || v === undefined || isNaN(v)) ? '—' : Number(v).toFixed(digits);
+  }
+  function coord(city) {
+    return city.lat.toFixed(2) + '°N · ' + city.lon.toFixed(2) + '°E';
+  }
+  function dayLabel(iso) {
+    var p = iso.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return p[1] + '/' + p[2] + ' ' + WEEK[d.getDay()];
+  }
+  function render(city, data) {
+    var card = grid.querySelector('[data-city="' + city.name + '"]');
+    if (!card || !data || !data.current || !data.daily || !data.daily.time) {
+      renderError(city);
+      return;
+    }
+    var cur = data.current;
+    var daily = data.daily;
+    var rows = daily.time.map(function (t, i) {
+      var prob = daily.precipitation_probability_max ? daily.precipitation_probability_max[i] : null;
+      return '<tr>' +
+        '<td>' + dayLabel(t) + '</td>' +
+        '<td class="num">' + Math.round(daily.temperature_2m_min[i]) + '° / ' + Math.round(daily.temperature_2m_max[i]) + '°</td>' +
+        '<td class="num">' + (prob === null || prob === undefined ? '—' : prob + '%') + '</td>' +
+        '</tr>';
+    }).join('');
+    card.innerHTML =
+      '<h3>' + city.name + '</h3>' +
+      '<div class="wx-coord">' + coord(city) + '</div>' +
+      '<div class="wx-now">' +
+        '<div class="wx-main">' +
+          '<div class="wx-temp">' + num(cur.temperature_2m, 1) + '<span>℃</span></div>' +
+          '<div class="wx-cond">' + (WMO[cur.weather_code] || ('天气代码 ' + cur.weather_code)) + '</div>' +
+        '</div>' +
+        '<dl class="wx-facts">' +
+          '<div><dt>体感</dt><dd>' + num(cur.apparent_temperature, 1) + '℃</dd></div>' +
+          '<div><dt>风速</dt><dd>' + num(cur.wind_speed_10m, 1) + ' km/h</dd></div>' +
+          '<div><dt>湿度</dt><dd>' + (cur.relative_humidity_2m === null || cur.relative_humidity_2m === undefined ? '—' : cur.relative_humidity_2m + '%') + '</dd></div>' +
+        '</dl>' +
+      '</div>' +
+      '<table class="wx-daily">' +
+        '<thead><tr><th style="width:40%">日期</th><th class="num" style="width:38%">最低 / 最高</th><th class="num" style="width:22%">降水</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table>' +
+      '<div class="wx-stamp">数据时间：' + String(cur.time).replace('T', ' ') + '（当地时间）</div>';
+  }
+  function renderError(city) {
+    var card = grid.querySelector('[data-city="' + city.name + '"]');
+    if (!card) return;
+    card.innerHTML =
+      '<h3>' + city.name + '</h3>' +
+      '<div class="wx-coord">' + coord(city) + '</div>' +
+      '<div class="wx-bad">天气暂不可用</div>' +
+      '<div class="wx-stamp">接口请求失败或超时，刷新页面可重试</div>';
+  }
+
+  CITIES.forEach(function (city) {
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat +
+      '&longitude=' + city.lon +
+      '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code' +
+      '&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max' +
+      '&timezone=Asia%2FShanghai&forecast_days=7';
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+    fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (timer) clearTimeout(timer);
+        render(city, data);
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        renderError(city);
+      });
+  });
+})();
+</script>
 </body>
 </html>
