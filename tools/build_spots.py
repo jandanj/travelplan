@@ -31,9 +31,9 @@ except ImportError:  # 允许无 Pillow 环境兜底
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA = ROOT / "travel-plan" / "data" / "spots.json"
 DEFAULT_OUT = ROOT / "travel-plan" / "spots-v1.html"
-MAX_PAGE_BYTES = 6 * 1024 * 1024
-MAX_IMAGE_WIDTH = 1100
-QUALITY_STEPS = (80, 74, 68, 60)
+MAX_PAGE_BYTES = 9 * 1024 * 1024
+MAX_IMAGE_WIDTH = 1000
+QUALITY_STEPS = (75, 70, 64, 58)
 
 THEMES = ("冰雪", "人文", "夜景", "美食", "自然")
 CROWD_RANK = {"低": 1, "中": 2, "高": 3}
@@ -51,9 +51,9 @@ REQUIRED = (
     "summary", "why", "good_for", "bad_for", "dimensions",
     "winter_note", "tips", "image", "xiaohongshu",
 )
-REQUIRED_OFF = ("id", "name", "city", "category", "status", "status_reason")
+REQUIRED_OFF = ("id", "name", "city", "category", "status", "status_source")
 DIMS = ("fame", "fun", "duration", "cost", "crowd")
-STATUS_LABEL = {"open": "", "closed": "冬季关闭", "not_applicable": "不适用"}
+STATUS_LABEL = {"open": "", "closed": "冬季关闭", "not_applicable": "不适用（不滑雪）"}
 
 
 def esc(value):
@@ -189,8 +189,8 @@ def validate(data, image_base):
             for key in REQUIRED_OFF:
                 if not spot.get(key):
                     errors.append("{} 缺少字段 {}".format(label, key))
-            if not spot.get("status_source"):
-                warnings.append("{} 没有 status_source，关闭区来源会留空".format(label))
+            if not (spot.get("status_reason") or spot.get("status_note")):
+                errors.append("{} 缺少 status_reason / status_note".format(label))
             continue
         for key in REQUIRED:
             if key not in spot:
@@ -245,6 +245,28 @@ def render_card(spot, image_base, quality):
     tags = ['<span class="tag tag-cat">{}</span>'.format(esc(spot.get("category")))]
     tags += ['<span class="tag">{}</span>'.format(esc(t)) for t in spot.get("tags") or []]
 
+    evidence_pending = str(spot.get("evidence_status") or "") not in ("", "ok")
+    if evidence_pending:
+        tags.append('<span class="tag tag-pending">口碑待补</span>')
+    layer_items = []
+    for layer in spot.get("second_layer") or []:
+        layer_link = ""
+        if layer.get("url"):
+            layer_link = (
+                '<a class="evi-link" href="{}" target="_blank" rel="noopener noreferrer">'
+                "查看来源 ↗</a>"
+            ).format(esc(layer.get("url")))
+        layer_items.append(
+            '<li class="layer-item"><p class="layer-head"><span>{}</span><span>{}</span></p>'
+            '<p class="layer-sum">{}</p>{}</li>'.format(
+                esc(layer.get("platform")),
+                esc(layer.get("date")),
+                esc(layer.get("summary")),
+                layer_link,
+            )
+        )
+    layer_html = '<ul class="layer-list">{}</ul>'.format("".join(layer_items)) if layer_items else ""
+
     short_evi = []
     for post in posts[:2]:
         meta_bits = [
@@ -288,6 +310,19 @@ def render_card(spot, image_base, quality):
                 link=link,
             )
         )
+
+    if evidence_pending:
+        evidence_block = (
+            '<p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p>'
+            + layer_html
+            + '<p class="detail-concl"><b>结论</b>{}</p>'.format(esc(xhs.get("conclusion")))
+        )
+    else:
+        evidence_block = (
+            '<h3>小红书证据<span class="h3-sub">共 {} 条</span></h3>'
+            '<ol class="evi-full">{}</ol>'
+            '<p class="detail-concl"><b>结论</b>{}</p>'
+        ).format(len(posts), "".join(full_evi) or "<li>暂无</li>", esc(xhs.get("conclusion")))
 
     dim_notes = [
         ("知名度", "{} / 5".format(fame), (dims.get("fame") or {}).get("note")),
@@ -340,7 +375,7 @@ def render_card(spot, image_base, quality):
         <span class="dim-time">最佳 {best_time}</span></dd></div>
     </dl>
     <div class="verdict">
-      <p class="verdict-head">小红书口碑<span class="conf conf-{conf_cls}">置信度 {conf}</span></p>
+      <p class="verdict-head">小红书口碑<span class="conf conf-{conf_cls}">置信度 {conf}</span>{pending_badge}</p>
       <p class="conclusion">{conclusion}</p>
       <ul class="evi">{short_evi}</ul>
     </div>
@@ -351,9 +386,7 @@ def render_card(spot, image_base, quality):
   <div class="detail" id="detail-{sid}" hidden>
     <div class="detail-cols">
       <section class="block">
-        <h3>小红书证据<span class="h3-sub">共 {post_count} 条</span></h3>
-        <ol class="evi-full">{full_evi}</ol>
-        <p class="detail-concl"><b>结论</b>{conclusion}</p>
+        {evidence_block}
       </section>
       <section class="block">
         <h3>冬季提示</h3><p>{winter_note}</p>
@@ -392,9 +425,14 @@ def render_card(spot, image_base, quality):
         conf=esc(xhs.get("confidence") or "—"),
         conf_cls=CONF_CLASS.get(str(xhs.get("confidence")), "mid"),
         conclusion=esc(xhs.get("conclusion")),
-        short_evi="".join(short_evi) or '<li class="evi-empty">暂无口碑证据</li>',
-        post_count=len(posts),
-        full_evi="".join(full_evi) or "<li>暂无</li>",
+        short_evi="".join(short_evi)
+        or (
+            '<li class="evi-empty">官方/平台口径已核验，小红书证据待补</li>'
+            if evidence_pending
+            else '<li class="evi-empty">暂无口碑证据</li>'
+        ),
+        pending_badge='<span class="badge-pending">口碑待补</span>' if evidence_pending else "",
+        evidence_block=evidence_block,
         winter_note=esc(spot.get("winter_note")),
         tips=esc(spot.get("tips")),
         why=esc(spot.get("why")),
@@ -439,40 +477,64 @@ def render_filters(cities, count):
     )
 
 
-def render_off_section(spots):
+def render_off_section(spots, image_base, quality):
     if not spots:
         return ""
-    cards = []
-    for spot in spots:
-        status = str(spot.get("status") or "open")
-        label = STATUS_LABEL.get(status, status)
-        source = spot.get("status_source") or ""
-        if source and spot.get("status_source_url"):
-            source_html = (
-                '<a class="off-link" href="{}" target="_blank" rel="noopener noreferrer">{}</a>'
-            ).format(esc(spot.get("status_source_url")), esc(source))
-        elif source:
-            source_html = esc(source)
-        else:
-            source_html = "来源待补"
-        cards.append(
-            '<article class="off-card" data-id="{sid}" data-status="{status}">'
-            '<div class="off-top"><span class="off-badge">{label}</span>'
-            '<span class="off-cat">{category}</span></div>'
-            '<h3 class="off-name">{name}</h3>'
-            '<p class="off-place">{city}{district}</p>'
-            '<p class="off-reason">{reason}</p>'
-            '<p class="off-source">来源：{source}</p>'
-            "</article>".format(
-                sid=esc(spot.get("id")),
-                status=esc(status),
-                label=esc(label),
-                category=esc(spot.get("category")),
-                name=esc(spot.get("name")),
-                city=esc(spot.get("city")),
-                district=" · " + esc(spot.get("district")) if spot.get("district") else "",
-                reason=esc(spot.get("status_reason")),
-                source=source_html,
+    groups = [
+        ("closed", "冬季关闭", "本季闭园或停运，无法进入行程"),
+        ("not_applicable", "不适用（不滑雪）", "客户已确认不滑雪，滑雪场与雪道不进入可选项"),
+    ]
+    blocks = []
+    for status, title, hint in groups:
+        items = [s for s in spots if str(s.get("status")) == status]
+        if not items:
+            continue
+        cards = []
+        for spot in items:
+            source = spot.get("status_source") or ""
+            pending = str(spot.get("evidence_status") or "") not in ("", "ok")
+            media = ""
+            if (spot.get("image") or {}).get("file"):
+                media = (
+                    '<div class="off-media"><img src="{}" alt="{}" loading="lazy" decoding="async"></div>'
+                ).format(image_uri(image_base, spot["image"]["file"], quality), esc(spot.get("name")))
+            if source and spot.get("status_source_url"):
+                source_html = (
+                    '<a class="off-link" href="{}" target="_blank" rel="noopener noreferrer">{}</a>'
+                ).format(esc(spot.get("status_source_url")), esc(source))
+            elif source:
+                source_html = esc(source)
+            else:
+                source_html = "来源待补"
+            cards.append(
+                '<article class="off-card" data-id="{sid}" data-status="{status}">'
+                '{media}<div class="off-top"><span class="off-badge">{label}</span>'
+                '<span class="off-cat">{category}</span>'
+                '{pending}</div>'
+                '<h3 class="off-name">{name}</h3>'
+                '<p class="off-place">{city}{district}</p>'
+                '<p class="off-reason">{reason}</p>'
+                '<p class="off-source">来源：{source}</p>'
+                "</article>".format(
+                    sid=esc(spot.get("id")),
+                    status=esc(status),
+                    label=esc(title),
+                    category=esc(spot.get("category")),
+                    pending='<span class="off-pending">口碑待补</span>' if pending else "",
+                    media=media,
+                    name=esc(spot.get("name")),
+                    city=esc(spot.get("city")),
+                    district=" · " + esc(spot.get("district")) if spot.get("district") else "",
+                    reason=esc(spot.get("status_reason") or spot.get("status_note")),
+                    source=source_html,
+                )
+            )
+        blocks.append(
+            '<div class="off-group">'
+            '<h3 class="off-group-t">{title}<span>{n}</span></h3>'
+            '<p class="off-group-hint">{hint}</p>'
+            '<div class="off-grid">{cards}</div></div>'.format(
+                title=esc(title), n=len(items), hint=esc(hint), cards="\n".join(cards)
             )
         )
     return """
@@ -481,10 +543,8 @@ def render_off_section(spots):
     <span class="stage-rule" aria-hidden="true"></span>
     <span class="off-count">{} 个 · 不可勾选</span></div>
   <p class="off-note">以下景点本季关闭或与本次行程不匹配，灰阶展示，不参与筛选与门票合计。</p>
-  <div class="off-grid">
 {}
-  </div>
-</section>""".format(len(spots), "\n".join(cards))
+</section>""".format(len(spots), "\n".join(blocks))
 
 
 def build_page(data, image_base, quality):
@@ -512,11 +572,18 @@ def build_page(data, image_base, quality):
     )
 
     cards = "\n".join(render_card(spot, image_base, quality) for spot in open_spots)
-    off_html = render_off_section(off_spots)
+    off_html = render_off_section(off_spots, image_base, quality)
     built = date.today().isoformat()
     foot_stats = "{} · 共 {} 个可勾选景点".format(esc(area), len(open_spots))
     if off_spots:
-        foot_stats += " · {} 个冬季关闭 / 不适用".format(len(off_spots))
+        closed_n = sum(1 for s in off_spots if str(s.get("status")) == "closed")
+        na_n = len(off_spots) - closed_n
+        parts = []
+        if closed_n:
+            parts.append("{} 个冬季关闭".format(closed_n))
+        if na_n:
+            parts.append("{} 个不适用".format(na_n))
+        foot_stats += " · " + " · ".join(parts)
 
     app = {
         "people": people,
@@ -755,6 +822,7 @@ CSS = r"""
   .tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
   .tag{font-size:10.5px; letter-spacing:.1em; color:#a9cbe0; border:1px solid rgba(143,216,255,.24); border-radius:2px; padding:1px 7px}
   .tag-cat{color:#04131f; background:rgba(143,216,255,.8); border-color:transparent; font-weight:600}
+  .tag-pending{color:#2a1708; background:#ffb16b; border-color:transparent; font-weight:600; letter-spacing:.06em}
   .name{margin:0 0 8px; font-family:var(--serif); font-weight:700; font-size:clamp(21px,4.6vw,25px); line-height:1.25; letter-spacing:.01em; color:#f2f8fc}
   .sum{margin:0; font-size:13.5px; line-height:1.75; color:#b7cddd}
 
@@ -778,6 +846,7 @@ CSS = r"""
   .verdict{margin-top:16px; padding:12px 13px; background:rgba(143,216,255,.05); border-left:2px solid var(--ice-2)}
   .verdict-head{display:flex; align-items:center; gap:8px; margin:0 0 6px; font-size:9.5px; letter-spacing:.2em; color:var(--muted)}
   .conf{padding:0 5px; font-size:9.5px; letter-spacing:.06em; color:var(--ice); border:1px solid rgba(143,216,255,.3); border-radius:2px}
+  .badge-pending{padding:1px 6px; font-size:9px; letter-spacing:.08em; color:#2a1708; background:#ffb16b; border-radius:2px; font-weight:600}
   .conf-mid{color:var(--amber); border-color:rgba(255,206,143,.32)}
   .conf-low{color:var(--warn); border-color:rgba(255,159,138,.36)}
   .conclusion{margin:0; font-size:13px; line-height:1.65; color:#e2eff8}
@@ -816,6 +885,11 @@ CSS = r"""
   .evi-link:hover{color:#fff}
   .detail-concl{margin-top:10px !important; color:#dbeaf6 !important}
   .detail-concl b{margin-right:6px; font-size:10px; font-weight:600; letter-spacing:.1em; color:var(--ice)}
+  .pending-note{margin:0 0 10px; padding:9px 11px; font-size:11.5px; line-height:1.7; color:#f0d3b4; background:rgba(255,177,107,.08); border-left:2px solid #ffb16b}
+  .layer-list{list-style:none; margin:0 0 4px; padding:0}
+  .layer-item{padding:8px 0; border-top:1px solid var(--line)}
+  .layer-head{display:flex; flex-wrap:wrap; gap:4px 10px; margin:0 0 3px; font-size:10px; letter-spacing:.06em; color:var(--muted)}
+  .layer-sum{margin:0 0 4px; font-size:11.8px; line-height:1.65; color:#a9c0d2}
   .dim-notes{margin:0 0 10px; padding:0; display:grid; gap:6px}
   .dim-note{display:grid; grid-template-columns:96px 1fr; gap:8px; padding-top:5px; font-size:11.5px; border-top:1px solid rgba(150,196,226,.08)}
   .dim-note dt{font-size:11px; letter-spacing:.04em; color:var(--muted)}
@@ -833,15 +907,22 @@ CSS = r"""
   .off-section .stage-head{margin-bottom:6px}
   .off-count{margin-left:auto; font-size:11px; letter-spacing:.04em; color:var(--muted)}
   .off-note{margin:0 0 16px; font-size:11.5px; color:var(--muted)}
+  .off-group + .off-group{margin-top:26px}
+  .off-group-t{margin:0 0 2px; font-family:var(--serif); font-weight:700; font-size:14px; color:#cfdde8}
+  .off-group-t span{margin-left:7px; font-family:var(--sans); font-weight:400; font-size:10px; letter-spacing:.1em; color:var(--muted)}
+  .off-group-hint{margin:0 0 12px; font-size:10.5px; color:#7f97a9}
   .off-grid{display:grid; grid-template-columns:1fr; gap:14px}
   @media (min-width:760px){.off-grid{grid-template-columns:1fr 1fr}}
   .off-card{
     padding:16px 18px 15px; border:1px dashed rgba(150,196,226,.24); border-radius:4px;
     background:rgba(255,255,255,.018); filter:grayscale(1); opacity:.8; cursor:default;
   }
-  .off-top{display:flex; align-items:center; gap:8px; margin-bottom:8px}
+  .off-media{aspect-ratio:16/10; margin:-4px 0 13px; overflow:hidden; border-radius:2px; background:#0d2133}
+  .off-media img{display:block; width:100%; height:100%; object-fit:cover}
+  .off-top{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px}
   .off-badge{padding:2px 7px; font-size:10px; letter-spacing:.14em; color:#c3d2de; border:1px solid rgba(200,214,226,.4); border-radius:2px}
   .off-cat{font-size:10px; letter-spacing:.1em; color:var(--muted)}
+  .off-pending{padding:1px 6px; font-size:9px; letter-spacing:.06em; color:#f3ddc4; background:rgba(255,177,107,.28); border-radius:2px}
   .off-name{margin:0 0 4px; font-family:var(--serif); font-weight:700; font-size:19px; color:#dbe5ee}
   .off-place{margin:0 0 8px; font-size:11px; letter-spacing:.06em; color:var(--muted)}
   .off-reason{margin:0 0 8px; font-size:12.5px; line-height:1.7; color:#aebfcd}

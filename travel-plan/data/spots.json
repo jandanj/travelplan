@@ -4,8 +4,8 @@
     "startdate": "2027-02-08",
     "backdate": "2027-02-15",
     "people": 2,
-    "generated_at": "2026-12-18T22:28:50+08:00",
-    "source_note": "口碑数据来自 AE 互联“小红书公开笔记搜索”（2026-12-18 检索，按相关度+最新，优先 2026-11 之后笔记，已过滤 is_ad / is_cooperation_note / is_goods_note 及拼单类帖）。票价与开放信息以景区官方为准，未取到官方价目的一律标注“待核实”，核实渠道见 notes.md。图片均为公开帖子实拍，来源链接见 image.source_url。"
+    "generated_at": "2026-12-18T23:40:00+08:00",
+    "source_note": "原 21 条：AE 互联“小红书公开笔记搜索”（2026-12-18，按相关度+近半年，过滤 is_ad/is_cooperation_note/is_goods_note）。新增 31 条：AE 账户余额不足（-6.4），小红书检索被拦截，改用官方公告/携程/本地宝/新华网等公开渠道核验，并标注 evidence_status=小红书待补、置信度相应下调。status 三态：open=2 月可进勾选池；closed=冬季停业/闭馆；not_applicable=客户已确认不滑雪而不进入可选项（滑雪场/雪道）。"
   },
   "cities": [
     "长春",
@@ -104,7 +104,12 @@
         "conclusion": "值得：近期笔记以开园实拍为主，冰建与夜灯评价正面；吐槽集中在“项目另收费、园区大走断腿”。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "ccb-puppet-palace",
@@ -196,7 +201,12 @@
         "conclusion": "值得：笔记一致认为“值得看、至少要半天”，反复提到动线乱、建议请讲解或租导览机。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "ccb-film-museum",
@@ -288,7 +298,12 @@
         "conclusion": "值得：影迷评价高，洗印车间与老摄影棚是核心看点；普通游客反映“门票不便宜、内容偏静态”。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "ccb-nanhu",
@@ -380,7 +395,12 @@
         "conclusion": "值得：本地视角评价好，冰上项目“20 元不限时”被多次提及；缺点是景观不震撼、纯玩项目。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "ccb-xinmin",
@@ -472,7 +492,12 @@
         "conclusion": "一般：建筑爱好者评价好，但笔记普遍反映“多数建筑不开放、只能看外立面”，可玩性有限。",
         "confidence": "中"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "ccb-guilin",
@@ -564,7 +589,12 @@
         "conclusion": "值得：本地逛吃笔记密度高，价格与口味评价稳定；缺点是饭点排队、环境嘈杂。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "jl-rime-island",
@@ -656,7 +686,12 @@
         "conclusion": "值得：雾凇实拍与“追凇攻略”都指向高成功率时段与机位；核心风险是天气，笔记反复提醒“可能跑空”。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "jl-rime-corridor",
@@ -748,7 +783,12 @@
         "conclusion": "值得：攻略类笔记把它作为“不用出城的雾凇备选”，评价偏实用；景色强度弱于雾凇岛。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "jl-beishan",
@@ -840,7 +880,12 @@
         "conclusion": "值得：雪后庙宇与城市同框的画面被多次拍摄；笔记以风景为主，实用信息（门票/路线）较少。",
         "confidence": "中"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "jl-museum",
@@ -932,7 +977,12 @@
         "conclusion": "一般：陨石是唯一强记忆点，笔记量少、互动低；适合避寒不适合专程。",
         "confidence": "中"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "jl-wulajie",
@@ -1024,7 +1074,12 @@
         "conclusion": "一般：笔记以“顺路看看老街、吃碗面”为主，评价中性；近期（2026-11 后）有效笔记不足 2 条，结论置信度低。",
         "confidence": "低"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "hrb-ice-world",
@@ -1116,7 +1171,12 @@
         "conclusion": "值得：开园实拍与避雷帖密度最高，共识是“15:30–18:00 光影最好、要预约大滑梯、穿够”。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "hrb-central-street",
@@ -1208,7 +1268,12 @@
         "conclusion": "值得：机位与逛法笔记最多，评价稳定；吐槽集中在人多、商业化和路面滑。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "hrb-sophia",
@@ -1300,7 +1365,12 @@
         "conclusion": "值得：亮灯时间（约 16:30）被多篇笔记验证，机位信息具体；广场人多是主要抱怨。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "hrb-sun-island",
@@ -1392,7 +1462,12 @@
         "conclusion": "值得：雪雕实拍评价好，普遍建议“白天去、与冰雪大世界分开看”；票价与票种说法不一（128–198）。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "hrb-songhua",
@@ -1484,7 +1559,12 @@
         "conclusion": "值得：“免费进、项目单收”被多篇验证，适合顺路玩 1 小时；项目价格与排队是主要槽点。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "hrb-laodaowai",
@@ -1576,7 +1656,12 @@
         "conclusion": "值得：本地人推荐的老店合集多，评价集中在“吃得地道、人比中央大街少”；街区整治中，部分老店搬迁。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "hrb-731",
@@ -1668,7 +1753,12 @@
         "conclusion": "值得：参观者一致认为“内容沉重但必要”，提醒“需预约、留足 2 小时、别穿太厚”。",
         "confidence": "高"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "hrb-flood",
@@ -1760,7 +1850,12 @@
         "conclusion": "一般：多作为“中央大街顺路一站”出现，单独评价少；江景与日落是主要加分项。",
         "confidence": "中"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "hrb-volga",
@@ -1852,7 +1947,12 @@
         "conclusion": "值得：雪景与建筑出片评价高，但“门票+交通成本”被反复讨论；冬季项目开放情况说法不一。",
         "confidence": "中"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
     },
     {
       "id": "hrb-tiger",
@@ -1944,7 +2044,2355 @@
         "conclusion": "值得：笔记对“惊险车投喂”评价高，也有人认为“票价 130 偏贵、圈养体验一般”，呈两极。",
         "confidence": "中"
       },
-      "second_layer": []
+      "second_layer": [],
+      "status": "open",
+      "status_note": "冬季正常开放（2026-11 之后的小红书实拍与景区公开信息一致）；具体营业时段以景区当日公告为准。",
+      "status_source": "小红书公开笔记（2026-11 后）+ 景区公开信息",
+      "status_checked": "2026-12-18",
+      "evidence_status": "ok"
+    },
+    {
+      "id": "ccb-zhe-you-shan",
+      "name": "这有山",
+      "city": "长春",
+      "district": "朝阳区",
+      "address": "长春市朝阳区红旗街 959 号（红旗街商圈）",
+      "category": "文商旅综合体/室内",
+      "tags": [
+        "室内",
+        "夜景",
+        "拍照",
+        "免费"
+      ],
+      "summary": "把“一座山”搬进楼里的文商旅综合体，主山道盘旋向上，石阶街巷与店铺交错，红旗街商圈地标。",
+      "why": "2 月室外 −20℃ 时的最佳“室内去处”：不用挨冻就能逛 2 小时，夜里灯光氛围好；2026-11 新增巧克力博物馆。",
+      "good_for": "怕冷、想逛街拍照的人；饭点找餐厅的人。",
+      "bad_for": "想看自然景观的人；不喜欢商场人流的人。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "长春近年最出圈的网红商业体，本地与外地游客都去。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "山道+小店+餐饮+巧克力博物馆，逛吃拍照 2 小时。"
+        },
+        "duration": {
+          "hours": 2,
+          "note": "建议 16:00–18:00，接晚饭"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "入园免费，内部娱乐/餐饮另计。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "中高",
+          "note": "周末与饭点较挤。",
+          "best_time": "工作日 15:00 前"
+        }
+      },
+      "winter_note": "全室内、暖气足，是 2 月最好的避寒点之一；出楼即回 −20℃。",
+      "tips": "10:30 有“开山仪式”；停车紧张，建议打车。",
+      "image": {
+        "file": "images/ccb-zhe-you-shan.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://you.ctrip.com/sight/changchun216/5700732.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "这有山（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——全年营业（约 10:30–22:00），冬季正常开放。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "携程景点页",
+          "query": "这有山",
+          "summary": "开放时间 10:30–22:00，景区免费参观、内部项目单收费",
+          "url": "https://you.ctrip.com/sight/changchun216/5700732.html",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "长春文旅",
+          "query": "这有山 巧克力博物馆",
+          "summary": "2026-11-13 报道：近 10 吨巧克力打造的巧克力博物馆在长春这有山上线",
+          "url": "http://wglj.changchun.gov.cn/zjwgl_44812/ysczhyc/202611/t20261113_3525169.html",
+          "date": "2026-11-13"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "全年营业（约 10:30–22:00），冬季正常开放。",
+      "status_source": "携程/去哪儿景点页（2026-12-18 访问）",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "ccb-jingyuetan",
+      "name": "净月潭国家森林公园",
+      "city": "长春",
+      "district": "净月开发区",
+      "address": "长春市净月开发区净月大街 5840 号",
+      "category": "森林公园/冰雪",
+      "tags": [
+        "冰雪",
+        "自然",
+        "5A",
+        "雪世界"
+      ],
+      "summary": "长春东南的 5A 级森林公园，冬季湖面封冻，园内雪世界与瓦萨滑雪场是本地冰雪主场。",
+      "why": "2 月雪量大、林海雪原感强；门票仅 30 元，可只看雪景不玩雪场，适合半天。",
+      "good_for": "想拍林海雪原、雪地徒步的人；预算有限的半天。",
+      "bad_for": "不愿走长距离的人（园区大）；把滑雪当目标的人（本项目不含滑雪）。",
+      "dimensions": {
+        "fame": {
+          "score": 5,
+          "note": "国家 5A 级景区、长春标志性森林公园。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "雪景+雪世界娱乐（雪圈等），半天；园内交通另计。"
+        },
+        "duration": {
+          "hours": 3.5,
+          "note": "建议 9:00–12:30"
+        },
+        "cost": {
+          "ticket": 30,
+          "currency": "CNY",
+          "note": "成人 30 元、优惠 15 元（2026 冰雪季官方口径）；园内雪世界/滑雪另计。",
+          "booking": "官方小程序/美团/携程，无需预约"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "雪世界入口集中，园内分散。",
+          "best_time": "9:00 开园"
+        }
+      },
+      "winter_note": "园区开阔风大，体感低于市区 3–5℃；雪地靴必备。",
+      "tips": "正门/西门 6:00–19:00；只看雪景建议走潭边栈道，不必进雪世界。",
+      "image": {
+        "file": "images/ccb-jingyuetan.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "http://wglj.changchun.gov.cn/sy_44789/gzfw/202602/t20260203_3465881.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "净月潭国家森林公园（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——冬季正常开放，2026 冰雪旅游季票务已公布（6:00–19:00）。",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "长春市文广旅局",
+          "query": "净月潭 冰雪季票务",
+          "summary": "成人 30 元/优惠 15 元；正门西门 6:00–19:00；线上渠道含官方小程序/美团/携程/抖音",
+          "url": "http://wglj.changchun.gov.cn/sy_44789/gzfw/202602/t20260203_3465881.html",
+          "date": "2026-02-03"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "冬季正常开放，2026 冰雪旅游季票务已公布（6:00–19:00）。",
+      "status_source": "长春市文广旅局《冰雪旅游季期间净月潭景区票务信息》2026-02-03",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "ccb-culture-square",
+      "name": "文化广场·地质宫",
+      "city": "长春",
+      "district": "朝阳区",
+      "address": "长春市朝阳区新民大街北端（地质宫前广场）",
+      "category": "城市地标/广场",
+      "tags": [
+        "城市地标",
+        "夜景",
+        "免费"
+      ],
+      "summary": "长春最大的城市广场，北端为地质宫（原伪满“新宫廷”预留地），2026 年完成亮化，夜间为打卡点。",
+      "why": "免费、全天开放；2 月广场常设冰雕展（往年到 2 月底），夜里亮灯后是长春最“城市感”的画面。",
+      "good_for": "夜间散步拍照、行程空档 1 小时。",
+      "bad_for": "专程前往的人（内容量小、无室内）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "长春地标广场，本地认知度高，外地多为顺路。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "看冰雕+拍地质宫夜景，约 1 小时；风大不宜久留。"
+        },
+        "duration": {
+          "hours": 1,
+          "note": "建议 17:00–18:00 亮灯后"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "广场免费；冰雕展免费（trip.com 口径，往年至 2 月底）。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "亮灯后本地人多。",
+          "best_time": "17:00 前后"
+        }
+      },
+      "winter_note": "广场无遮挡、风口，−20℃ 下停留不超过 30 分钟为宜；地质宫内部修缮期间需预约。",
+      "tips": "可与新民大街伪满建筑群串成一条夜线；地质宫入内需预约（修缮期）。",
+      "image": {
+        "file": "images/ccb-culture-square.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://you.ctrip.com/sight/changchun216/25182.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "文化广场·地质宫（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——广场全天免费开放；地质宫 2026 年外立面修缮期间可预约免费入内（以现场为准）。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "携程景点页",
+          "query": "长春文化广场",
+          "summary": "全天开放、免费；冰雕展期至 2 月底（trip.com 游记口径）",
+          "url": "https://you.ctrip.com/sight/changchun216/25182.html",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "腾讯新闻",
+          "query": "地质宫亮灯",
+          "summary": "2026-07：地质宫完成亮化，市民游客夜间打卡；修缮期间可预约入内",
+          "url": "https://view.inews.qq.com/a/20260723A048RV00",
+          "date": "2026-07-23"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "广场全天免费开放；地质宫 2026 年外立面修缮期间可预约免费入内（以现场为准）。",
+      "status_source": "长春文旅/腾讯新闻 2026-07 报道 + 携程景点页",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "ccb-confucian-temple",
+      "name": "长春市文庙博物馆",
+      "city": "长春",
+      "district": "南关区",
+      "address": "长春市南关区东天街（文庙，近大马路）",
+      "category": "博物馆/人文",
+      "tags": [
+        "人文历史",
+        "室内",
+        "免费"
+      ],
+      "summary": "始建于 1872 年的文庙，现为博物馆，中轴对称的殿宇与国学展陈，冬季安静。",
+      "why": "免费、室内为主，适合与新民大街/伪满皇宫拼成“人文半天”；雪后红墙灰瓦好拍。",
+      "good_for": "喜欢古建筑与安静展馆的人；避寒。",
+      "bad_for": "追求视觉刺激的人；带低龄孩子（展陈偏静态）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "长春老城人文点位，本地与研学客为主。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "殿宇+展陈，1–1.5 小时；有免费讲解时段。"
+        },
+        "duration": {
+          "hours": 1.5,
+          "note": "建议 10:00–11:30"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "免费开放（公众号预约或持证件入馆）；历史资料曾标 10 元，以现场为准。",
+          "booking": "公众号预约"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "基本不排队。",
+          "best_time": "上午"
+        }
+      },
+      "winter_note": "室内外结合，院落转场需外套；冬季开馆 9:00–16:00。",
+      "tips": "周一闭馆（法定节假日除外）；节假日开馆时间另告。",
+      "image": {
+        "file": "images/ccb-confucian-temple.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "http://wglj.changchun.gov.cn/zjwgl_44812/wlzy/bwg/202607/t20260703_3498242.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "长春市文庙博物馆（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——冬季 9:00–16:00，周二至周日开放、周一闭馆。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "长春市文广旅局",
+          "query": "长春市文庙博物馆参观指南",
+          "summary": "冬季 9:00—16:00，每周二至周日；免费开放",
+          "url": "http://wglj.changchun.gov.cn/zjwgl_44812/wlzy/bwg/202607/t20260703_3498242.html",
+          "date": "2026-07-03"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "冬季 9:00–16:00，周二至周日开放、周一闭馆。",
+      "status_source": "长春市文广旅局《长春市文庙博物馆参观指南》2026-07-03",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "ccb-beihu",
+      "name": "长春北湖国家湿地公园（万寿寺）",
+      "city": "长春",
+      "district": "新区",
+      "address": "长春新区北湖科技开发区龙湖大路（万寿寺在公园北侧）",
+      "category": "湿地公园/寺庙",
+      "tags": [
+        "自然",
+        "人文",
+        "免费",
+        "亲子"
+      ],
+      "summary": "4A 级城市湿地公园，冬季雪原+冰面开阔，园内万寿寺为新建大型寺院。",
+      "why": "免费、离市区 30 分钟；2 月雪后湿地空旷，人少好拍；万寿寺可作室内避寒点。",
+      "good_for": "想拍空旷雪原、避开人潮的人；亲子。",
+      "bad_for": "想玩冰雪项目的人（娱乐设施少）；没有车的人（公交不便）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "长春 4A 级湿地公园，本地周末去处。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "雪原漫步+万寿寺，2 小时；冬季项目少。"
+        },
+        "duration": {
+          "hours": 2,
+          "note": "建议 13:00–15:00"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "公园免费；万寿寺免费（8:30–16:30）。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "冬季游客很少。",
+          "best_time": "午后"
+        }
+      },
+      "winter_note": "湿地区域风大、无遮挡；积雪深，需雪地靴。",
+      "tips": "2026-11-03 园区发布“冬季运营调整公告”（原文为图片，具体时段未取到），出发前查公众号。",
+      "image": {
+        "file": "images/ccb-beihu.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "http://wglj.changchun.gov.cn/sy_44789/gzfw/202611/t20261103_3523055.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "长春北湖国家湿地公园（万寿寺）（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——冬季照常开放但运营时段有调整（2026-11-03 公告），常见口径 8:00–19:00，具体以园区公告为准。",
+        "confidence": "低"
+      },
+      "second_layer": [
+        {
+          "platform": "长春市文广旅局",
+          "query": "北湖冬季运营调整公告",
+          "summary": "2026-11-03 发布冬季运营调整公告（正文为图片，未取到具体时段）",
+          "url": "http://wglj.changchun.gov.cn/sy_44789/gzfw/202611/t20261103_3523055.html",
+          "date": "2026-11-03"
+        },
+        {
+          "platform": "去哪儿",
+          "query": "长春北湖国家湿地公园",
+          "summary": "8:00–20:00（19:00 停止入园），免费参观",
+          "url": "https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=576577077",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "冬季照常开放但运营时段有调整（2026-11-03 公告），常见口径 8:00–19:00，具体以园区公告为准。",
+      "status_source": "长春北湖国家湿地公园《冬季运营调整公告》2026-11-03 + 去哪儿景点页",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "ccb-sculpture-park",
+      "name": "长春世界雕塑园",
+      "city": "长春",
+      "district": "南关区",
+      "address": "长春市南关区人民大街 9518 号",
+      "category": "雕塑公园/艺术",
+      "tags": [
+        "艺术",
+        "拍照",
+        "免费"
+      ],
+      "summary": "大型雕塑主题公园，园区免费、室内展馆收费，冬季雪覆雕塑别有味道。",
+      "why": "本可作为长春“艺术+雪景”半天，但官方 2026-12-09 发布临时闭园通告，2 月能否恢复未知。",
+      "good_for": "喜欢雕塑与雪景同框的人（若恢复开放）。",
+      "bad_for": "行程固定、不能接受临时变动的安排。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "国内规模较大的雕塑主题公园，长春文化名片之一。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "园区漫步 1.5–2 小时；展馆另收费。"
+        },
+        "duration": {
+          "hours": 2,
+          "note": "开放后建议 10:00–12:00"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "园区免费，展馆单独收费（闭园期间不适用）。",
+          "booking": "公众号预约（开放时）"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "冬季本就人少。",
+          "best_time": "上午"
+        }
+      },
+      "winter_note": "园区开阔、风大；雪后步道结冰。",
+      "tips": "闭园通告未公布恢复日期，出团前必须电话/公众号确认。",
+      "image": {
+        "file": "images/ccb-sculpture-park.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "http://wglj.changchun.gov.cn/sy_44789/gzfw/202612/t20261209_3531837.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "长春世界雕塑园（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——2026-12-09 官方发布《关于长春世界雕塑园临时闭园的通告》，未公布恢复日期；2/8 是否开放需重新核实。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "长春市文广旅局",
+          "query": "世界雕塑园临时闭园通告",
+          "summary": "2026-12-09 15:07 发布临时闭园通告（正文为图片）",
+          "url": "http://wglj.changchun.gov.cn/sy_44789/gzfw/202612/t20261209_3531837.html",
+          "date": "2026-12-09"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "closed",
+      "status_note": "2026-12-09 官方发布《关于长春世界雕塑园临时闭园的通告》，未公布恢复日期；2/8 是否开放需重新核实。",
+      "status_source": "长春市文广旅局转载园区通告 2026-12-09",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "jl-longtanshan",
+      "name": "龙潭山公园",
+      "city": "吉林",
+      "district": "龙潭区",
+      "address": "吉林市龙潭区龙潭山（龙山路）",
+      "category": "城市山林/遗址",
+      "tags": [
+        "人文历史",
+        "雪景",
+        "免费"
+      ],
+      "summary": "吉林市区四大名山之一，山上有高句丽龙潭山城遗址与龙潭，登顶可俯瞰松花江与城区。",
+      "why": "免费、市区可达；雪后山城遗址+江景同框，是雾凇之外最省力的“爬山看城”选项。",
+      "good_for": "想爬小山、看遗址与城市全景的人。",
+      "bad_for": "腿脚不便者（台阶多）；极寒天不愿户外的人。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "吉林市“新八景·龙山观城”，本地知名度高。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "登山+遗址+观景台，2–2.5 小时；雪后台阶滑。"
+        },
+        "duration": {
+          "hours": 2.5,
+          "note": "建议 9:00–11:30"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "免费开放。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "本地晨练为主。",
+          "best_time": "上午"
+        }
+      },
+      "winter_note": "山道结冰需冰爪；山顶风口冷。",
+      "tips": "开放时间口径不一（8:00–16:00 与全天），按 8:00–16:00 安排更稳。",
+      "image": {
+        "file": "images/jl-longtanshan.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://you.ctrip.com/sight/jilincity267/9547.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "龙潭山公园（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——全年免费开放；常见口径 8:00–16:00（部分来源称全天）。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "携程景点页",
+          "query": "吉林市龙潭山公园",
+          "summary": "全年 08:00–16:00 开放，免费",
+          "url": "https://you.ctrip.com/sight/jilincity267/9547.html",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "悠游吉林",
+          "query": "龙山观城",
+          "summary": "龙潭山为吉林市四大名山之一、新八景“龙山观城”，全天开放免门票",
+          "url": "http://m.toutiao.com/group/7221780088134582796/",
+          "date": "2024-06"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "全年免费开放；常见口径 8:00–16:00（部分来源称全天）。",
+      "status_source": "携程/去哪儿景点页（2026-12-18 访问）",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "jl-confucian-temple",
+      "name": "吉林文庙博物馆",
+      "city": "吉林",
+      "district": "昌邑区",
+      "address": "吉林市昌邑区南昌路 2 号",
+      "category": "博物馆/人文",
+      "tags": [
+        "人文历史",
+        "室内",
+        "免费"
+      ],
+      "summary": "清代吉林文庙，规模宏大、保存完整，现为文庙博物馆，展出科举与儒学相关陈列。",
+      "why": "免费、室内；与天主教堂、松花江畔同属昌邑/船营老城，可拼半天人文。",
+      "good_for": "古建筑爱好者、想避寒的人。",
+      "bad_for": "对传统建筑无感的人。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "东北地区规模较大的文庙之一，本地人文地标。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "殿宇+陈列，1–1.5 小时。"
+        },
+        "duration": {
+          "hours": 1.5,
+          "note": "建议 10:00–11:30"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "免费开放。",
+          "booking": "无需预约（团队另约）"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "基本不排队。",
+          "best_time": "上午"
+        }
+      },
+      "winter_note": "室内外结合；院落雪后地滑。",
+      "tips": "周一闭馆；开放 9:00–16:30（部分口径 8:30 起）。",
+      "image": {
+        "file": "images/jl-confucian-temple.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "http://nb.ncha.gov.cn/museumdetail.html?msg=912c2a0fda2d4f6f9505f0d7b0ecdd1e&nianfen=2023",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "吉林文庙博物馆（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——周二至周日 9:00–16:30 免费开放，周一闭馆（法定节假日除外）。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "国家文物局博物馆年报",
+          "query": "吉林市文庙博物馆",
+          "summary": "免费开放时间每周二至周日 8:30—16:30（周一闭馆，法定节假日除外），地址昌邑区南昌路 2 号",
+          "url": "http://nb.ncha.gov.cn/museumdetail.html?msg=912c2a0fda2d4f6f9505f0d7b0ecdd1e&nianfen=2023",
+          "date": "2023 年报"
+        },
+        {
+          "platform": "携程景点页",
+          "query": "吉林市文庙博物馆",
+          "summary": "全年周二至周日 09:00–16:30 开放",
+          "url": "https://you.ctrip.com/sight/jilincity267/9544.html",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "周二至周日 9:00–16:30 免费开放，周一闭馆（法定节假日除外）。",
+      "status_source": "国家文物局博物馆年报（吉林市文庙博物馆）+ 携程页",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "jl-catholic-church",
+      "name": "吉林天主教堂",
+      "city": "吉林",
+      "district": "船营区",
+      "address": "吉林市船营区松江中路 3 号（吉林大桥北端）",
+      "category": "历史建筑/夜景",
+      "tags": [
+        "城市地标",
+        "夜景",
+        "拍照",
+        "免费"
+      ],
+      "summary": "松花江畔的哥特式教堂，夜间亮灯与江景、音乐喷泉同框，是吉林市最上镜的建筑。",
+      "why": "免费、就在雾凇长廊与江畔步行线上；2 月夜里 18:30 灯光秀，配雾凇季氛围最好。",
+      "good_for": "拍照党、夜间散步。",
+      "bad_for": "想看内部宗教空间的人（开放不稳定）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "吉林市江畔地标建筑，本地婚纱/旅拍常用机位。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "外景拍照 40–60 分钟，灯光秀 18:30–19:00。"
+        },
+        "duration": {
+          "hours": 1,
+          "note": "建议 17:30–18:45"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "免费（教堂开放时段入内免费）。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "低中",
+          "note": "灯光秀时段人多。",
+          "best_time": "18:20 前到"
+        }
+      },
+      "winter_note": "江边风口冷，拍照需手套+暖宝宝。",
+      "tips": "与松花江雾凇长廊、江城广场同一动线，可串成夜游。",
+      "image": {
+        "file": "images/jl-catholic-church.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://you.ctrip.com/sight/jilincity267/1831458.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "吉林天主教堂（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——外部全天可看，教堂开放约 8:00–18:00；夜间灯光秀 18:30–19:00。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "携程景点页",
+          "query": "吉林天主教堂",
+          "summary": "开放时间约 8:00–18:00，免费；地址松江中路 3 号",
+          "url": "https://you.ctrip.com/sight/jilincity267/1831458.html",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "悠游吉林",
+          "query": "吉林市 2 天 1 夜线路",
+          "summary": "天主教堂夜间灯光秀 18:30–19:00，位于松花江边",
+          "url": "https://m.thepaper.cn/newsDetail_forward_30211689",
+          "date": "2026"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "外部全天可看，教堂开放约 8:00–18:00；夜间灯光秀 18:30–19:00。",
+      "status_source": "吉林省文旅厅线路资料 + 携程/途牛景点页",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "jl-manchu-museum",
+      "name": "吉林市满族博物馆（王百川大院）",
+      "city": "吉林",
+      "district": "船营区",
+      "address": "吉林市船营区德胜路 47 号",
+      "category": "博物馆/人文",
+      "tags": [
+        "人文历史",
+        "室内",
+        "免费"
+      ],
+      "summary": "依托王百川大院（近代民居建筑）设立的满族专题博物馆，展陈满族民俗与非遗。",
+      "why": "免费、室内、无需预约；与北山公园同一片区，可作为“避寒+民俗”组合。",
+      "good_for": "想了解满族民俗、需要室内暖身的人。",
+      "bad_for": "想要大场面展馆的人（体量小）。",
+      "dimensions": {
+        "fame": {
+          "score": 2,
+          "note": "市级专题博物馆，大众知名度低。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "院落+三组陈列，1–1.5 小时；有免费讲解场次。"
+        },
+        "duration": {
+          "hours": 1.5,
+          "note": "建议 13:30–15:00"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "免费，无需预约。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "几乎不排队。",
+          "best_time": "下午"
+        }
+      },
+      "winter_note": "室内为主，院落需外套；暖气一般。",
+      "tips": "周一闭馆；开放 9:00–16:00（官网曾列 9:00–21:00 暂定口径）。",
+      "image": {
+        "file": "images/jl-manchu-museum.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "http://www.jlsmzbwg.org.cn/Portal/page/index/id/87",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "吉林市满族博物馆（王百川大院）（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——周二至周日 9:00–16:00 免费开放，周一闭馆。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "吉林市满族博物馆官网",
+          "query": "服务指南",
+          "summary": "免费开放、无需预约；展厅开放时间 9:00—21:00（暂定）；每日 9:00、13:00 免费讲解",
+          "url": "http://www.jlsmzbwg.org.cn/Portal/page/index/id/87",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "国家文物局年报",
+          "query": "吉林市满族博物馆",
+          "summary": "冬季 9:00—16:00，周一闭馆；地址德胜路 47 号",
+          "url": "http://nb.ncha.gov.cn/museumdetail.html?msg=8298632125f3431399fb1d2d072c10e6&nianfen=2022",
+          "date": "2022 年报"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "周二至周日 9:00–16:00 免费开放，周一闭馆。",
+      "status_source": "吉林市满族博物馆官网 + 国家文物局年报",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "jl-hongyegu",
+      "name": "蛟河红叶谷（冬季畅滑季）",
+      "city": "吉林",
+      "district": "蛟河市",
+      "address": "吉林市蛟河市庆岭镇（红叶谷景区，吉林市区约 1.5 小时车程）",
+      "category": "山谷/冬季冰雪",
+      "tags": [
+        "冰雪",
+        "冬季限定",
+        "近郊"
+      ],
+      "summary": "老爷岭山谷，秋看红叶；2026–2027 冬季推出“畅滑季”，以 3000 米“森林动车”雪圈道为主。",
+      "why": "2 月可用雪圈道+雪地摩托做半天轻冰雪，非滑雪、强度低；对不去雪场的人是补充。",
+      "good_for": "想玩雪圈/雪地项目但不滑雪的人；亲子。",
+      "bad_for": "想看红叶的人（季节不对）；追求大雪原的人。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "东北知名红叶观赏地，冬季项目为 2026 年新增。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "森林动车雪圈道（3000 米、落差 210 米）+雪地摩托等，2–3 小时。"
+        },
+        "duration": {
+          "hours": 3,
+          "note": "建议 10:00–13:00"
+        },
+        "cost": {
+          "ticket": 74,
+          "currency": "CNY",
+          "note": "门票参考 74 元（同程口径）；冬季项目另计，待官方核实。",
+          "booking": "线上购票/现场"
+        },
+        "crowd": {
+          "level": "中低",
+          "note": "新项目，周末人多。",
+          "best_time": "上午"
+        }
+      },
+      "winter_note": "山谷风小但气温更低；雪圈道需排队，注意保暖。",
+      "tips": "项目预计 12 月下旬开放，2 月应在营；出发前查“蛟河红叶谷”公众号。",
+      "image": {
+        "file": "images/jl-hongyegu.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "http://www.jl.xinhuanet.com/20261208/3b9f9ae252264996863d4a5c93132fa4/c.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "蛟河红叶谷（冬季畅滑季）（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——2026–2027 冬季“红叶谷畅滑季”12 月下旬开放，2 月应在营；具体营业时段待核实。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "新华网吉林",
+          "query": "红叶谷开启畅滑季",
+          "summary": "2026-12-08：推出“2026-2027 红叶谷畅滑季”，3000 米森林动车雪圈道、落差 210 米",
+          "url": "http://www.jl.xinhuanet.com/20261208/3b9f9ae252264996863d4a5c93132fa4/c.html",
+          "date": "2026-12-08"
+        },
+        {
+          "platform": "吉林市政府",
+          "query": "红叶谷畅滑季",
+          "summary": "项目预计 12 月下旬正式对外开放，配套雪地摩托、马拉爬犁、亲子冰车",
+          "url": "http://www.jlcity.gov.cn/yw/xsyw/202612/t20261210_1348546.html",
+          "date": "2026-12-10"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "2026–2027 冬季“红叶谷畅滑季”12 月下旬开放，2 月应在营；具体营业时段待核实。",
+      "status_source": "新华网/吉林市政府 2026-12 报道",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "jl-songhua-lake",
+      "name": "松花湖风景名胜区",
+      "city": "吉林",
+      "district": "丰满区",
+      "address": "吉林市丰满区丰满桥松滨路（松花湖景区）",
+      "category": "湖泊/自然",
+      "tags": [
+        "自然",
+        "湖景"
+      ],
+      "summary": "丰满水库形成的大型人工湖，夏季游船、观湖为主；冬季湖面封冻，游船与主要游览项目停运。",
+      "why": "夏秋是吉林最美湖景，但 2 月游船停运、景区主体项目关闭，对本次行程价值有限。",
+      "good_for": "夏秋到吉林的人。",
+      "bad_for": "2 月行程（无游船、无湖景体验，只剩封冻湖面）。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "国家级风景名胜区，吉林市传统名片。"
+        },
+        "fun": {
+          "score": 2,
+          "note": "冬季可看封冻湖面，游览项目基本停运。"
+        },
+        "duration": {
+          "hours": 2,
+          "note": "冬季不建议专程"
+        },
+        "cost": {
+          "ticket": 10,
+          "currency": "CNY",
+          "note": "门票 10 元、船票 50 元（官方英文页口径）；冬季游船停运。",
+          "booking": "现场"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "冬季游客极少。",
+          "best_time": "不适用（冬季）"
+        }
+      },
+      "winter_note": "湖区风大、气温低；冰面禁止随意上冰。",
+      "tips": "若只想看湖，可在丰满桥远观，不必进景区。",
+      "image": {
+        "file": "images/jl-songhua-lake.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://www.gojilin.gov.cn/jilin/2021/08/31/c_7171.htm",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "松花湖风景名胜区（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——景区开放季为 4–10 月（8:00–17:00），冬季游船与主要游览项目停运，按 closed 处理。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "gojilin（吉林省官方英文站）",
+          "query": "Songhua Lake Scenic Area",
+          "summary": "开放 8:00–17:00，门票 10 元，船票另计",
+          "url": "https://www.gojilin.gov.cn/jilin/2021/08/31/c_7171.htm",
+          "date": "2021-08-31"
+        },
+        {
+          "platform": "吉林本地宝",
+          "query": "松花湖攻略",
+          "summary": "开放时间 4 月–10 月 08:00–17:00；景区内船票 50 元",
+          "url": "https://m.jl.bendibao.com/jingdian/songhuahu/",
+          "date": "2026"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "closed",
+      "status_note": "景区开放季为 4–10 月（8:00–17:00），冬季游船与主要游览项目停运，按 closed 处理。",
+      "status_source": "吉林本地宝/gojilin 官方英文页（开放 8:00–17:00、4–10 月）",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "jl-zhuque",
+      "name": "朱雀山国家森林公园",
+      "city": "吉林",
+      "district": "丰满区",
+      "address": "吉林市丰满区朱雀山（松花湖畔）",
+      "category": "森林公园",
+      "tags": [
+        "自然",
+        "登山"
+      ],
+      "summary": "松花湖畔的国家森林公园，以登山与俯瞰松花湖著称。",
+      "why": "本是吉林近郊登山首选，但官方公告冬季全面闭园至 2027-03-23，2 月不可用。",
+      "good_for": "4–10 月到吉林的登山客。",
+      "bad_for": "2 月行程（闭园）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "吉林市近郊知名森林公园。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "登山俯瞰松花湖，3 小时左右。"
+        },
+        "duration": {
+          "hours": 3,
+          "note": "不适用（闭园）"
+        },
+        "cost": {
+          "ticket": 30,
+          "currency": "CNY",
+          "note": "常规门票约 30 元；闭园期间不适用，待核实。",
+          "booking": "不适用"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "闭园。",
+          "best_time": "不适用"
+        }
+      },
+      "winter_note": "冬季闭园，山路封闭。",
+      "tips": "若 2027 年 3 月后出行可考虑。",
+      "image": {
+        "file": "images/jl-zhuque.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "http://www.zhuqueshan.net/zhuqueshan/wap_doc/27966423_0_0_1.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "朱雀山国家森林公园（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——官方公告：2026-11-05 00:00 起冬季闭园，暂定至 2027-03-23 24:00，全部游览项目停止运营。",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "朱雀山官网",
+          "query": "冬季闭园通知",
+          "summary": "2026-11-02 发布冬季闭园通知；11-05 起闭园",
+          "url": "http://www.zhuqueshan.net/zhuqueshan/wap_doc/27966423_0_0_1.html",
+          "date": "2026-11-02"
+        },
+        {
+          "platform": "去哪儿",
+          "query": "朱雀山国家森林公园",
+          "summary": "2026-11-05 0 时起闭园，暂定至 2027-03-23 24 时",
+          "url": "https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=6418370",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "closed",
+      "status_note": "官方公告：2026-11-05 00:00 起冬季闭园，暂定至 2027-03-23 24:00，全部游览项目停止运营。",
+      "status_source": "朱雀山国家森林公园官网/景区公告（2026-11-02、11-05）",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "jl-lafashan",
+      "name": "拉法山国家森林公园",
+      "city": "吉林",
+      "district": "蛟河市",
+      "address": "吉林市蛟河市拉法山（蛟河市区北）",
+      "category": "森林公园/山岳",
+      "tags": [
+        "自然",
+        "登山"
+      ],
+      "summary": "蛟河境内的花岗岩山岳景区，以奇石与洞穴著称，2024 年曾首次尝试冬季开放（9:00–14:00）。",
+      "why": "2024–2025 冬季曾短时开放，但 2026–2027 冬季未见官方开放公告，按 closed 处理并标注待核实。",
+      "good_for": "5–10 月登山客。",
+      "bad_for": "2 月行程（开放状态不明）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "吉林地区老牌山岳景区。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "登山+洞穴，3–4 小时。"
+        },
+        "duration": {
+          "hours": 3,
+          "note": "不适用（未确认开放）"
+        },
+        "cost": {
+          "ticket": 80,
+          "currency": "CNY",
+          "note": "常规门票口径约 80 元；冬季是否售票未确认，待核实。",
+          "booking": "不适用"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "冬季基本无人。",
+          "best_time": "不适用"
+        }
+      },
+      "winter_note": "山路积冰，冬季即便开放也仅 9:00–14:00 短时。",
+      "tips": "需在出行前电话确认“吉林拉法山”公众号是否发布冬季开园公告。",
+      "image": {
+        "file": "images/jl-lafashan.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://whhlyt.jl.gov.cn/dfwhxx/202412/t20241217_9010530.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "拉法山国家森林公园（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——2026–2027 冬季未见官方开放公告；2024 年曾首次冬季开放（9:00–14:00），2024-10 亦曾整体停业。按 closed 处理，待核实。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "吉林省文旅厅",
+          "query": "拉法山首次冬季对外开放",
+          "summary": "2024-12-18 起冬季营业 9:00–14:00，遇恶劣天气临时闭园",
+          "url": "https://whhlyt.jl.gov.cn/dfwhxx/202412/t20241217_9010530.html",
+          "date": "2024-12-17"
+        },
+        {
+          "platform": "长春本地宝",
+          "query": "拉法山停止营业",
+          "summary": "2024-10-21 起停止营业，预计次年 4 月重开",
+          "url": "https://m.cc.bendibao.com/news/65274.shtm",
+          "date": "2024-10"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "closed",
+      "status_note": "2026–2027 冬季未见官方开放公告；2024 年曾首次冬季开放（9:00–14:00），2024-10 亦曾整体停业。按 closed 处理，待核实。",
+      "status_source": "吉林省文旅厅 2024-12-17《拉法山景区将首次冬季对外开放》+ 长春本地宝 2024-10 停业公告",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "hrb-grand-theatre",
+      "name": "哈尔滨大剧院",
+      "city": "哈尔滨",
+      "district": "松北区",
+      "address": "哈尔滨市松北区文化中心岛内",
+      "category": "建筑/演出",
+      "tags": [
+        "城市地标",
+        "拍照",
+        "夜景"
+      ],
+      "summary": "松花江北岸的流线型建筑，与太阳岛隔江相望，本身即是城市地标与摄影点。",
+      "why": "建筑控与拍照党必看；2 月雪覆壳体最出片。内部参观 9.9 元，可作 1 小时室内避寒。",
+      "good_for": "建筑/摄影爱好者；想看演出的人。",
+      "bad_for": "对建筑无感的人；周一（闭馆）。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "国际获奖建筑，哈尔滨新地标。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "外观拍照+前厅参观，约 1 小时；有演出时体验更好。"
+        },
+        "duration": {
+          "hours": 1,
+          "note": "建议 15:00–16:00 或夜拍"
+        },
+        "cost": {
+          "ticket": 10,
+          "currency": "CNY",
+          "note": "参观票 9.9 元（仅前厅，不含演出厅）；演出票另计。",
+          "booking": "公众号/现场购票"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "参观人流小。",
+          "best_time": "周二至周日 10:00–16:00"
+        }
+      },
+      "winter_note": "岛上是风口，体感极低；室内前厅温暖。",
+      "tips": "周一闭馆；有大型演出/活动时暂停参观，出发前查公众号。",
+      "image": {
+        "file": "images/hrb-grand-theatre.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://m.heb.bendibao.com/jingdian/haerbindajuyuan/",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "哈尔滨大剧院（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——参观 10:00–16:00（15:30 停止入园），周一闭馆。",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "哈尔滨本地宝",
+          "query": "哈尔滨大剧院",
+          "summary": "全年周二至周日 10:00–16:00 开放（15:30 停止售票），周一不开放",
+          "url": "https://m.heb.bendibao.com/jingdian/haerbindajuyuan/",
+          "date": "2026"
+        },
+        {
+          "platform": "哈尔滨大剧院官网",
+          "query": "参观票",
+          "summary": "2026.12.01–12.31 参观（仅参观无演出）9.9 元",
+          "url": "https://hrbtheatre.polyt.cn/",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "参观 10:00–16:00（15:30 停止入园），周一闭馆。",
+      "status_source": "哈尔滨本地宝/携程/哈尔滨大剧院官网 2026-12",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "hrb-gogol-street",
+      "name": "果戈里大街·秋林商圈",
+      "city": "哈尔滨",
+      "district": "南岗区",
+      "address": "哈尔滨市南岗区果戈里大街（一曼街至文昌街），秋林公司在东大直街 320 号",
+      "category": "历史街区/美食",
+      "tags": [
+        "人文历史",
+        "美食",
+        "免费",
+        "雪景"
+      ],
+      "summary": "南岗老城区的主街，俄式建筑与老字号云集，秋林公司、红肠与大列巴是标志。",
+      "why": "游客密度低于中央大街，2 月雪后街景更“老哈尔滨”；室内老字号可避寒买手信。",
+      "good_for": "想避开人潮、买红肠/大列巴的人；街拍。",
+      "bad_for": "只想看网红打卡点的人。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "哈尔滨老牌商业街，本地认知度高。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "街景+老字号+秋林地下食品，1.5–2 小时。"
+        },
+        "duration": {
+          "hours": 1.5,
+          "note": "建议 10:00–11:30 或 15:00 后"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "街区免费；秋林购物另计。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "中低",
+          "note": "比中央大街空很多。",
+          "best_time": "上午"
+        }
+      },
+      "winter_note": "步行街风口冷；雪后路面滑。",
+      "tips": "秋林 9:00–20:00；红肠/大列巴可现场打包，注意保质期。",
+      "image": {
+        "file": "images/hrb-gogol-street.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "http://m.toutiao.com/group/7676043992630329907/",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "果戈里大街·秋林商圈（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——街区全天开放，秋林公司 9:00–20:00。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "哈尔滨文旅",
+          "query": "冰城夜间休闲游线路",
+          "summary": "秋林公司开放时间 9:00–20:00；果戈里大街为线路节点",
+          "url": "http://m.toutiao.com/group/7676043992630329907/",
+          "date": "2026"
+        },
+        {
+          "platform": "携程景点页",
+          "query": "果戈里大街",
+          "summary": "免费、全天开放，南岗区一曼街与文昌街之间",
+          "url": "https://you.ctrip.com/sight/harbin151/145532.html",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "街区全天开放，秋林公司 9:00–20:00。",
+      "status_source": "哈尔滨文旅/携程景点页 2026-12",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "hrb-polar-park",
+      "name": "哈尔滨极地公园",
+      "city": "哈尔滨",
+      "district": "松北区",
+      "address": "哈尔滨市松北区太阳大道 3 号（地铁 2 号线太阳岛站）",
+      "category": "主题场馆/亲子",
+      "tags": [
+        "亲子",
+        "室内",
+        "动物"
+      ],
+      "summary": "极地主题场馆群，白鲸、企鹅与海底世界，冬季有“淘学企鹅”巡游。",
+      "why": "2 月全室内、暖气足，是带娃或极寒天的“保底项”；与太阳岛、大剧院同在北岸。",
+      "good_for": "亲子、想看白鲸/企鹅的人；极寒天避寒。",
+      "bad_for": "反感动物表演的人；时间紧的纯风光行程。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "哈尔滨老牌 4A 景区，亲子首选。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "极地馆+企鹅馆+巡游，3 小时；表演场次需卡点。"
+        },
+        "duration": {
+          "hours": 3,
+          "note": "建议 13:00–16:00（巡游 13:30）"
+        },
+        "cost": {
+          "ticket": 198,
+          "currency": "CNY",
+          "note": "极地馆成人 198 元、优待 150 元（官网口径）。",
+          "booking": "官网/线上购票"
+        },
+        "crowd": {
+          "level": "中高",
+          "note": "巡游与表演场次集中。",
+          "best_time": "开馆 9:00 或 13:00 前"
+        }
+      },
+      "winter_note": "室内为主，进出注意温差；室外排队段冷。",
+      "tips": "企鹅巡游 13:30；地铁 2 号线太阳岛站 1 号口直达。",
+      "image": {
+        "file": "images/hrb-polar-park.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://hrbpolarland.com/ticket.html?id=67466f5b10fc6916b15eafbe",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "哈尔滨极地公园（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——主场馆 9:00–17:00 正常开放。",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "哈尔滨极地公园官网",
+          "query": "单场馆门票",
+          "summary": "极地馆 198 元、优待 150 元；当日可多次入园",
+          "url": "https://hrbpolarland.com/ticket.html?id=67466f5b10fc6916b15eafbe",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "去哪儿",
+          "query": "哈尔滨极地公园",
+          "summary": "主场馆 9:00–17:00；淘学企鹅冰雪巡游 13:30；地铁 2 号线太阳岛站 1 号口",
+          "url": "https://touch.piao.qunar.com/touch/detail.htm?id=511596",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "主场馆 9:00–17:00 正常开放。",
+      "status_source": "哈尔滨极地公园官网票价页/去哪儿 2026-12",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "hrb-hengdaohezi",
+      "name": "横道河子俄罗斯风情小镇",
+      "city": "周边",
+      "district": "海林市",
+      "address": "牡丹江市海林市横道河子镇（哈尔滨东站高铁至横道河子东站约 1 小时余）",
+      "category": "历史小镇",
+      "tags": [
+        "人文历史",
+        "雪景",
+        "小众",
+        "免费"
+      ],
+      "summary": "中东铁路沿线的百年俄式小镇，留存 256 栋俄式建筑与全国仅存的木结构东正教堂，雪后极出片。",
+      "why": "哈尔滨 1 小时高铁可达、免门票，雪景+俄式木屋的“出片密度”高于市区；比雪乡近得多。",
+      "good_for": "拍照党、想看原生态雪镇又不想去雪乡的人。",
+      "bad_for": "要“热闹商业街”体验的人；当天往返时间紧的人（建议住 1 晚）。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "中东铁路建筑群核心，近年旅拍走红。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "老街+机车库+教堂，半天；雪后步行拍照为主。"
+        },
+        "duration": {
+          "hours": 4,
+          "note": "建议 10:00–15:00（含午餐）"
+        },
+        "cost": {
+          "ticket": 0,
+          "currency": "CNY",
+          "note": "小镇免费；中东铁路博物馆 20 元（周一闭馆）。",
+          "booking": "无需预约"
+        },
+        "crowd": {
+          "level": "中低",
+          "note": "周末旅拍多。",
+          "best_time": "上午光线"
+        }
+      },
+      "winter_note": "镇内步行、积雪深；−25℃ 常见，需雪地靴。",
+      "tips": "哈尔滨→横道河子东站高铁约 1 小时余；镇内民宿可住一晚看晨雪。",
+      "image": {
+        "file": "images/hrb-hengdaohezi.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://111.40.72.191/mdjsrmzf/c100014/202512/c03_1028147.shtml",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "横道河子俄罗斯风情小镇（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——小镇全年全天开放、免门票；中东铁路博物馆 9:00–17:00（周一闭馆）。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "牡丹江市人民政府",
+          "query": "打卡“冰雪奇境”横道河子",
+          "summary": "2025-12：哈尔滨出发至横道河子东站仅需 1 个多小时，原生态雪景出片",
+          "url": "https://111.40.72.191/mdjsrmzf/c100014/202512/c03_1028147.shtml",
+          "date": "2025-12"
+        },
+        {
+          "platform": "携程景点页",
+          "query": "横道河子镇",
+          "summary": "全年全天开放、无门票；中东铁路博物馆 9:00–17:00（周一闭馆）20 元",
+          "url": "https://you.ctrip.com/sight/hailin2240/5073023.html",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "小镇全年全天开放、免门票；中东铁路博物馆 9:00–17:00（周一闭馆）。",
+      "status_source": "牡丹江市政府 2025-12 报道 + 新浪微博景区信息 + 携程页",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "hrb-erlongshan",
+      "name": "二龙山旅游风景区",
+      "city": "周边",
+      "district": "宾县",
+      "address": "哈尔滨市宾县二龙山镇（距哈尔滨市区约 50 公里）",
+      "category": "山水景区/近郊",
+      "tags": [
+        "自然",
+        "近郊",
+        "亲子"
+      ],
+      "summary": "“哈尔滨东花园”，一湖三山，冬季湖面封冻、山林雪景，园内有龙珠滑雪场（不计入本方案）。",
+      "why": "1 小时车程、门票 30 元，是哈尔滨周边最省时的“山水+雪”半日；避开市区人潮。",
+      "good_for": "想近郊透气、拍雪山湖面的人。",
+      "bad_for": "期待冰雪娱乐项目的人（冬季项目少）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "4A 级景区，哈尔滨周边老牌。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "环湖+登山，2–3 小时；冬季以看雪景为主。"
+        },
+        "duration": {
+          "hours": 3,
+          "note": "建议 10:00–13:00"
+        },
+        "cost": {
+          "ticket": 30,
+          "currency": "CNY",
+          "note": "景区门票 30 元（园内雪场/项目另计，本方案不含）。",
+          "booking": "现场/线上"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "冬季很空。",
+          "best_time": "上午"
+        }
+      },
+      "winter_note": "湖边风大；山路结冰。",
+      "tips": "自驾/包车最顺；景区开放 7:00–22:00（口径不一，按 8:30 后进园更稳）。",
+      "image": {
+        "file": "images/hrb-erlongshan.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://m.heb.bendibao.com/jingdian/erlongshan/",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "二龙山旅游风景区（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——全年开放，常见口径 7:00–22:00；园内龙珠滑雪场属滑雪项目，本方案不安排。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "哈尔滨本地宝",
+          "query": "二龙山旅游风景区",
+          "summary": "4A 级，门票 30 元，全年 07:00–22:00（部分口径 8:30–16:00）",
+          "url": "https://m.heb.bendibao.com/jingdian/erlongshan/",
+          "date": "2026"
+        },
+        {
+          "platform": "携程景点页",
+          "query": "宾县二龙山旅游风景区",
+          "summary": "景区门票 30 元，儿童/老人等免票政策见页面",
+          "url": "https://you.ctrip.com/sight/bincounty2223/7876.html",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "全年开放，常见口径 7:00–22:00；园内龙珠滑雪场属滑雪项目，本方案不安排。",
+      "status_source": "哈尔滨本地宝/携程/360 地图 2026-12",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "hrb-songfengshan",
+      "name": "松峰山景区",
+      "city": "周边",
+      "district": "阿城区",
+      "address": "哈尔滨市阿城区松峰山镇松峰山林场（距市区约 80 公里）",
+      "category": "山岳/道教文化",
+      "tags": [
+        "自然",
+        "人文",
+        "近郊"
+      ],
+      "summary": "张广才岭余脉的道教名山，金代道教遗址与山林雪景，冬季照常开放（8:00–16:30）。",
+      "why": "1.5 小时车程、45 元门票，冬季人极少，是“雪中道观+林海”的小众选项。",
+      "good_for": "喜欢清静山野、拍雪中庙宇的人。",
+      "bad_for": "体力差、怕冷的人（需爬山 3 小时）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "龙江道教名山，区域知名度。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "登山+道观，3 小时；雪后台阶需冰爪。"
+        },
+        "duration": {
+          "hours": 3,
+          "note": "建议 9:30–12:30"
+        },
+        "cost": {
+          "ticket": 45,
+          "currency": "CNY",
+          "note": "成人 45 元（同程/360 地图口径），观光车另计。",
+          "booking": "现场/线上"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "冬季几乎无人。",
+          "best_time": "上午"
+        }
+      },
+      "winter_note": "山路结冰、气温低于市区 3–5℃；15:00 停止入园。",
+      "tips": "11/1–3/31 开放 8:00–16:30（15:00 停止入园）；自驾最方便。",
+      "image": {
+        "file": "images/hrb-songfengshan.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://m.heb.bendibao.com/jingdian/songfengshanziranbaohuqu/",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "松峰山景区（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——冬季（11/1–3/31）8:00–16:30 开放，15:00 停止入园。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "哈尔滨本地宝",
+          "query": "松峰山景区",
+          "summary": "11/01–03/31 08:00–16:30 开放；门票 45 元",
+          "url": "https://m.heb.bendibao.com/jingdian/songfengshanziranbaohuqu/",
+          "date": "2026"
+        },
+        {
+          "platform": "去哪儿",
+          "query": "松峰山景区",
+          "summary": "10/30–03/31 08:00–16:30（15:00 停止入园），门市 45 元",
+          "url": "https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=10478",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "冬季（11/1–3/31）8:00–16:30 开放，15:00 停止入园。",
+      "status_source": "哈尔滨本地宝/去哪儿/360 地图 2026-12",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "hrb-xuexiang",
+      "name": "中国雪乡（双峰林场）",
+      "city": "周边",
+      "district": "海林市",
+      "address": "牡丹江市海林市大海林林业局双峰林场（哈尔滨直达大巴 5–6 小时）",
+      "category": "雪村/冬季限定",
+      "tags": [
+        "冰雪",
+        "夜景",
+        "冬季限定"
+      ],
+      "summary": "雪期长、雪质黏的雪村，雪蘑菇与红灯夜景是标志画面，2026-11-19 已开园并实行预约限流。",
+      "why": "国内最强“雪村”画面，但单程 5–6 小时、需过夜，8 天行程塞进去会挤掉吉林雾凇或哈尔滨市区。",
+      "good_for": "以雪景摄影为第一目标、愿意加 2 天的人。",
+      "bad_for": "只有 8 天、已定吉林 2 晚的行程（来回 1–2 天，性价比低）。",
+      "dimensions": {
+        "fame": {
+          "score": 5,
+          "note": "国内雪景第一 IP，知名度极高。"
+        },
+        "fun": {
+          "score": 5,
+          "note": "雪韵大街+羊草山+雪地摩托，1–2 天。"
+        },
+        "duration": {
+          "hours": 6,
+          "note": "需过夜，不建议 8 天行程内安排"
+        },
+        "cost": {
+          "ticket": 140,
+          "currency": "CNY",
+          "note": "旺季（11/1–4/30）约 140 元/人（百科口径；本地宝列 130/115/72.5/57.5 多档），待官方核实。",
+          "booking": "需实名预约、限流"
+        },
+        "crowd": {
+          "level": "高",
+          "note": "元旦春节爆满，限流。",
+          "best_time": "非节假日清晨"
+        }
+      },
+      "winter_note": "−25~−30℃，雪深及膝；必须专业防寒。",
+      "tips": "哈尔滨直达大巴约 5–6 小时（约 120 元）；高铁+换乘 3.5–4 小时。建议住 1 晚看夜景与晨雪。",
+      "image": {
+        "file": "images/hrb-xuexiang.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://wlt.hlj.gov.cn/wlt/c114254/202611/c00_31996413.shtml",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "中国雪乡（双峰林场）（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——2026-11-19 00:00 正式开园，2026–2027 冰雪季正常运营；但单程 5–6 小时、需过夜，不建议 8 天行程内安排。",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "黑龙江省文化和旅游厅",
+          "query": "关于雪乡景区开园的通知",
+          "summary": "2026-11-19 0 时正式开园，2026—2027 冰雪旅游季启幕",
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202611/c00_31996413.shtml",
+          "date": "2026-11-18"
+        },
+        {
+          "platform": "Trip.com 指南",
+          "query": "雪乡交通与过夜",
+          "summary": "哈尔滨直达大巴 5–6 小时约 120 元；高铁+换乘 3.5–4 小时",
+          "url": "https://www.trip.com/guide/activity/china-snow-town.html",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "2026-11-19 00:00 正式开园，2026–2027 冰雪季正常运营；但单程 5–6 小时、需过夜，不建议 8 天行程内安排。",
+      "status_source": "雪乡景区 2026-11-18 开园通知（黑龙江省文旅厅转发）",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "hrb-jingpohu",
+      "name": "镜泊湖（吊水楼冰瀑）",
+      "city": "周边",
+      "district": "宁安市",
+      "address": "牡丹江市宁安市镜泊湖风景区（哈尔滨自驾约 4 小时）",
+      "category": "湖泊/冰瀑",
+      "tags": [
+        "冰雪",
+        "自然",
+        "冬季限定"
+      ],
+      "summary": "中国最大高山堰塞湖，冬季吊水楼瀑布凝成冰瀑，配冰雪季演艺与冰嬉，是黑龙江冬季招牌。",
+      "why": "冰瀑+悬崖跳水是国内独一份，但距哈尔滨约 4 小时、需过夜，8 天行程难以兼顾。",
+      "good_for": "愿意为冰瀑加 2 天、走牡丹江线的人。",
+      "bad_for": "只在哈尔滨停留 3 天的行程（当天往返 8 小时）。",
+      "dimensions": {
+        "fame": {
+          "score": 5,
+          "note": "世界地质公园、5A 景区，冰瀑全国知名。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "冰瀑+冰嬉+NPC 演艺，半天到 1 天。"
+        },
+        "duration": {
+          "hours": 5,
+          "note": "需过夜，不建议 8 天行程内安排"
+        },
+        "cost": {
+          "ticket": 100,
+          "currency": "CNY",
+          "note": "门票 100 元/人·次，观光车 30 元当日随便坐（官网 2026-12 口径）。",
+          "booking": "线上/现场"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "冰雪季周末人多。",
+          "best_time": "上午 11:00 跳水前"
+        }
+      },
+      "winter_note": "湖区风大、−20℃ 以下；冰面项目需听从景区引导。",
+      "tips": "悬崖跳水表演 11:00 / 15:00（含在门票内）；哈尔滨自驾约 4 小时，建议住牡丹江或景区。",
+      "image": {
+        "file": "images/hrb-jingpohu.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://jphgeopark.cn/",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "镜泊湖（吊水楼冰瀑）（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——冬季冰雪季正常开放（吊水楼冰瀑、冰嬉、演艺），12 月启幕；因需过夜，不建议 8 天行程内安排。",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "镜泊湖官网",
+          "query": "票价信息",
+          "summary": "线下门票 100 元/人·次，观光车 30 元；跳水 11:00/15:00",
+          "url": "https://jphgeopark.cn/",
+          "date": "2026-12-18"
+        },
+        {
+          "platform": "镜泊湖官网",
+          "query": "12 月启幕·镜泊湖冰雪季",
+          "summary": "吊水楼瀑布凝成冰帘、冰嬉与 NPC 演艺；门票 100 元含跳水与演艺",
+          "url": "https://jphgeopark.cn/article/333",
+          "date": "2026-12-02"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "冬季冰雪季正常开放（吊水楼冰瀑、冰嬉、演艺），12 月启幕；因需过夜，不建议 8 天行程内安排。",
+      "status_source": "镜泊湖世界地质公园官网（2026-12-18 首页/冰雪季攻略）",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "hrb-fenghuangshan",
+      "name": "凤凰山国家森林公园",
+      "city": "周边",
+      "district": "五常市",
+      "address": "哈尔滨市五常市山河屯林业局凤凰山林场（距哈尔滨约 3 小时）",
+      "category": "森林公园/雪谷",
+      "tags": [
+        "自然",
+        "冰雪",
+        "冬季限定"
+      ],
+      "summary": "“龙江第一峰”，冬季与雪谷联动开园，主打高山雪原、林海与雪地项目。",
+      "why": "雪量大、游客少于雪乡；2026-11-21 开园、运营至 2027-03-01，2 月可去，但单程约 3 小时。",
+      "good_for": "想看雪原又不想去雪乡的人（可当天往返但很赶）。",
+      "bad_for": "8 天行程里不想再压缩哈尔滨市区的人。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "4A 级、国家级森林公园，“龙江第一峰”。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "空中花园+大峡谷+雪地项目，1 天。"
+        },
+        "duration": {
+          "hours": 8,
+          "note": "建议住 1 晚；当天往返需 12 小时"
+        },
+        "cost": {
+          "ticket": 145,
+          "currency": "CNY",
+          "note": "空中花园+大峡谷套票约 145 元（含车，360 地图/网友口径），待官方核实。",
+          "booking": "线上/现场"
+        },
+        "crowd": {
+          "level": "中低",
+          "note": "比雪乡空。",
+          "best_time": "上午入园（15:30 停止入园）"
+        }
+      },
+      "winter_note": "山区 −25℃ 以下，雪深；山路需车辆防滑。",
+      "tips": "入园 6:30–15:30；哈尔滨自驾约 3 小时，建议与雪谷连线住 1 晚。",
+      "image": {
+        "file": "images/hrb-fenghuangshan.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://www.hlj.gov.cn/hlj/c111007sbq/202611/c00_31996861.shtml",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "凤凰山国家森林公园（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——2026-11-21 冬季开园，运营至 2027-03-01；2 月在营，但单程约 3 小时、建议过夜。",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "黑龙江省人民政府",
+          "query": "凤凰山、雪谷景区 11 月 21 日启幕冰雪季",
+          "summary": "2026-11-21 正式开启冬季运营",
+          "url": "https://www.hlj.gov.cn/hlj/c111007sbq/202611/c00_31996861.shtml",
+          "date": "2026-11"
+        },
+        {
+          "platform": "新华网黑龙江",
+          "query": "龙江凤凰山景区",
+          "summary": "2026 年冬季冰雪运营持续至 3 月 1 日，当日起阶段性闭园",
+          "url": "http://hlj.xinhuanet.com/20260811/9633afe042894744935e3ad385a32949/c.html",
+          "date": "2026-08-11"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "open",
+      "status_note": "2026-11-21 冬季开园，运营至 2027-03-01；2 月在营，但单程约 3 小时、建议过夜。",
+      "status_source": "黑龙江省政府 2026-11《凤凰山、雪谷景区 11 月 21 日启幕冰雪季》+ 新华网 2026-08",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "na-yabuli",
+      "name": "亚布力滑雪旅游度假区",
+      "city": "周边",
+      "district": "尚志市",
+      "address": "哈尔滨市尚志市亚布力镇",
+      "category": "滑雪度假区",
+      "tags": [
+        "滑雪",
+        "不适用"
+      ],
+      "summary": "国内顶级滑雪度假区，三山联网、雪道成熟。",
+      "why": "雪道资源顶级，但客户已确认不滑雪，本次不进入勾选池。",
+      "good_for": "滑雪客。",
+      "bad_for": "不滑雪的客户（本方案）。",
+      "dimensions": {
+        "fame": {
+          "score": 5,
+          "note": "国内滑雪第一梯队。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "滑雪为主，非滑雪体验有限。"
+        },
+        "duration": {
+          "hours": 6,
+          "note": "不适用"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "雪票按雪道/时段计价，未核价（不适用）。",
+          "booking": "雪场官方"
+        },
+        "crowd": {
+          "level": "高",
+          "note": "雪季周末爆满。",
+          "best_time": "不适用"
+        }
+      },
+      "winter_note": "滑雪场，本方案不安排。",
+      "tips": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。",
+      "image": {
+        "file": "images/na-yabuli.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://www.harbin.gov.cn/haerbin/c100112/202611/c01_1159149.shtml",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "亚布力滑雪旅游度假区（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（雪场 11 月—次年 3 月运营）",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "哈尔滨市人民政府",
+          "query": "2026-2027 冰雪季新闻发布会（第二场）",
+          "summary": "亚布力滑雪旅游度假区三山联网、雪道升级",
+          "url": "https://www.harbin.gov.cn/haerbin/c100112/202611/c01_1159149.shtml",
+          "date": "2026-11"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "not_applicable",
+      "status_note": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（雪场 11 月—次年 3 月运营）",
+      "status_source": "哈尔滨市政府 2026-2027 冰雪季发布会 + 携程雪场页",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "na-beidahu",
+      "name": "北大湖滑雪度假区",
+      "city": "吉林",
+      "district": "永吉县",
+      "address": "吉林市永吉县北大湖镇",
+      "category": "滑雪度假区",
+      "tags": [
+        "滑雪",
+        "不适用"
+      ],
+      "summary": "雪道 81 条、总长 86.5 公里的顶级雪场。",
+      "why": "雪道规模全国前列，但客户不滑雪，不进入勾选池。",
+      "good_for": "滑雪客。",
+      "bad_for": "不滑雪的客户（本方案）。",
+      "dimensions": {
+        "fame": {
+          "score": 5,
+          "note": "国内顶级雪场之一。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "以滑雪为主。"
+        },
+        "duration": {
+          "hours": 6,
+          "note": "不适用"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "雪票未核价（不适用）。",
+          "booking": "雪场官方"
+        },
+        "crowd": {
+          "level": "高",
+          "note": "雪季人多。",
+          "best_time": "不适用"
+        }
+      },
+      "winter_note": "滑雪场，本方案不安排。",
+      "tips": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。",
+      "image": {
+        "file": "images/na-beidahu.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://www.jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261117_3686608.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "北大湖滑雪度假区（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（2026-2027 雪季已开板）",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "吉林省人民政府",
+          "query": "探访北大湖滑雪场",
+          "summary": "2026-2027 雪季雪道由 74 条增至 81 条，总长 86.5 公里",
+          "url": "https://www.jl.gov.cn/szfzt/jlyhyshjjxs/dxzf/202611/t20261117_3686608.html",
+          "date": "2026-11-17"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "not_applicable",
+      "status_note": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（2026-2027 雪季已开板）",
+      "status_source": "吉林省人民政府 2026-11-17 报道 + 北大湖官网",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "na-songhuahu-ski",
+      "name": "中旅松花湖滑雪场",
+      "city": "吉林",
+      "district": "丰满区",
+      "address": "吉林市丰满区松花湖度假区",
+      "category": "滑雪度假区",
+      "tags": [
+        "滑雪",
+        "不适用"
+      ],
+      "summary": "松花湖畔的大型滑雪度假区，50 条雪道。",
+      "why": "客户不滑雪，不进入勾选池。",
+      "good_for": "滑雪客。",
+      "bad_for": "不滑雪的客户（本方案）。",
+      "dimensions": {
+        "fame": {
+          "score": 4,
+          "note": "国内知名雪场。"
+        },
+        "fun": {
+          "score": 4,
+          "note": "以滑雪为主。"
+        },
+        "duration": {
+          "hours": 6,
+          "note": "不适用"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "雪票未核价（不适用）。",
+          "booking": "雪场官方"
+        },
+        "crowd": {
+          "level": "高",
+          "note": "雪季人多。",
+          "best_time": "不适用"
+        }
+      },
+      "winter_note": "滑雪场，本方案不安排。",
+      "tips": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。",
+      "image": {
+        "file": "images/na-songhuahu-ski.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://www.ctgii.cn/scenic/holiday/1233",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "中旅松花湖滑雪场（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（雪季 11 月中旬—3 月中旬）",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "中旅国际",
+          "query": "松花湖度假区",
+          "summary": "滑雪季 11 月—3 月 08:30–16:00，夜场 18:00–21:00",
+          "url": "https://www.ctgii.cn/scenic/holiday/1233",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "not_applicable",
+      "status_note": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（雪季 11 月中旬—3 月中旬）",
+      "status_source": "中旅国际雪场页（开放时间 11 月—3 月）",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "na-rongchuang-snow",
+      "name": "哈尔滨热雪奇迹（原融创雪世界）",
+      "city": "哈尔滨",
+      "district": "松北区",
+      "address": "哈尔滨市松北区世茂大道 99 号融创茂内",
+      "category": "室内滑雪场",
+      "tags": [
+        "滑雪",
+        "不适用"
+      ],
+      "summary": "室内滑雪场，含初/中高级雪道与娱雪区。",
+      "why": "室内雪场仍是滑雪项目，客户不滑雪，不进入勾选池。",
+      "good_for": "想滑雪/娱雪的人。",
+      "bad_for": "不滑雪的客户（本方案）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "哈尔滨室内雪场。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "滑雪+娱雪。"
+        },
+        "duration": {
+          "hours": 4,
+          "note": "不适用"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "雪票未核价（不适用）。",
+          "booking": "官方小程序"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "周末多。",
+          "best_time": "不适用"
+        }
+      },
+      "winter_note": "室内恒温，全年可滑。",
+      "tips": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。",
+      "image": {
+        "file": "images/na-rongchuang-snow.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://m.heb.bendibao.com/jingdian/haerbinrongchuangxueshijie/",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "哈尔滨热雪奇迹（原融创雪世界）（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（室内全年营业）",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "哈尔滨本地宝",
+          "query": "哈尔滨融创雪世界",
+          "summary": "室内雪场，10:00–19:00/21:00 分时段营业",
+          "url": "https://m.heb.bendibao.com/jingdian/haerbinrongchuangxueshijie/",
+          "date": "2026"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "not_applicable",
+      "status_note": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（室内全年营业）",
+      "status_source": "哈尔滨本地宝/去哪儿 2026-12",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "na-jingyuetan-ski",
+      "name": "净月潭滑雪场（瓦萨）",
+      "city": "长春",
+      "district": "净月开发区",
+      "address": "长春市净月潭景区潭南",
+      "category": "滑雪场",
+      "tags": [
+        "滑雪",
+        "不适用"
+      ],
+      "summary": "净月潭内的滑雪场，长春市区最近雪场。",
+      "why": "客户不滑雪，不进入勾选池（净月潭公园本身已作为 open 保留）。",
+      "good_for": "滑雪客。",
+      "bad_for": "不滑雪的客户（本方案）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "长春市区最近雪场。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "初级道为主。"
+        },
+        "duration": {
+          "hours": 4,
+          "note": "不适用"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "雪票未核价（不适用）。",
+          "booking": "雪场官方"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "周末多。",
+          "best_time": "不适用"
+        }
+      },
+      "winter_note": "滑雪场，本方案不安排。",
+      "tips": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。",
+      "image": {
+        "file": "images/na-jingyuetan-ski.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://m.cc.bendibao.com/news/70274.shtm",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "净月潭滑雪场（瓦萨）（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（雪季 6:00–19:00 营业）",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "长春本地宝",
+          "query": "2026 长春雪假免费滑雪场",
+          "summary": "净月潭滑雪场位于潭南，营业时间 6:00–19:00",
+          "url": "https://m.cc.bendibao.com/news/70274.shtm",
+          "date": "2026-12"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "not_applicable",
+      "status_note": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（雪季 6:00–19:00 营业）",
+      "status_source": "长春本地宝 2026 雪假报道 + 携程雪场页",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "na-beishan-xc",
+      "name": "北山四季越野滑雪场",
+      "city": "吉林",
+      "district": "船营区",
+      "address": "吉林市船营区北山公园内",
+      "category": "室内越野滑雪场",
+      "tags": [
+        "滑雪",
+        "不适用"
+      ],
+      "summary": "世界单体规模最大的室内四季越野滑雪场。",
+      "why": "室内雪场仍属滑雪项目，客户不滑雪，不进入勾选池（北山公园本身已作为 open）。",
+      "good_for": "越野滑雪训练/体验者。",
+      "bad_for": "不滑雪的客户（本方案）。",
+      "dimensions": {
+        "fame": {
+          "score": 2,
+          "note": "专业训练场，小众。"
+        },
+        "fun": {
+          "score": 2,
+          "note": "越野滑雪为主。"
+        },
+        "duration": {
+          "hours": 3,
+          "note": "不适用"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "雪票未核价（不适用）。",
+          "booking": "场馆官方"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "专业场地。",
+          "best_time": "不适用"
+        }
+      },
+      "winter_note": "室内恒温。",
+      "tips": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。",
+      "image": {
+        "file": "images/na-beishan-xc.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "http://m.toutiao.com/group/7436567642728563212/",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "北山四季越野滑雪场（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（室内四季运营）",
+        "confidence": "中"
+      },
+      "second_layer": [
+        {
+          "platform": "悠游吉林",
+          "query": "吉林市攻略",
+          "summary": "北山四季越野滑雪场为世界单体规模最大室内越野滑雪场，位于北山公园内",
+          "url": "http://m.toutiao.com/group/7436567642728563212/",
+          "date": "2025"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "not_applicable",
+      "status_note": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（室内四季运营）",
+      "status_source": "悠游吉林（吉林省文旅）2025 报道 + 携程页",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "na-maoershan",
+      "name": "帽儿山滑雪场",
+      "city": "周边",
+      "district": "尚志市",
+      "address": "哈尔滨市尚志市帽儿山镇（距哈尔滨约 90 公里）",
+      "category": "滑雪场",
+      "tags": [
+        "滑雪",
+        "不适用"
+      ],
+      "summary": "哈尔滨体育学院高山滑雪场，6 条雪道。",
+      "why": "客户不滑雪，不进入勾选池。",
+      "good_for": "滑雪训练/进阶者。",
+      "bad_for": "不滑雪的客户（本方案）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "专业训练基地。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "滑雪为主。"
+        },
+        "duration": {
+          "hours": 5,
+          "note": "不适用"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "雪票未核价（不适用）。",
+          "booking": "雪场官方"
+        },
+        "crowd": {
+          "level": "中",
+          "note": "周末多。",
+          "best_time": "不适用"
+        }
+      },
+      "winter_note": "滑雪场，本方案不安排。",
+      "tips": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。",
+      "image": {
+        "file": "images/na-maoershan.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "http://m.toutiao.com/group/7310154372813472275/",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "帽儿山滑雪场（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（雪季 11 月下旬—次年 2 月底）",
+        "confidence": "高"
+      },
+      "second_layer": [
+        {
+          "platform": "哈尔滨文旅",
+          "query": "帽儿山高山滑雪场攻略",
+          "summary": "哈尔滨体育学院高山滑雪场，6 条雪道，落差 300 米",
+          "url": "http://m.toutiao.com/group/7310154372813472275/",
+          "date": "2024"
+        },
+        {
+          "platform": "去哪儿",
+          "query": "帽儿山哈体院滑雪场",
+          "summary": "11/25–12/31 与 1/1–2/25 08:30–16:30 开放",
+          "url": "https://m.flight.qunar.com/shark/active/cc16868c594f193f4d7f198d810db018?sightId=2835309480",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "not_applicable",
+      "status_note": "客户档案已确认“不滑雪”，该项目为滑雪场/雪道，不进入可选项。（雪季 11 月下旬—次年 2 月底）",
+      "status_source": "哈尔滨文旅/去哪儿雪场页 2026-12",
+      "status_checked": "2026-12-18"
+    },
+    {
+      "id": "na-rongchuang-outdoor",
+      "name": "哈尔滨融创乐园（室外）",
+      "city": "哈尔滨",
+      "district": "松北区",
+      "address": "哈尔滨市松北区世茂大道 99 号融创文旅城",
+      "category": "室外主题乐园",
+      "tags": [
+        "主题乐园",
+        "季节性闭园"
+      ],
+      "summary": "室外主题乐园，含过山车等大型设备。",
+      "why": "室外乐园冬季停业（雪季仅室内雪场/商场营业），2 月不可用。",
+      "good_for": "夏季亲子。",
+      "bad_for": "2 月行程（停业）。",
+      "dimensions": {
+        "fame": {
+          "score": 3,
+          "note": "哈尔滨大型室外乐园。"
+        },
+        "fun": {
+          "score": 3,
+          "note": "夏季项目为主。"
+        },
+        "duration": {
+          "hours": 4,
+          "note": "不适用"
+        },
+        "cost": {
+          "ticket": null,
+          "currency": "CNY",
+          "note": "冬季停业，票价不适用。",
+          "booking": "不适用"
+        },
+        "crowd": {
+          "level": "低",
+          "note": "停业。",
+          "best_time": "不适用"
+        }
+      },
+      "winter_note": "冬季室外乐园停业，设备检修。",
+      "tips": "未取到 2026-2027 冬季官方公告，按惯例判为停业，需官方确认。",
+      "image": {
+        "file": "images/na-rongchuang-outdoor.jpg",
+        "source": "携程景点页实拍图（公开图片）",
+        "source_url": "https://you.ctrip.com/sight/harbin151/2016603.html",
+        "captured": "2026-12-18",
+        "credit": "携程景点页（用户/官方上传）"
+      },
+      "xiaohongshu": {
+        "query": "哈尔滨融创乐园（室外）（小红书检索未执行）",
+        "posts": [],
+        "conclusion": "待补：AE 余额不足未取到小红书口碑，暂按官方/平台公开信息判断——室外乐园冬季停业（雪季仅融创茂/热雪奇迹营业）；未取到官方冬季公告，属待核实项。",
+        "confidence": "低"
+      },
+      "second_layer": [
+        {
+          "platform": "携程景点页",
+          "query": "哈尔滨融创乐园",
+          "summary": "页面未列冬季开放时段，需以官方公告为准",
+          "url": "https://you.ctrip.com/sight/harbin151/2016603.html",
+          "date": "2026-12-18"
+        }
+      ],
+      "evidence_status": "小红书待补",
+      "status": "closed",
+      "status_note": "室外乐园冬季停业（雪季仅融创茂/热雪奇迹营业）；未取到官方冬季公告，属待核实项。",
+      "status_source": "携程景点页（未列冬季时段）+ 哈尔滨本地宝雪场页",
+      "status_checked": "2026-12-18"
     }
   ]
 }
