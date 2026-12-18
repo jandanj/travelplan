@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V6 · 无滑雪版预算（直飞 / 雾凇两晚 / 购置装备）</title>
+<style>
+  :root{--ink:#0f2233;--ink2:#30475e;--muted:#6b7f93;--line:#dbe4ec;--bg:#f5f8fb;--card:#fff;
+        --ice:#0e7490;--soft:#e6f4f8;--deep:#0b3a53;--warn:#a4570d;--warnbg:#fdf3e7;
+        --ok:#14663f;--okbg:#e8f5ee;--bad:#a4262c;--badbg:#fdecec}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;line-height:1.75}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px 68px}
+  header{background:linear-gradient(135deg,#0b3a53,#0e5b78 58%,#11718f);color:#fff;padding:38px 0 30px;margin-bottom:24px}
+  header .wrap{padding-bottom:0}
+  .kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin:0 0 9px}
+  h1{font-size:27px;margin:0 0 10px;font-weight:700;line-height:1.35}
+  .sub{font-size:13.5px;opacity:.9;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 11px;font-size:12px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:24px 26px;margin-bottom:18px}
+  h2{font-size:18.5px;margin:0 0 5px;font-weight:700;display:flex;gap:9px;align-items:baseline}
+  h2 .num{font-size:11.5px;font-weight:700;color:var(--ice);background:var(--soft);border-radius:5px;padding:2px 7px}
+  h3{font-size:14.5px;margin:22px 0 7px;color:var(--deep);font-weight:700}
+  .lead{color:var(--muted);font-size:13px;margin:0 0 16px}
+  p{margin:0 0 11px}
+  ul{margin:0 0 11px;padding-left:19px}
+  li{margin-bottom:5px}
+  small{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 5px}
+  th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  thead th{background:#eef4f8;font-size:12.5px;color:var(--ink2);font-weight:650}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{background:#f7fafc;font-weight:700}
+  tr.total td.num{color:var(--deep)}
+  tr.sub td{background:#fbfdff;font-size:13px;color:var(--ink2)}
+  tr.sub td:first-child{padding-left:22px}
+  .scroll{overflow-x:auto}
+  .concl{background:linear-gradient(180deg,#fbfdfe,#f2f8fb);border:1px solid #cfe3ec;border-radius:12px;padding:19px 21px}
+  .concl p{margin:0 0 8px}.concl p:last-child{margin:0}
+  .big{font-size:25px;font-weight:700;color:var(--deep)}
+  .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:11px 0 5px}
+  .kv div{border:1px solid var(--line);border-radius:9px;padding:11px 13px;background:#fbfdff}
+  .kv .k{font-size:11.5px;color:var(--muted)}
+  .kv .v{font-size:18px;font-weight:700;color:var(--deep);font-variant-numeric:tabular-nums}
+  .note{border-left:3px solid var(--ice);background:var(--soft);padding:11px 15px;border-radius:0 8px 8px 0;font-size:13px;margin:13px 0}
+  .note.warn{border-left-color:var(--warn);background:var(--warnbg)}
+  .note.bad{border-left-color:var(--bad);background:var(--badbg)}
+  .note.ok{border-left-color:var(--ok);background:var(--okbg)}
+  .note p{margin:0}
+  .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:#eef4f8;color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+  .tag.est{background:var(--warnbg);color:var(--warn);border-color:#f0d7b8}
+  .tag.no{background:var(--badbg);color:var(--bad);border-color:#f0c9c9}
+  .tag.ok{background:var(--okbg);color:var(--ok);border-color:#c4e3d2}
+  .fr{color:var(--bad);font-weight:700}.po{color:var(--ok);font-weight:700}
+  .q{border:1px solid var(--line);border-left:3px solid var(--ice);border-radius:8px;padding:11px 14px;background:#fbfdff;margin-bottom:9px;font-size:13.5px}
+  .q b{color:var(--ice);font-size:12px;letter-spacing:.05em}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding-top:14px;border-top:1px solid var(--line)}
+  @media(max-width:740px){.kv{grid-template-columns:repeat(2,1fr)}body{font-size:14px}h1{font-size:21px}section{padding:18px 15px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Budget Sheet / V6 · 无滑雪版</p>
+    <h1>V6 · 直飞 / 雾凇两晚 / 购置装备</h1>
+    <p class="sub">2027-02-08 → 02-15 · 8 天 7 晚 · 长春 3 + 吉林 2 + 哈尔滨 2 · 2 成人 1 间房 · 取消滑雪</p>
+    <div class="meta">
+      <span class="chip">价格基准日 2026-12-18</span>
+      <span class="chip">单人价 · 含税实付</span>
+      <span class="chip">仅直飞，不中转</span>
+      <span class="chip">目标：两人 ≤ 10,000</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- 1 -->
+<section>
+  <h2><span class="num">01</span>先给结论：1 万进不去，差 9,786</h2>
+  <div class="concl">
+    <p><span class="big">两人 19,786 元</span>（9,893/人），距 1 万 <strong class="fr">差 9,786 元</strong>，是预算本身的 1.98 倍。</p>
+    <p>不是算得紧，是<strong>结构上互斥</strong>：<strong>直飞往返 7,800 + 装备购置 3,000 = 10,800</strong>，这两笔已经超过 1 万，还没算一晚房、一顿饭、一张门票。</p>
+    <p>换句话说：<strong>「8 天 + 三城 + 直飞 + 买装备」这四件事，任意保留三件都进不去 1 万。</strong>要进 1 万，必须同时动天数、目的地、交通方式——动一件都不够。</p>
+  </div>
+
+  <div class="kv">
+    <div><div class="k">V6 两人合计</div><div class="v">19,786</div></div>
+    <div><div class="k">目标</div><div class="v">10,000</div></div>
+    <div><div class="k">缺口</div><div class="v" style="color:#a4262c">9,786</div></div>
+    <div><div class="k">相当于</div><div class="v">1.98 倍</div></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2><span class="num">02</span>V6 预算：按你们的六条决定算</h2>
+  <p class="lead">无滑雪、直飞、雾凇两晚、买装备。单位：元 / 人。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:13%">分项</th><th style="width:30%">构成</th><th class="num">省钱</th><th class="num">舒适</th><th class="num">升级</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1 大交通</strong></td><td>广州→长春 + 哈尔滨→广州，<strong>直飞</strong>，含税</td><td class="num">3,900</td><td class="num">3,900</td><td class="num">5,600</td></tr>
+      <tr><td><strong>2 区间交通</strong></td><td>长春→吉林、吉林→哈尔滨、雾凇接送、市内、机场</td><td class="num">450</td><td class="num">518</td><td class="num">1,400</td></tr>
+      <tr><td><strong>3 住宿</strong></td><td>7 晚：长春 3 + 吉林 2 + 哈尔滨 2</td><td class="num">1,120</td><td class="num">1,330</td><td class="num">2,700</td></tr>
+      <tr><td><strong>4 门票</strong></td><td>冰雪新天地 268 / 伪满 70 / 长影 120 / 冰雪大世界 328 / 雾凇 0</td><td class="num">656</td><td class="num">786</td><td class="num">786</td></tr>
+      <tr><td><strong>5 餐饮</strong></td><td>8 天，不含酒水</td><td class="num">640</td><td class="num">960</td><td class="num">1,800</td></tr>
+      <tr><td><strong>6 装备购置</strong></td><td>羽绒服 / 雪地靴 / 裤 / 帽手套（<strong>买，不租</strong>）</td><td class="num">1,500</td><td class="num">1,500</td><td class="num">3,500</td></tr>
+      <tr><td><strong>7 杂项 10%</strong></td><td>前六项 ×10%</td><td class="num">827</td><td class="num">899</td><td class="num">1,579</td></tr>
+      <tr class="total"><td colspan="2">人均合计</td><td class="num">9,093</td><td class="num">9,893</td><td class="num">17,365</td></tr>
+      <tr><td colspan="2">两人合计</td><td class="num">18,186</td><td class="num">19,786</td><td class="num">34,730</td></tr>
+      <tr><td colspan="2">人均每天</td><td class="num">1,137</td><td class="num">1,237</td><td class="num">2,171</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><small>占比（舒适档）：机票 39.4%、装备 15.2%、住宿 13.4%、餐饮 9.7%、门票 7.9%、区间 5.2%、杂项 9.1%。<strong>机票 + 装备 = 54.6%</strong>，这两项就是全部问题的所在。</small></p>
+</section>
+
+<!-- 3 -->
+<section>
+  <h2><span class="num">03</span>四项单项明细</h2>
+
+  <h3>3.1 直飞票价（春节正峰）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:26%">航段</th><th style="width:22%">时间</th><th class="num" style="width:16%">估算</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>广州白云 → 长春龙嘉</td><td>2/8（正月初三）</td><td class="num">2,200–2,500</td><td>全年最贵的三四天之一，直飞没有议价空间</td></tr>
+      <tr><td>哈尔滨太平 → 广州白云</td><td>2/15（正月初十）</td><td class="num">1,700–2,000</td><td>冰雪游返程段，已过峰值但仍高于平季</td></tr>
+      <tr class="total"><td colspan="2">往返合计 / 人</td><td class="num">3,900–4,500</td><td>按已锁下限 3,900 计；两人 7,800，占 <strong>39.4%</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note warn">
+    <p><strong>这一项是死的。</strong>不中转、日期不动、春节正峰——三个条件叠在一起，3,900 就是下限。想降只能改其中一个，没有第四个办法。</p>
+  </div>
+
+  <h3>3.2 住宿：雾凇多住一晚，反而便宜 115</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:24%">夜次</th><th style="width:22%">区位</th><th class="num" style="width:14%">每间每晚</th><th class="num" style="width:12%">人均</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>2/8–2/10 长春 ×3</td><td>人民广场 / 重庆路</td><td class="num">380 <span class="tag est">估</span></td><td class="num">570</td><td>比 V5 少一晚，因为雾凇多住的那晚从这里挪</td></tr>
+      <tr><td>2/11–2/12 吉林 ×2</td><td>松花江畔 / 临江门</td><td class="num">300 <span class="tag est">估</span></td><td class="num">300</td><td><strong>雾凇两晚</strong>：2/12、2/13 两个清晨各一次机会</td></tr>
+      <tr><td>2/13–2/14 哈尔滨 ×2</td><td>中央大街 10 分钟圈</td><td class="num">460 <span class="tag est">估</span></td><td class="num">460</td><td>2/14 冰雪大世界当晚住这里，不折腾</td></tr>
+      <tr class="total"><td colspan="3">住宿合计 / 人</td><td class="num">1,330</td><td>V5 是 1,445，<strong>多住一晚反而省 115</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>为什么反而便宜：</strong>吉林房价比长春低一档，把长春的一晚换成吉林的一晚，净支出下降。而收益是<strong>雾凇从"一次机会"变成"两次机会"</strong>——雾凇是概率事件，看不到不退钱，多一个清晨等于把命中率从大概六成提到八成。这条路你们选对了，是这版唯一"加了体验还省了钱"的改动。</p>
+
+  <h3>3.3 门票（无滑雪）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:26%">项目</th><th style="width:22%">时段</th><th class="num" style="width:12%">人均</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td>冰雪新天地（长春）</td><td>2/9 下午–夜</td><td class="num">268</td><td>门市价，早鸟不可用；园区可能因极寒停运部分项目</td></tr>
+      <tr><td>伪满皇宫</td><td>2/10 上午</td><td class="num">70</td><td>室内为主，冷了就进去</td></tr>
+      <tr><td>长影旧址博物馆</td><td>2/10 下午</td><td class="num">120</td><td>省钱档可砍，改在这有山 / 商场待着</td></tr>
+      <tr><td>雾凇长廊</td><td>2/12、2/13 清晨</td><td class="num">0</td><td>免费，只有接送费（在区间里）</td></tr>
+      <tr><td>冰雪大世界（哈尔滨）</td><td>2/14 15:30–18:45</td><td class="num">328</td><td>按人头，与停留时长无关；限流要预约</td></tr>
+      <tr class="total"><td colspan="2">门票合计 / 人</td><td class="num">786</td><td>省钱档 656（砍长影）</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>3.4 装备购置（一次性资产，不是消耗）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:26%">必买项</th><th class="num" style="width:22%">价格区间</th><th>买错就白花钱的点</th></tr></thead>
+    <tbody>
+      <tr><td>长款羽绒服（充绒 200g 以上）</td><td class="num">700–1,200</td><td>必须过膝、带帽檐。<strong>短款在 −18℃ 站两小时等于没穿</strong></td></tr>
+      <tr><td>雪地靴（防滑大底）</td><td class="num">300–600</td><td>看鞋底纹路深浅，不看厚不厚。防滑比保暖更重要</td></tr>
+      <tr><td>加绒冲锋裤 / 羽绒裤</td><td class="num">200–350</td><td>别买加绒牛仔裤，湿了就废</td></tr>
+      <tr><td>保暖内衣 2 套</td><td class="num">150–250</td><td>排汗材质，纯棉出汗后会更冷</td></tr>
+      <tr><td>帽子 / 手套 / 围巾</td><td class="num">150–250</td><td>手套要能触屏，否则拍照要反复脱</td></tr>
+      <tr><td>暖宝宝 + 保温杯</td><td class="num">60–100</td><td>暖宝宝贴手机背面，低温掉电自己会知道</td></tr>
+      <tr class="total"><td>合计 / 人</td><td class="num">1,560–2,750</td><td>预算按 <strong>1,500</strong> 计（基础款下限），两人 3,000</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note">
+    <p><strong>换个算法看这 3,000：</strong>它是资产不是消耗。按用 3 年、每年冬天出一次门算，本次只摊 1,000，两人 2,000。扣掉这一块，V6 的"旅行消费"部分是 <strong>16,786</strong>。但这不影响现金支出——钱还是要现在掏。</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section>
+  <h2><span class="num">04</span>差 9,786，差在哪</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th style="width:30%">项目</th><th class="num" style="width:16%">V6 两人</th><th class="num" style="width:16%">占 1 万预算</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td>直飞机票</td><td class="num">7,800</td><td class="num">78%</td><td>一项吃掉 78%，这是结构性矛盾的核心</td></tr>
+      <tr><td>装备购置</td><td class="num">3,000</td><td class="num">30%</td><td>与机票相加已 <strong>108%</strong>，超出预算本身</td></tr>
+      <tr><td>住宿 7 晚</td><td class="num">2,660</td><td class="num">27%</td><td>已按经济型偏下算，再压会破供暖与热水底线</td></tr>
+      <tr><td>门票</td><td class="num">1,572</td><td class="num">16%</td><td>冰雪大世界 656 + 冰雪新天地 536 是硬门票</td></tr>
+      <tr><td>餐饮</td><td class="num">1,920</td><td class="num">19%</td><td>120/天/人已属克制</td></tr>
+      <tr><td>区间交通</td><td class="num">1,036</td><td class="num">10%</td><td>两段跨城 + 雾凇两天接送，压不动</td></tr>
+      <tr><td>机动金</td><td class="num">1,798</td><td class="num">18%</td><td>不是可花的钱，是防超支的</td></tr>
+      <tr class="total"><td>合计</td><td class="num">19,786</td><td class="num">198%</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note bad">
+    <p><strong>最直白的一句：</strong>1 万这个数，连「两个人的春节直飞机票 + 一套能扛住 −18℃ 的冬装」都覆盖不了。这不是报价高低的问题，是这两样东西在春节就是这个价。</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <h2><span class="num">05</span>必须动哪些结构，动完是多少</h2>
+  <p class="lead">五套结构，全部按同样的七项口径算。只有最后一行能进 1 万。</p>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th style="width:9%">方案</th><th style="width:12%">天数</th><th style="width:14%">目的地</th><th style="width:12%">交通</th><th style="width:11%">装备</th><th class="num" style="width:14%">两人总价</th><th>代价</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>A</strong></td><td>8 天 7 晚</td><td>长春 + 吉林 + 哈尔滨</td><td>直飞</td><td>买</td>
+        <td class="num">19,786</td><td>你们现在的版本，超预算 98%</td>
+      </tr>
+      <tr>
+        <td><strong>B</strong></td><td>8 天 7 晚</td><td>长春 + 吉林 + 哈尔滨</td><td><strong>高铁</strong></td><td>买</td>
+        <td class="num">16,706</td><td>单程 13–15 小时，春运抢票；省 3,080</td>
+      </tr>
+      <tr>
+        <td><strong>C</strong></td><td>7 天 6 晚</td><td>长春 + 吉林</td><td>高铁</td><td>买</td><td class="num">14,314</td><td>砍掉哈尔滨与冰雪大世界；省 5,472</td>
+      </tr>
+      <tr>
+        <td><strong>D</strong></td><td>6 天 5 晚</td><td>长春 + 吉林</td><td>高铁</td><td><strong>租</strong></td><td class="num">11,058</td><td>已砍到极限仍差 1,058：问题出在"两个城市"</td>
+      </tr>
+      <tr>
+        <td><strong>E</strong></td><td>6 天 5 晚</td><td><strong>只去长春</strong></td><td>高铁</td><td>租</td><td class="num">9,642</td><td>进 1 万，但没有雾凇、没有哈尔滨</td>
+      </tr>
+      <tr class="total">
+        <td><strong>F</strong></td><td><strong>5 天 4 晚</strong></td><td><strong>只去长春</strong></td><td><strong>高铁</strong></td><td><strong>租</strong></td><td class="num">9,214</td><td><strong>最宽裕</strong>：留 786 余量，行程最轻</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note warn">
+    <p><strong>看清这张表的规律：</strong>每往下一行省 2,000–3,000，但没有一行是"微调"能到的。<strong>改三件（高铁、砍哈尔滨、租装备）也还差 1,058</strong>；真正跨过 1 万的那一刀，是<strong>把城市砍到只剩长春</strong>。</p>
+  </div>
+
+  <h3>如果坚持 8 天，最少要多少</h3>
+  <p>保留 8 天 7 晚、三城、直飞、买装备＝<strong>19,786</strong>。若把装备从预算里剥离（视为资产，按 3 年摊只计 1,000/人），本次现金仍是 19,786，只是"心理成本"变成 16,786。<strong>账面上的 1 万，怎么摊都摊不到。</strong></p>
+</section>
+
+<!-- 6 -->
+<section>
+  <h2><span class="num">06</span>我的建议</h2>
+  <p><strong>先别纠结 1 万这个数，先定一件事：这次旅行是为了什么。</strong>你们砍掉滑雪之后，8 天的行程只剩「冰雪观赏 + 城市漫游」。用它撑 2 万的预算，性价比是这趟里最差的组合——滑雪是唯一能撑起"贵得值"的项目，它没了，钱就全落在机票和住宿上了。</p>
+  <p>三条路，我按推荐排序：</p>
+  <ul>
+    <li><strong>首选：C 方案，7 天两城高铁，14,314。</strong>保留长春 + 吉林，雾凇两晚照样有，砍掉哈尔滨。省下的 5,472 里，3,080 来自交通、2,392 来自住宿与门票。代价是没有冰雪大世界——但如果 1 万是硬线，这是最接近"既省钱又不塌体验"的一版。</li>
+    <li><strong>次选：B 方案，8 天三城高铁，16,706。</strong>什么都不砍，只换交通工具。代价是单程 13–15 小时、春运抢票，两人往返路上要耗掉整整两天。适合"假已经请了、行程不想改"的情况。</li>
+    <li><strong>如果 1 万真的不能破：F 方案，5 天单城，9,214。</strong>但请清楚：那不是"这趟旅行省着玩"，那是<strong>换了一趟旅行</strong>——没有雾凇、没有哈尔滨、没有冰雪大世界，只去长春。我不建议为了一个数字把行程削成另一个东西。</li>
+  </ul>
+  <div class="note">
+    <p><strong>一句话：</strong>1 万不是"紧一点就能到"，是"这个组合到不了"。要么接受 1.4 万左右（C 方案），要么承认这趟要 1.7–2 万。</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section>
+  <h2><span class="num">07</span>待确认</h2>
+  <div class="q"><p><b>Q1</b>　1 万是硬线还是参考线？如果是硬线，我按 E 重新排行程（5 天单城）；如果是参考线，我按 C 出终版（7 天两城，14,314）。</p></div>
+  <div class="q"><p><b>Q2</b>　装备一定要现在买吗？两人租 5 天约 800 元，买要 3,000。第一次去东北就买，等于用 2,200 元赌"以后还会来"。如果只是想这次不挨冻，租更合理；如果确定未来几年还会去北方，买是对的。</p></div>
+  <div class="q"><p><b>Q3</b>　哈尔滨能不能砍？砍掉省 5,472，代价是没有冰雪大世界。这是唯一一个"砍掉不伤筋骨、但省得最多"的选择。</p></div>
+</section>
+
+<footer>
+  V6 · 按客户六条决定重算 · 价格基准日 2026-12-18 · 全部为春节峰值估算，非报价 · 机票、房价、门票以官方渠道当日价格为准
+</footer>
+
+</div>
+</body>
+</html>
