@@ -246,6 +246,11 @@ def render_card(spot, image_base, quality):
     tags += ['<span class="tag">{}</span>'.format(esc(t)) for t in spot.get("tags") or []]
 
     evidence_pending = str(spot.get("evidence_status") or "") not in ("", "ok")
+    conclusion_text = (
+        "小红书口碑待补，当前依据官方 / 平台信息"
+        if evidence_pending
+        else xhs.get("conclusion")
+    )
     if evidence_pending:
         tags.append('<span class="tag tag-pending">口碑待补</span>')
     layer_items = []
@@ -315,14 +320,14 @@ def render_card(spot, image_base, quality):
         evidence_block = (
             '<p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p>'
             + layer_html
-            + '<p class="detail-concl"><b>结论</b>{}</p>'.format(esc(xhs.get("conclusion")))
+            + '<p class="detail-concl"><b>结论</b>{}</p>'.format(esc(conclusion_text))
         )
     else:
         evidence_block = (
             '<h3>小红书证据<span class="h3-sub">共 {} 条</span></h3>'
             '<ol class="evi-full">{}</ol>'
             '<p class="detail-concl"><b>结论</b>{}</p>'
-        ).format(len(posts), "".join(full_evi) or "<li>暂无</li>", esc(xhs.get("conclusion")))
+        ).format(len(posts), "".join(full_evi) or "<li>暂无</li>", esc(conclusion_text))
 
     dim_notes = [
         ("知名度", "{} / 5".format(fame), (dims.get("fame") or {}).get("note")),
@@ -424,7 +429,7 @@ def render_card(spot, image_base, quality):
         best_time=esc(crowd.get("best_time") or "—"),
         conf=esc(xhs.get("confidence") or "—"),
         conf_cls=CONF_CLASS.get(str(xhs.get("confidence")), "mid"),
-        conclusion=esc(xhs.get("conclusion")),
+        conclusion=esc(conclusion_text),
         short_evi="".join(short_evi)
         or (
             '<li class="evi-empty">官方/平台口径已核验，小红书证据待补</li>'
