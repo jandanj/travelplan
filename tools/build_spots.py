@@ -209,6 +209,14 @@ def validate(data, image_base):
             warnings.append("{} 没有任何小红书证据，口碑区会留空".format(label))
         elif len(posts) < 2:
             warnings.append("{} 证据少于 2 条，卡片只显示 1 条".format(label))
+        search = spot.get("search_engine_evidence")
+        if search:
+            results = search.get("results") or []
+            if not 3 <= len(results) <= 5:
+                warnings.append("{} 的搜索结果 {} 条，建议 3–5 条".format(label, len(results)))
+            for result in results:
+                if not (result.get("title") and result.get("url")):
+                    errors.append("{} 的搜索结果缺少 title / url".format(label))
         image_file = (spot.get("image") or {}).get("file")
         if not image_file:
             errors.append("{} 缺少 image.file".format(label))
@@ -245,14 +253,55 @@ def render_card(spot, image_base, quality):
     tags = ['<span class="tag tag-cat">{}</span>'.format(esc(spot.get("category")))]
     tags += ['<span class="tag">{}</span>'.format(esc(t)) for t in spot.get("tags") or []]
 
-    evidence_pending = str(spot.get("evidence_status") or "") not in ("", "ok")
+    evidence_status = str(spot.get("evidence_status") or "")
+    evidence_pending = evidence_status not in ("", "ok")
     conclusion_text = (
         "小红书口碑待补，当前依据官方 / 平台信息"
         if evidence_pending
         else xhs.get("conclusion")
     )
-    if evidence_pending:
+    if evidence_status == "搜索引擎收录":
+        tags.append('<span class="tag tag-search">搜索引擎收录</span>')
+        verdict_badge = '<span class="badge-search">搜索引擎收录</span>'
+    elif evidence_pending:
         tags.append('<span class="tag tag-pending">口碑待补</span>')
+        verdict_badge = '<span class="badge-pending">口碑待补</span>'
+    else:
+        verdict_badge = ""
+
+    search = spot.get("search_engine_evidence") or {}
+    search_items = []
+    for result in (search.get("results") or [])[:5]:
+        search_items.append(
+            '<li class="search-item">'
+            '<a class="search-title" href="{url}" target="_blank" rel="noopener noreferrer">{title}</a>'
+            '<p class="search-snippet">{snippet}</p>'
+            '<p class="search-meta">第 {position} 条结果</p></li>'.format(
+                url=esc(result.get("url")),
+                title=esc(result.get("title")),
+                snippet=esc(result.get("snippet")),
+                position=esc(result.get("position")),
+            )
+        )
+    search_html = ""
+    if search_items:
+        search_meta = " · ".join(
+            bit
+            for bit in (
+                search.get("engine"),
+                "查询：" + search.get("query") if search.get("query") else "",
+                "核验 " + search.get("checked_at") if search.get("checked_at") else "",
+            )
+            if bit
+        )
+        search_html = (
+            '<div class="search-block"><h3>搜索引擎收录'
+            '<span class="h3-sub">非站内口碑</span></h3>'
+            '<p class="search-label">{}</p>'
+            '<p class="search-note">{}</p>'
+            '<ul class="search-list">{}</ul></div>'
+        ).format(esc(search_meta), esc(search.get("note") or "DuckDuckGo 收录，未验证帖子正文"),
+                 "".join(search_items))
     layer_items = []
     for layer in spot.get("second_layer") or []:
         layer_link = ""
@@ -317,8 +366,13 @@ def render_card(spot, image_base, quality):
         )
 
     if evidence_pending:
+        if evidence_status == "搜索引擎收录":
+            pending_note = "小红书证据待补，以下为搜索引擎收录结果（非站内口碑）"
+        else:
+            pending_note = "小红书证据待补，当前依据：官方/平台口径"
         evidence_block = (
-            '<p class="pending-note">小红书证据待补，当前依据：官方/平台口径</p>'
+            '<p class="pending-note">{}</p>'.format(esc(pending_note))
+            + search_html
             + layer_html
             + '<p class="detail-concl"><b>结论</b>{}</p>'.format(esc(conclusion_text))
         )
@@ -436,7 +490,7 @@ def render_card(spot, image_base, quality):
             if evidence_pending
             else '<li class="evi-empty">暂无口碑证据</li>'
         ),
-        pending_badge='<span class="badge-pending">口碑待补</span>' if evidence_pending else "",
+        pending_badge=verdict_badge,
         evidence_block=evidence_block,
         winter_note=esc(spot.get("winter_note")),
         tips=esc(spot.get("tips")),
@@ -828,6 +882,7 @@ CSS = r"""
   .tag{font-size:10.5px; letter-spacing:.1em; color:#a9cbe0; border:1px solid rgba(143,216,255,.24); border-radius:2px; padding:1px 7px}
   .tag-cat{color:#04131f; background:rgba(143,216,255,.8); border-color:transparent; font-weight:600}
   .tag-pending{color:#2a1708; background:#ffb16b; border-color:transparent; font-weight:600; letter-spacing:.06em}
+  .tag-search{color:#dce8f1; background:rgba(160,190,210,.16); border-color:rgba(160,190,210,.42); font-weight:600; letter-spacing:.06em}
   .name{margin:0 0 8px; font-family:var(--serif); font-weight:700; font-size:clamp(21px,4.6vw,25px); line-height:1.25; letter-spacing:.01em; color:#f2f8fc}
   .sum{margin:0; font-size:13.5px; line-height:1.75; color:#b7cddd}
 
@@ -852,6 +907,7 @@ CSS = r"""
   .verdict-head{display:flex; align-items:center; gap:8px; margin:0 0 6px; font-size:9.5px; letter-spacing:.2em; color:var(--muted)}
   .conf{padding:0 5px; font-size:9.5px; letter-spacing:.06em; color:var(--ice); border:1px solid rgba(143,216,255,.3); border-radius:2px}
   .badge-pending{padding:1px 6px; font-size:9px; letter-spacing:.08em; color:#2a1708; background:#ffb16b; border-radius:2px; font-weight:600}
+  .badge-search{padding:1px 6px; font-size:9px; letter-spacing:.08em; color:#dce8f1; background:rgba(160,190,210,.2); border:1px solid rgba(160,190,210,.45); border-radius:2px; font-weight:600}
   .conf-mid{color:var(--amber); border-color:rgba(255,206,143,.32)}
   .conf-low{color:var(--warn); border-color:rgba(255,159,138,.36)}
   .conclusion{margin:0; font-size:13px; line-height:1.65; color:#e2eff8}
@@ -895,6 +951,16 @@ CSS = r"""
   .layer-item{padding:8px 0; border-top:1px solid var(--line)}
   .layer-head{display:flex; flex-wrap:wrap; gap:4px 10px; margin:0 0 3px; font-size:10px; letter-spacing:.06em; color:var(--muted)}
   .layer-sum{margin:0 0 4px; font-size:11.8px; line-height:1.65; color:#a9c0d2}
+  .search-block{margin:0 0 14px; padding:11px 12px; background:rgba(160,190,210,.05); border-left:2px solid rgba(160,190,210,.5)}
+  .search-block h3{margin:0 0 4px}
+  .search-label{margin:0 0 2px; font-size:9.5px; letter-spacing:.08em; color:var(--muted)}
+  .search-note{margin:0 0 8px; font-size:10.5px; color:#b4c8d8}
+  .search-list{list-style:none; margin:0; padding:0}
+  .search-item{padding:8px 0; border-top:1px solid var(--line)}
+  .search-title{display:block; margin-bottom:3px; font-size:12.4px; line-height:1.5; color:#dcecf8; text-decoration:none}
+  .search-title:hover{color:var(--ice); text-decoration:underline}
+  .search-snippet{margin:0 0 3px; font-size:11.4px; line-height:1.65; color:#a2b8c8}
+  .search-meta{margin:0; font-size:9.5px; letter-spacing:.06em; color:#7f97a9}
   .dim-notes{margin:0 0 10px; padding:0; display:grid; gap:6px}
   .dim-note{display:grid; grid-template-columns:96px 1fr; gap:8px; padding-top:5px; font-size:11.5px; border-top:1px solid rgba(150,196,226,.08)}
   .dim-note dt{font-size:11px; letter-spacing:.04em; color:var(--muted)}
