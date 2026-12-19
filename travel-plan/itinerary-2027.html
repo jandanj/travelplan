@@ -131,9 +131,31 @@
   .timeline time{display:block; font-size:11px; letter-spacing:.1em; color:var(--accent); font-variant-numeric:tabular-nums}
   .timeline p{margin:1px 0 0; font-size:13.8px}
 
-  .budget{padding:26px; border:1px dashed rgba(169,79,44,.5); border-radius:14px; background:var(--card); text-align:center}
-  .budget .big{margin:0 0 8px; font-family:var(--serif); font-size:clamp(20px,2.6vw,26px); color:var(--accent)}
-  .budget p{margin:0 auto; max-width:640px; font-size:13.5px; color:var(--muted)}
+  .budget-grid{display:grid; gap:14px; margin:0 0 18px}
+  @media (min-width:720px){.budget-grid{grid-template-columns:1fr 1fr}}
+  .bcard{padding:20px 20px 18px; background:var(--card); border:1px solid var(--line); border-radius:14px}
+  .bcard.buy{border-color:rgba(169,79,44,.38)}
+  .blabel{display:block; font-size:10.5px; letter-spacing:.18em; color:var(--muted)}
+  .bnum{margin:6px 0 2px; font-family:var(--serif); font-size:clamp(30px,3.6vw,38px); line-height:1.2}
+  .bnum small{font-size:13px; color:var(--muted); margin-left:3px}
+  .bmeta{margin:0; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+  .brange{margin:8px 0 0; font-size:11.5px; color:var(--accent)}
+  .bnote{margin:0 0 20px; font-size:12.5px; color:var(--muted)}
+  .budget-table{min-width:520px}
+  .budget-table td:first-child{white-space:nowrap}
+  .trend{font-variant-numeric:tabular-nums; white-space:nowrap}
+  .sensitive{margin:22px 0; padding:18px 20px; border-radius:12px; background:var(--warn-soft);
+    border:1px solid rgba(169,79,44,.3)}
+  .sensitive h3{margin:0 0 4px; font-family:var(--serif); font-size:17px}
+  .sensitive .hint{margin:0 0 4px; font-size:12px; color:#5c4633}
+  .scenario{display:grid; gap:4px; padding:12px 0; border-top:1px solid rgba(169,79,44,.18)}
+  @media (min-width:720px){.scenario{grid-template-columns:132px 1fr auto; align-items:start; gap:12px}}
+  .scenario .st{font-weight:600; font-size:13.5px}
+  .scenario .sd{font-size:12.8px; color:#4a3a2b}
+  .scenario .sp{font-size:13.5px; font-weight:600; color:var(--accent); white-space:nowrap}
+  @media (min-width:720px){.scenario .sp{text-align:right}}
+  .scenario .sp small{display:block; font-size:10px; font-weight:400; color:var(--muted); letter-spacing:.04em}
+  .sensitive .done{margin:12px 0 0; padding-top:10px; border-top:1px solid rgba(169,79,44,.18); font-size:13px}
 
   .notes{margin:0; padding-left:18px; color:var(--muted); font-size:13.5px}
   .notes li{margin-bottom:6px}
@@ -418,10 +440,88 @@
 
   <section id="budget">
     <div class="sec-head"><span class="sec-num">07</span><h2>预算</h2></div>
-    <p class="sec-sub">结构变了，旧数字不再直接适用。</p>
-    <div class="budget">
-      <p class="big">预算师按新结构重算中</p>
-      <p>二道白河 3 晚、哈尔滨 2 晚、长春 2 晚；租装备 / 买装备两版；机票为广州—长春往返直飞（不再是开口程）；长白山、魔界、冰雪、半山坡等按待核实口径。最终数字以预算师出数为准，本段会在预算回来后替换。</p>
+    <p class="sec-sub">2 人 · 8 天 7 晚 · 舒适档 · 计价 2026-12-19 <span class="chip p-est">估算</span></p>
+
+    <div class="budget-grid">
+      <div class="bcard">
+        <span class="blabel">租装备版 · 两人合计 <span class="chip p-est">估算</span></span>
+        <p class="bnum">¥19,413<small>（1.94 万）</small></p>
+        <p class="bmeta">人均 ¥9,707 · 人均每天 ¥1,213</p>
+        <p class="brange">区间 1.73–2.31 万</p>
+      </div>
+      <div class="bcard buy">
+        <span class="blabel">买装备版 · 两人合计 <span class="chip p-est">估算</span></span>
+        <p class="bnum">¥21,833<small>（2.18 万）</small></p>
+        <p class="bmeta">人均 ¥10,917 · 人均每天 ¥1,365</p>
+        <p class="brange">区间 1.97–2.49 万</p>
+      </div>
+    </div>
+    <p class="bnote">两版都比原方案（租 1.82 万 / 买 2.06 万）多 <strong>1,256 元</strong> <span class="chip p-est">估算</span>。钱主要花在三样：大交通 7,800（36%）＋ 住宿 3,030（14%）＋ 餐饮 2,160（10%）。</p>
+
+    <h3 style="margin:22px 0 10px; font-family:var(--serif); font-size:17px">七项总表</h3>
+    <p class="scroll-hint">表格可左右滑动查看 →</p>
+    <div class="table-scroll">
+      <table class="budget-table">
+        <caption>2 人合计 · 单位：元 <span class="chip p-est">估算</span></caption>
+        <thead><tr><th>分项</th><th>租装备版</th><th>买装备版</th></tr></thead>
+        <tbody>
+          <tr><td>大交通（广州—长春往返直飞）</td><td>7,800</td><td>7,800</td></tr>
+          <tr><td>区间交通</td><td>2,170</td><td>2,170</td></tr>
+          <tr><td>住宿（7 晚 1 间）</td><td>3,030</td><td>3,030</td></tr>
+          <tr><td>门票</td><td>1,688</td><td>1,688</td></tr>
+          <tr><td>餐饮</td><td>2,160</td><td>2,160</td></tr>
+          <tr><td>装备</td><td>800</td><td>3,000</td></tr>
+          <tr><td>杂项应急（10%）</td><td>1,765</td><td>1,985</td></tr>
+          <tr><td><strong>两人总价</strong></td><td><strong>19,413</strong></td><td><strong>21,833</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:24px 0 10px; font-family:var(--serif); font-size:17px">为什么比原方案贵 1,256 元</h3>
+    <p class="scroll-hint">表格可左右滑动查看 →</p>
+    <div class="table-scroll">
+      <table class="budget-table">
+        <caption>与上一版相比 · 两版差额相同 <span class="chip p-est">估算</span></caption>
+        <thead><tr><th>分项</th><th>差额</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>住宿</td><td class="trend">+290 元</td><td>2,740 → 3,030：二道白河 450×3 = 1,350（春节估）；哈尔滨 3 晚→2 晚省 460；长春不变</td></tr>
+          <tr><td>区间交通</td><td class="trend">+380 元</td><td>1,790 → 2,170：长白山两段高铁 +900、当地交通 +320、横道河子 +260、哈尔滨→长春 +280；删吉林段 −790、伏尔加 −350</td></tr>
+          <tr><td>门票</td><td class="trend">+472 元</td><td>1,216 → 1,688：长白山 540、魔界 216、半山坡 136、虎林园 140；删伏尔加 −380、雾凇岛 −160</td></tr>
+          <tr><td>大交通</td><td class="trend">0 元</td><td>7,800 → 7,800：3,900/人 往返合计，春节峰值保守未下调</td></tr>
+          <tr><td>餐饮</td><td class="trend">0 元</td><td>2,160 → 2,160：天数与单价不变</td></tr>
+          <tr><td>装备</td><td class="trend">0 元</td><td>买 3,000 / 租 800 口径不变</td></tr>
+          <tr><td>杂项（10%）</td><td class="trend">+114 元</td><td>租 1,651 → 1,765；买 1,871 → 1,985</td></tr>
+          <tr><td><strong>合计</strong></td><td class="trend"><strong>+1,256 元</strong></td><td>租 18,157 → 19,413；买 20,577 → 21,833</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sensitive">
+      <h3>关键敏感项：2/11 长白山 → 哈尔滨首班车</h3>
+      <p class="hint">这一班决定冰雪大世界保不保得住，也决定总价按哪一版出。</p>
+      <div class="scenario">
+        <span class="st">保得住</span>
+        <span class="sd">7:30 前发车、12:30 前到哈尔滨 → 15:30 冰雪入园成立，行李寄酒店后直奔松北</span>
+        <span class="sp">租 19,413 / 买 21,833<small>保留冰雪大世界</small></span>
+      </div>
+      <div class="scenario">
+        <span class="st">保不住</span>
+        <span class="sd">最早班 8:30 后发车、13:30 后到 → 取消冰雪大世界（−656 门票 −66 杂项），改 2/11 晚中央大街</span>
+        <span class="sp">租 18,691 / 买 21,111<small>按取消版出预算</small></span>
+      </div>
+      <p class="done"><strong>出票前先查 12306 这一班</strong>；若首班晚于 8:00，直接按取消版做预算。</p>
+    </div>
+
+    <h3 style="margin:24px 0 10px; font-family:var(--serif); font-size:17px">三个提醒</h3>
+    <ul class="qlist">
+      <li><strong>长白山预约</strong>：2/3 提前 7 天抢 2/10 的票，只认官方平台，不买第三方加价票。</li>
+      <li><strong>租装备 800 可能不够</strong>：长白山 −30℃ 场景真实价更可能 1,200–1,600 <span class="chip p-est">估算</span>，缺口 400–800 从杂项出，别指望 800 包住。</li>
+      <li><strong>机票 3,900/人 按往返合计</strong> <span class="chip p-check">待核实</span>；若按单程理解，这里要翻倍到 15,600。</li>
+    </ul>
+
+    <div class="callout">
+      <b>「1 万」这次更紧</b>
+      <p>两人合计 1 万仍不可行：机票 7,800 已占 78%。人均 1 万的话，租装备版只剩 293 元/人（两人 587）；买装备版 10,917 直接破 1 万。 <span class="chip p-est">估算</span></p>
     </div>
   </section>
 
