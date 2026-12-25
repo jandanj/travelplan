@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06121d">
+<meta name="theme-color" content="#f2f5f8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306121d'/%3E%3Cpath d='M6 22 L16 8 L26 22' stroke='%238fd8ff' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='16' cy='22' r='2.2' fill='%23ffcf8f'/%3E%3C/svg%3E">
 <title>东北高铁 × 景点地图｜东北三省 + 蒙东</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -302,13 +302,16 @@
     <p>线路走向来自 OpenStreetMap 的铁路线路关系（route=railway，如「京哈高速线」「沈大高速线」「沈白/沈佳高速线」）几何，按约 40 m 容差抽稀后绘制，不是示意直线；车站坐标取 OSM <code>railway=station</code> 节点，站名取现行站名。</p>
     <p>景点坐标取 OSM 中的景区 / 自然地物节点或中心点；「最近高铁站」按大圆距离计算直线距离，实际公路里程会更长。</p>
 
+    <h4>底图</h4>
+    <p>底图为 OpenStreetMap 数据，瓦片由 <code>tile.openstreetmap.jp</code>（OSM Japan）提供；交互库 Leaflet 1.9.4 经 unpkg CDN 加载。若瓦片或 CDN 暂时不可达，线路、站点与景点仍会正常显示，只是底图空白。</p>
+
     <h4>线路状态口径</h4>
     <ul>
       <li><b>已开通</b>：截至 2026-12 已开办客运。</li>
       <li><b>在建</b>：虚线，线位取已开工线位。</li>
       <li><b>规划</b>：点线，线位与设站仅为走向示意。</li>
       <li>哈佳、丹大、长白乌、牡绥、佳鹤为 200 km/h 客货共线快速铁路，是否计入「高铁」口径存在差异，已在线路详情注明。</li>
-      <li>京哈高铁与哈大高铁在沈阳—哈尔滨段为同一线路（共线），图中以较宽底线叠加显示。</li>
+      <li>京哈高铁与哈大高铁在沈阳—哈尔滨段为同一线路（共线），图中两线重合；点击重合段默认打开京哈高铁，哈大高铁可从图例单独打开。</li>
     </ul>
 
     <h4>标「待核实」的项目</h4>
