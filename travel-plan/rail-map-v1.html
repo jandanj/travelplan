@@ -411,7 +411,7 @@ const DATA = {"updated":"2026-12-25","groups":[{"id":"main","label":"京哈 / �
                : l.status === 'building' ? 3.4 : 2.8;
     const dash = l.status === 'open' ? null : (l.status === 'building' ? '9 7' : '2 7');
     const op   = l.status === 'open' ? 0.95 : (l.status === 'building' ? 0.95 : 0.8);
-    const grp = L.layerGroup();
+    const grp = L.featureGroup();
     const segs = [], glows = [], casings = [];
 
     l.paths.forEach(function(pts){
@@ -465,7 +465,7 @@ const DATA = {"updated":"2026-12-25","groups":[{"id":"main","label":"京哈 / �
     });
     if (fit){
       const b = lineObjs[id].group.getBounds();
-      if (b.isValid()) map.flyToBounds(b, { padding:[46,46], maxZoom:9, duration:0.6 });
+      if (b.isValid()) map.flyToBounds(b, { padding:[60,60], maxZoom:7.5, duration:0.6 });
     }
   }
   function clearFocus(){
@@ -626,9 +626,9 @@ const DATA = {"updated":"2026-12-25","groups":[{"id":"main","label":"京哈 / �
       ensureVisible(l);
       focusLine(l.id, true);
       const c = o.group.getBounds().getCenter();
-      map.once('moveend', function(){
+      setTimeout(function(){
         o.segs[0].bindPopup(linePopup(l), { maxWidth:300 }).openPopup(c);
-      });
+      }, 680);
       if (window.innerWidth <= 880) closePanel();
     });
     lineList.appendChild(b);
